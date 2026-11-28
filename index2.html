@@ -191,22 +191,42 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   outline: none !important;
   box-shadow: 0 0 0 2px rgba(230, 161, 0, 0.25) !important;
 }
+/* ---- Codes d'accès (vue 5) : recherche, cartes, copie ---- */
+.codeSearch{width:100%;height:52px;min-height:52px;padding:0 16px;font-size:17px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.8);color:#fff;box-sizing:border-box;margin-bottom:10px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.codeSearch::placeholder{color:#94a3b8}
+.codeSearch:focus{border-color:#e6a100;outline:none;box-shadow:0 0 0 2px rgba(230,161,0,.25)}
+.codeMeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:.8rem;margin:0 2px 12px}
+.codeGrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.codeGrid{grid-template-columns:1fr 1fr}}
+.codeCard{background:var(--card);border:1px solid var(--line);border-left:5px solid #e6a100;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.codeType{align-self:flex-start;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0f172a;background:#e6a100;padding:3px 9px;border-radius:999px}
+.codeName{font-size:1.02rem;font-weight:700;color:#e6edf7;line-height:1.3;overflow-wrap:anywhere}
+.codeSub{font-size:.85rem;color:#94a3b8;overflow-wrap:anywhere}
+.codeRow{display:flex;gap:10px;align-items:stretch;margin-top:6px}
+.codeVal{flex:1;display:flex;align-items:center;min-height:52px;padding:8px 12px;border-radius:10px;background:#020617;border:2px solid #e6a100;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.codeCopy{min-width:96px;min-height:52px;border:0;border-radius:10px;background:#e6a100;color:#0f172a;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+.codeCopy.done{background:#2a9d5c;color:#fff}
+.codeCopy:focus-visible,.codeSearch:focus-visible{outline:3px solid rgba(230,161,0,.5);outline-offset:2px}
+.codeEmpty{color:var(--muted);padding:18px 0;text-align:center}
+.codeMaint{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.codeMaint textarea{min-height:90px;margin-top:8px}
+.codeMaint .btn{margin:8px 8px 0 0}
 </style>
 </head>
 <body>
 <header class="app-head" id="appHead">
   <h1>Aide à la Facturation &amp; Logistique</h1>
-  <p>Ambulance Var · Transport sanitaire ambulance VASP - ASSU</p>
+  <p>Transport sanitaire Ambulances · VASP - ASSU</p>
 </header>
 
 <!-- ============ MENU : grille 2 x 3 ============ -->
 <section class="view active" id="view-menu">
   <nav class="menu-grid" aria-label="Menu principal">
-    <button class="menu-btn" type="button" data-go="ambulance"><span class="ico">🚑</span>Ambulance<small>Simulateur / Calculateur ASSU</small></button>
+    <button class="menu-btn" type="button" data-go="ambulance"><span class="ico">🚑</span>Ambulances<small>Simulateur / Calculateur ASSU</small></button>
     <button class="menu-btn" type="button" data-go="vsl"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M6 41v-7c0-3 3-5 5-5l7-3 6-8c1-2 4-3 7-3h12c3 0 5 2 7 4l6 7 5 3c3 1 4 3 4 5v7c0 2-2 3-3 3h-5a7 7 0 0 0-14 0h-8a7 7 0 0 0-14 0H8c-2 0-2-2-2-3z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M25 18h13l6 8H21z" fill="#334155" opacity=".9"/><path d="M32 26v15" stroke="#94a3b8" stroke-width="1"/><g stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"><line x1="39" y1="31" x2="39" y2="39"/><line x1="35.5" y1="33" x2="42.5" y2="37"/><line x1="35.5" y1="37" x2="42.5" y2="33"/></g><circle cx="16" cy="44" r="6.5" fill="#1e293b"/><circle cx="16" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="48" cy="44" r="6.5" fill="#1e293b"/><circle cx="48" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="58" cy="33" r="1.5" fill="#facc15"/><rect x="6" y="32" width="1.5" height="4" rx="0.5" fill="#ef4444"/></svg></span>VSL<small>Simulateur / Calculateur VSL</small></button>
     <button class="menu-btn" type="button" data-go="km"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M10 56 L26 8 H38 L54 56 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M32 10 V16 M32 24 V32 M32 40 V48" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 8 H38" stroke="#334155" stroke-width="1.5"/></svg></span>Référentiel KM<small>Distances conventionnelles</small></button>
     <button class="menu-btn" type="button" data-go="tarifs"><span class="ico">💶</span>Référentiel Tarifs<small>Grille SEFI 2025 / CPAM</small></button>
-    <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Sync pCloud / import local</small></button>
+    <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Portes, barrières, ascenseurs</small></button>
     <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></button>
   </nav>
 </section>
@@ -215,7 +235,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 <section class="view" id="view-ambulance">
   <div class="subbar">
     <button class="btn ghost small" type="button" data-back>← Menu</button>
-    <h2>Ambulance · Facturation VASP - ASSU</h2>
+    <h2>Ambulances · Facturation VASP - ASSU</h2>
     <button class="btn ghost small" id="resetBtn" type="button">Réinitialiser</button>
   </div>
   <div class="wrap">
@@ -437,27 +457,18 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     <h2>Codes d'accès</h2>
   </div>
   <div class="pad">
-    <div class="card">
-      <h2>Synchronisation pCloud</h2>
-      <div class="status"><strong>Statut :</strong> <span id="pcloudStatus">non configurée (structure prête)</span></div>
-      <button class="btn" id="pcloudSync" type="button">Synchroniser depuis pCloud</button>
-      <p class="note-soft">Emplacement réservé : la synchronisation pCloud n'est pas encore branchée. Utilisez l'import local en attendant.</p>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h2>Import local</h2>
-      <p class="note-soft" style="margin-top:0">Une ligne par code au format : Nom;Code (ou fichier JSON : [{"nom":"...","code":"..."}]).</p>
-      <textarea id="codesIn" placeholder="Ex : Accès Hôpital;ABC123"></textarea>
-      <div class="row" style="margin-top:8px">
-        <input type="file" id="codesFile" accept=".json,application/json" style="color:var(--muted)">
-      </div>
-      <button class="btn ok" id="codesSave" type="button">Importer les codes</button>
-      <button class="btn ghost" id="codesClear" type="button">Vider</button>
-      <div class="status" id="codesMsg" style="display:none"></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h2>Codes enregistrés (stockage local)</h2>
-      <div id="codesList"></div>
-    </div>
+    <input type="search" id="codeSearch" class="codeSearch" placeholder="Rechercher un lieu, une ville, un accès (ex : Sainte-Anne, Hyères, Cerruti)" autocomplete="off" aria-label="Rechercher un code d'accès">
+    <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
+    <div id="codeList"></div>
+    <details class="codeMaint">
+      <summary>Mise à jour des codes</summary>
+      <p class="note-soft" style="margin-top:0">Les codes sont enregistrés sur cet appareil et restent consultables hors connexion. Importez le fichier JSON des codes, ou une liste « Nom;Code » par ligne (un nom existant est mis à jour).</p>
+      <input type="file" id="codeFile" accept=".json,application/json" style="color:var(--muted)">
+      <textarea id="codeIn" placeholder="Ex : Porte Hyères;ABC123"></textarea>
+      <button class="btn ok" id="codeImport" type="button">Importer les codes</button>
+      <button class="btn ghost" id="codeReset" type="button">Restaurer la liste d'origine</button>
+      <div class="status" id="codeMsg" style="display:none"></div>
+    </details>
   </div>
 </section>
 
@@ -481,7 +492,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     <div class="card hopUrg" id="hopUrg"></div>
     <div class="hopCount" id="hopCount"></div>
     <div id="hopList"></div>
-    <p class="note-soft">Source : fiche ALIX (Notion), dernière modification du 22/11/2026. Vérifier sur place en cas de doute.</p>
+    <p class="note-soft">Source : Fiches Alix, dernière modification du 22/11/2026. Vérifier sur place en cas de doute.</p>
   </div>
 </section>
 
@@ -635,61 +646,122 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 })();
 </script>
 <script>
-/* ---- Codes d'accès : import et stockage local ---- */
+/* ---- Codes d'accès : recherche, cartes, copie, mise à jour hors connexion (localStorage) ---- */
 (function () {
-  var KEY = 'ambulance-var-codes';
+  'use strict';
+  var KEY = 'ambulance-var-codes-v2';
+  var SEED = [{"n":"Porte entrée V.A.","c":"1515A"},{"n":"Casier","c":"3804"},{"n":"Beausset (code clé)","c":"2415"},{"n":"Beauséjour (barrière)","c":"0110A"},{"n":"Beauséjour (ascenseur)","c":"1197"},{"n":"Barrière fleurs","c":"2808A"},{"n":"Barrière riondet","c":"1379A"},{"n":"Porte urgences Hyères","c":"137A"},{"n":"SASS urgences Hyères","c":"2701"},{"n":"Ascenseur petit St Jean","c":"1630#"},{"n":"Porte ambulance Cap d'Or","c":"2301#"},{"n":"St Anne","c":"3383*"},{"n":"St Martin","c":"2405 désactivé"},{"n":"St Michel (Porte)","c":"9951"},{"n":"St Michel (Dialyse)","c":"2019"},{"n":"Timone","c":"1568A"},{"n":"Adiva la Seyne","c":"2222A"},{"n":"Mar Vivo","c":"15 18"},{"n":"EHPAD La Garde (Mas des Sènes)","c":"0419A"},{"n":"EHPAD St Maur","c":"5658#"},{"n":"EHPAD La Ressence","c":"35#"},{"n":"EHPAD L'Atrium","c":"140576A"},{"n":"EHPAD Les Pléiades (ascenseur)","c":"8312A"},{"n":"Var Assistance (factures)","c":"832589423"},{"n":"BQ","c":"9704"},{"n":"Portail Cerruti","c":"2.8.4.5"}];
   var $ = function (id) { return document.getElementById(id); };
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-  function save(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); }
-  function msg(t) { var m = $('codesMsg'); m.style.display = 'block'; m.textContent = t; }
-  function mask(c) { c = String(c); return c.length <= 2 ? '••' : '••••' + c.slice(-2); }
-  function draw() {
-    var arr = load();
-    $('codesList').innerHTML = arr.length ? arr.map(function (x, i) {
-      return '<div class="listItem"><span>' + String(x.nom).replace(/</g, '&lt;') + '</span><span class="m">' + mask(x.code) +
-        ' <button class="btn ghost small" type="button" data-del="' + i + '">Supprimer</button></span></div>';
-    }).join('') : '<div class="empty">Aucun code enregistré.</div>';
+  function norm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function fresh() { return { items: SEED.slice(), updated: null }; }
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && Array.isArray(d.items) && d.items.length) return d;
+    } catch (e) { /* stockage indisponible : liste d'origine */ }
+    return fresh();
+  }
+  function store(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { msg('Enregistrement local impossible sur cet appareil.'); } }
+  var data = load();
+  function split(name) {
+    var m = /^(.*?)\s*\((.*)\)\s*$/.exec(name);
+    return m ? { place: m[1].trim(), detail: m[2].trim() } : { place: name, detail: '' };
+  }
+  function classify(name) {
+    var s = norm(name);
+    if (/ascenseur/.test(s)) return 'Ascenseur';
+    if (/barriere|portail/.test(s)) return 'Barrière / portail';
+    if (/ehpad/.test(s)) return 'EHPAD';
+    if (/dialyse/.test(s)) return 'Dialyse';
+    if (/sass/.test(s)) return 'SASS';
+    if (/porte/.test(s)) return 'Porte';
+    if (/casier/.test(s)) return 'Casier';
+    return 'Autre accès';
+  }
+  function msg(t) { var m = $('codeMsg'); m.style.display = 'block'; m.textContent = t; }
+  function card(x) {
+    var p = split(x.n), t = classify(x.n);
+    return '<article class="codeCard"><span class="codeType">' + esc(t) + '</span>' +
+      '<div class="codeName">' + esc(p.place) + '</div>' +
+      (p.detail ? '<div class="codeSub">' + esc(p.detail) + '</div>' : '') +
+      '<div class="codeRow"><span class="codeVal">' + esc(x.c) + '</span>' +
+      '<button class="codeCopy" type="button" data-copy="' + esc(x.c) + '">Copier</button></div></article>';
+  }
+  function render() {
+    var q = norm($('codeSearch').value);
+    var items = data.items.filter(function (x) {
+      return !q || norm(x.n).indexOf(q) > -1 || norm(classify(x.n)).indexOf(q) > -1;
+    });
+    $('codeCount').textContent = items.length + ' résultat' + (items.length > 1 ? 's' : '') + ' sur ' + data.items.length;
+    $('codeList').innerHTML = items.length
+      ? '<div class="codeGrid">' + items.map(card).join('') + '</div>'
+      : '<div class="codeEmpty">Aucun accès ne correspond à cette recherche.</div>';
+    $('codeSync').textContent = data.updated
+      ? 'Mise à jour : ' + new Date(data.updated).toLocaleDateString('fr-FR') + ' ' + new Date(data.updated).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : 'Liste d\'origine · disponible hors connexion';
+  }
+  function copyText(t, btn) {
+    function ok() {
+      btn.textContent = 'Copié ✓'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'Copier'; btn.classList.remove('done'); }, 1500);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = 'Erreur'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fallback);
+    else fallback();
   }
   function parseText(t) {
     return t.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
-      var p = l.split(';'); return { nom: (p[0] || '').trim(), code: (p.slice(1).join(';') || '').trim() };
-    }).filter(function (x) { return x.nom && x.code; });
+      var p = l.split(';');
+      return { n: (p[0] || '').trim(), c: (p.slice(1).join(';') || '').trim() };
+    }).filter(function (x) { return x.n && x.c; });
   }
-  function add(items) {
-    var arr = load().concat(items); save(arr); draw();
-    msg(items.length + ' code(s) importé(s).');
+  function mergeItems(items) {
+    items.forEach(function (it) {
+      var hit = data.items.filter(function (x) { return norm(x.n) === norm(it.n); })[0];
+      if (hit) hit.c = it.c; else data.items.push(it);
+    });
+    data.updated = new Date().toISOString();
+    store(data); render();
+    msg(items.length + ' code(s) mis à jour.');
   }
-  $('codesSave').addEventListener('click', function () {
-    var items = parseText($('codesIn').value);
-    if (!items.length) { msg('Format non reconnu : utilisez Nom;Code.'); return; }
-    add(items); $('codesIn').value = '';
+  $('codeSearch').addEventListener('input', render);
+  $('codeList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    copyText(b.getAttribute('data-copy'), b);
   });
-  $('codesFile').addEventListener('change', function (e) {
+  $('codeImport').addEventListener('click', function () {
+    var items = parseText($('codeIn').value);
+    if (!items.length) { msg('Format non reconnu : utilisez Nom;Code.'); return; }
+    mergeItems(items); $('codeIn').value = '';
+  });
+  $('codeFile').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
     var r = new FileReader();
     r.onload = function () {
       try {
-        var data = JSON.parse(r.result);
-        var items = (Array.isArray(data) ? data : []).filter(function (x) { return x && x.nom && x.code; })
-          .map(function (x) { return { nom: String(x.nom), code: String(x.code) }; });
+        var d = JSON.parse(r.result);
+        var arr = Array.isArray(d) ? d : (d && Array.isArray(d.codes_acces) ? d.codes_acces : []);
+        var items = arr.map(function (x) { return { n: String((x && (x.service_ou_lieu || x.nom)) || '').trim(), c: String((x && x.code) || '').trim() }; })
+          .filter(function (x) { return x.n && x.c; });
         if (!items.length) { msg('Fichier JSON vide ou invalide.'); return; }
-        add(items);
+        data = { items: items, updated: new Date().toISOString() };
+        store(data); render(); msg(items.length + ' code(s) importé(s), liste remplacée.');
       } catch (err) { msg('Fichier JSON invalide.'); }
     };
     r.readAsText(f);
   });
-  $('codesClear').addEventListener('click', function () {
-    if (!confirm('Supprimer tous les codes enregistrés sur cet appareil ?')) return;
-    save([]); draw(); msg('Codes supprimés.');
+  $('codeReset').addEventListener('click', function () {
+    if (!confirm('Restaurer la liste d\'origine ? Les modifications faites sur cet appareil seront remplacées.')) return;
+    data = fresh(); store(data); render(); msg('Liste d\'origine restaurée.');
   });
-  $('codesList').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-del]'); if (!b) return;
-    var arr = load(); arr.splice(parseInt(b.getAttribute('data-del'), 10), 1); save(arr); draw();
-  });
-  $('pcloudSync').addEventListener('click', function () {
-    $('pcloudStatus').textContent = 'non branchée : utilisez l\'import local.';
-  });
-  draw();
+  render();
 })();
 </script>
 <script>
