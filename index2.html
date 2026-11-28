@@ -457,16 +457,22 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     <h2>Codes d'accès</h2>
   </div>
   <div class="pad">
+    <div class="card" style="margin-bottom:12px">
+      <h2>Synchronisation à distance</h2>
+      <div class="status"><strong>Statut :</strong> <span id="codeSyncStatus">aucune synchronisation effectuée sur cet appareil</span></div>
+      <button class="btn" id="codeSyncBtn" type="button">Synchroniser</button>
+      <p class="note-soft">Télécharge la liste des codes depuis le lien distant et l'enregistre sur cet appareil. Si le téléchargement est bloqué par le navigateur, utilisez l'import manuel ci-dessous.</p>
+    </div>
     <input type="search" id="codeSearch" class="codeSearch" placeholder="Rechercher un lieu, une ville, un accès (ex : Sainte-Anne, Hyères, Cerruti)" autocomplete="off" aria-label="Rechercher un code d'accès">
     <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
     <div id="codeList"></div>
-    <details class="codeMaint">
+    <details class="codeMaint" id="codeMaint">
       <summary>Mise à jour des codes</summary>
       <p class="note-soft" style="margin-top:0">Les codes sont enregistrés sur cet appareil et restent consultables hors connexion. Importez le fichier JSON des codes, ou une liste « Nom;Code » par ligne (un nom existant est mis à jour).</p>
       <input type="file" id="codeFile" accept=".json,application/json" style="color:var(--muted)">
       <textarea id="codeIn" placeholder="Ex : Porte Hyères;ABC123"></textarea>
       <button class="btn ok" id="codeImport" type="button">Importer les codes</button>
-      <button class="btn ghost" id="codeReset" type="button">Restaurer la liste d'origine</button>
+      <button class="btn ghost" id="codeReset" type="button">Vider les codes enregistrés</button>
       <div class="status" id="codeMsg" style="display:none"></div>
     </details>
   </div>
@@ -650,7 +656,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 (function () {
   'use strict';
   var KEY = 'ambulance-var-codes-v2';
-  var SEED = [{"n":"Porte entrée V.A.","c":"1515A"},{"n":"Casier","c":"3804"},{"n":"Beausset (code clé)","c":"2415"},{"n":"Beauséjour (barrière)","c":"0110A"},{"n":"Beauséjour (ascenseur)","c":"1197"},{"n":"Barrière fleurs","c":"2808A"},{"n":"Barrière riondet","c":"1379A"},{"n":"Porte urgences Hyères","c":"137A"},{"n":"SASS urgences Hyères","c":"2701"},{"n":"Ascenseur petit St Jean","c":"1630#"},{"n":"Porte ambulance Cap d'Or","c":"2301#"},{"n":"St Anne","c":"3383*"},{"n":"St Martin","c":"2405 désactivé"},{"n":"St Michel (Porte)","c":"9951"},{"n":"St Michel (Dialyse)","c":"2019"},{"n":"Timone","c":"1568A"},{"n":"Adiva la Seyne","c":"2222A"},{"n":"Mar Vivo","c":"15 18"},{"n":"EHPAD La Garde (Mas des Sènes)","c":"0419A"},{"n":"EHPAD St Maur","c":"5658#"},{"n":"EHPAD La Ressence","c":"35#"},{"n":"EHPAD L'Atrium","c":"140576A"},{"n":"EHPAD Les Pléiades (ascenseur)","c":"8312A"},{"n":"Var Assistance (factures)","c":"832589423"},{"n":"BQ","c":"9704"},{"n":"Portail Cerruti","c":"2.8.4.5"}];
+  var SEED = []; /* aucun code en dur : chargement via Synchroniser ou import */
   var $ = function (id) { return document.getElementById(id); };
   function norm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
@@ -696,10 +702,10 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     $('codeCount').textContent = items.length + ' résultat' + (items.length > 1 ? 's' : '') + ' sur ' + data.items.length;
     $('codeList').innerHTML = items.length
       ? '<div class="codeGrid">' + items.map(card).join('') + '</div>'
-      : '<div class="codeEmpty">Aucun accès ne correspond à cette recherche.</div>';
+      : (data.items.length ? '<div class="codeEmpty">Aucun accès ne correspond à cette recherche.</div>' : '<div class="codeEmpty">Aucun code en mémoire locale. Cliquez sur Synchroniser pour charger les codes.</div>');
     $('codeSync').textContent = data.updated
       ? 'Mise à jour : ' + new Date(data.updated).toLocaleDateString('fr-FR') + ' ' + new Date(data.updated).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-      : 'Liste d\'origine · disponible hors connexion';
+      : 'Aucune synchronisation · disponible hors connexion';
   }
   function copyText(t, btn) {
     function ok() {
@@ -758,8 +764,36 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     r.readAsText(f);
   });
   $('codeReset').addEventListener('click', function () {
-    if (!confirm('Restaurer la liste d\'origine ? Les modifications faites sur cet appareil seront remplacées.')) return;
-    data = fresh(); store(data); render(); msg('Liste d\'origine restaurée.');
+    if (!confirm('Vider tous les codes enregistrés sur cet appareil ?')) return;
+    data = fresh(); store(data); render(); msg('Codes effacés de cet appareil.');
+  });
+  var SYNC_CODE = 'XZj6507ZrX9D2Jn8Ugms0rmlKKTdE5cT3mKV';
+  function setSync(t) { $('codeSyncStatus').textContent = t; }
+  function parseRemote(d) {
+    var arr = Array.isArray(d) ? d : (d && Array.isArray(d.codes_acces) ? d.codes_acces : []);
+    return arr.map(function (x) { return { n: String((x && (x.service_ou_lieu || x.nom)) || '').trim(), c: String((x && x.code) || '').trim() }; })
+      .filter(function (x) { return x.n && x.c; });
+  }
+  function applyRemote(items) {
+    if (!items.length) throw new Error('vide');
+    data = { items: items, updated: new Date().toISOString() };
+    store(data); render();
+    var d = new Date(data.updated);
+    setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
+  }
+  $('codeSyncBtn').addEventListener('click', function () {
+    setSync('Synchronisation en cours…');
+    fetch('https://api.pcloud.com/getpublinkdownload?code=' + SYNC_CODE)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || j.result !== 0 || !j.hosts || !j.hosts.length || !j.path) throw new Error('lien');
+        return fetch('https://' + j.hosts[0] + j.path).then(function (r) { return r.json(); });
+      })
+      .then(function (d) { applyRemote(parseRemote(d)); })
+      .catch(function () {
+        setSync('Synchronisation automatique impossible depuis cet appareil. Importez le fichier codes_acces.json ci-dessous.');
+        $('codeMaint').open = true;
+      });
   });
   render();
 })();
