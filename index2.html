@@ -676,13 +676,10 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   }
   function classify(name) {
     var s = norm(name);
-    if (/ascenseur/.test(s)) return 'Ascenseur';
-    if (/barriere|portail/.test(s)) return 'Barrière / portail';
-    if (/ehpad/.test(s)) return 'EHPAD';
-    if (/dialyse/.test(s)) return 'Dialyse';
-    if (/sass/.test(s)) return 'SASS';
-    if (/porte/.test(s)) return 'Porte';
-    if (/casier/.test(s)) return 'Casier';
+    if (/var assistance/.test(s)) return 'Numéro d\'identification';
+    if (/sass|st anne|adiva seyne|mar vivo|l.atrium/.test(s)) return 'Porte';
+    if (/st martin|mas des senes|la ressence/.test(s)) return 'Portail';
+    if (/st michel dialyse|timone/.test(s)) return 'Barrière';
     return 'Numéro d\'identification';
   }
   function msg(t) { var m = $('codeMsg'); m.style.display = 'block'; m.textContent = t; }
