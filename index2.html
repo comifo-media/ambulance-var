@@ -461,7 +461,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       <h2>Synchronisation à distance</h2>
       <div class="status"><strong>Statut :</strong> <span id="codeSyncStatus">aucune synchronisation effectuée sur cet appareil</span></div>
       <button class="btn" id="codeSyncBtn" type="button">Synchroniser</button>
-      <p class="note-soft">Télécharge la liste des codes depuis le lien distant et l'enregistre sur cet appareil. Si le téléchargement est bloqué par le navigateur, utilisez l'import manuel ci-dessous.</p>
+      <p class="note-soft">Télécharge la liste des codes depuis le lien distant (sécurité Gist) et l'enregistre sur cet appareil.</p>
     </div>
     <input type="search" id="codeSearch" class="codeSearch" placeholder="Rechercher un lieu, une ville, un accès (ex : Sainte-Anne, Hyères, Cerruti)" autocomplete="off" aria-label="Rechercher un code d'accès">
     <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
@@ -674,13 +674,20 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     var m = /^(.*?)\s*\((.*)\)\s*$/.exec(name);
     return m ? { place: m[1].trim(), detail: m[2].trim() } : { place: name, detail: '' };
   }
-  function classify(name) {
-    var s = norm(name);
-    if (/var assistance/.test(s)) return 'Numéro d\'identification';
-    if (/sass|st anne|adiva seyne|mar vivo|l.atrium/.test(s)) return 'Porte';
-    if (/st martin|mas des senes|la ressence/.test(s)) return 'Portail';
-    if (/st michel dialyse|timone/.test(s)) return 'Barrière';
-    return 'Numéro d\'identification';
+  function classify(item) {
+    var raw = (typeof item === 'string') ? item : (item && (item.nom || item.lieu || item.name || item.libelle || item.n || '')) || '';
+    var str = String(raw).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    if (str.includes('var assistance')) return 'Numéro d\'identification';
+    if (/sass|st anne|sainte anne|adiva|mar vivo|atrium|beausset/.test(str)) return 'Porte';
+    if (/st martin|sainte martin|mas des senes|senes|ehpad la garde|ressence/.test(str)) return 'Portail';
+    if (/st michel|michel dialyse|timone/.test(str)) return 'Barrière';
+    if (str.includes('ascenseur')) return 'Ascenseur';
+    if (str.includes('ehpad')) return 'EHPAD';
+    if (str.includes('dialyse')) return 'Dialyse';
+    if (str.includes('casier')) return 'Casier';
+    if (str.includes('barriere') || str.includes('portail')) return 'Barrière / portail';
+    if (str.includes('porte')) return 'Porte';
+    return 'Autre accès';
   }
   function msg(t) { var m = $('codeMsg'); m.style.display = 'block'; m.textContent = t; }
   function card(x) {
