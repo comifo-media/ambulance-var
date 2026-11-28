@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aide Facturation">
-<title>Aide Ã  la Facturation &amp; Logistique</title>
+<title>Aide à la Facturation &amp; Logistique</title>
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--txt:#e6edf7;--muted:#94a3b8;--acc:#e6a100;--red:#ff5b6b;--line:#334155;--ok:#2a9d5c}
 *{box-sizing:border-box}
@@ -130,7 +130,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .menu-btn[data-go="tarifs"]{--c1:#6d28d9;--c2:#4f46e5}
 .menu-btn[data-go="codes"]{--c1:#be123c;--c2:#f43f5e}
 .menu-btn[data-go="hopitaux"]{--c1:#0891b2;--c2:#22d3ee}
-/* ---- Services HÃ´pitaux (vue 6) ---- */
+/* ---- Services Hôpitaux (vue 6) ---- */
 .hopUrg{margin-bottom:12px}
 .hopUrg h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:0 0 6px}
 .hopUrg .ul{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
@@ -152,7 +152,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .tabs button{min-height:46px}
 .tabs button:focus-visible,.search:focus-visible,.hopUrg a:focus-visible{outline:3px solid rgba(230,161,0,.5);outline-offset:2px}
 .hopEmpty{color:var(--muted);padding:18px 0;text-align:center}
-/* ---- ThÃ¨me sombre mÃ©dical (#0f172a / #e6a100) ---- */
+/* ---- Thème sombre médical (#0f172a / #e6a100) ---- */
 .btn{color:#0f172a;font-family:inherit}
 .btn.ghost{color:var(--txt)}
 .btn.ok{background:#2a9d5c;color:#fff}
@@ -164,73 +164,69 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .autoKm{background:#e6a100 !important;color:#0f172a !important;border-color:#e6a100 !important}
 .card h2{color:var(--acc)}
 .check input{accent-color:var(--acc)}
-#hopSearch{display:block;width:100%;min-height:52px;padding:14px 16px;font-size:17px;line-height:1.3;font-family:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt);margin-bottom:14px;-webkit-appearance:none;appearance:none}
-#hopSearch::placeholder{color:var(--muted);opacity:1}
-#hopSearch:focus{outline:none;border-color:#e6a100;box-shadow:0 0 0 3px rgba(230,161,0,.35)}
-#hopSearch:focus-visible{outline:3px solid rgba(230,161,0,.5);outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="app-head" id="appHead">
-  <h1>Aide Ã  la Facturation &amp; Logistique</h1>
-  <p>Ambulance Var Â· Transport sanitaire ambulance VASP - ASSU</p>
+  <h1>Aide à la Facturation &amp; Logistique</h1>
+  <p>Ambulance Var · Transport sanitaire ambulance VASP - ASSU</p>
 </header>
 
 <!-- ============ MENU : grille 2 x 3 ============ -->
 <section class="view active" id="view-menu">
   <nav class="menu-grid" aria-label="Menu principal">
-    <button class="menu-btn" type="button" data-go="ambulance"><span class="ico">ð</span>Ambulance<small>Simulateur / Calculateur ASSU</small></button>
+    <button class="menu-btn" type="button" data-go="ambulance"><span class="ico">🚑</span>Ambulance<small>Simulateur / Calculateur ASSU</small></button>
     <button class="menu-btn" type="button" data-go="vsl"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M6 41v-7c0-3 3-5 5-5l7-3 6-8c1-2 4-3 7-3h12c3 0 5 2 7 4l6 7 5 3c3 1 4 3 4 5v7c0 2-2 3-3 3h-5a7 7 0 0 0-14 0h-8a7 7 0 0 0-14 0H8c-2 0-2-2-2-3z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M25 18h13l6 8H21z" fill="#334155" opacity=".9"/><path d="M32 26v15" stroke="#94a3b8" stroke-width="1"/><g stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"><line x1="39" y1="31" x2="39" y2="39"/><line x1="35.5" y1="33" x2="42.5" y2="37"/><line x1="35.5" y1="37" x2="42.5" y2="33"/></g><circle cx="16" cy="44" r="6.5" fill="#1e293b"/><circle cx="16" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="48" cy="44" r="6.5" fill="#1e293b"/><circle cx="48" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="58" cy="33" r="1.5" fill="#facc15"/><rect x="6" y="32" width="1.5" height="4" rx="0.5" fill="#ef4444"/></svg></span>VSL<small>Simulateur / Calculateur VSL</small></button>
-    <button class="menu-btn" type="button" data-go="km"><span class="ico">ð</span>RÃ©fÃ©rentiel KM<small>Distances conventionnelles</small></button>
-    <button class="menu-btn" type="button" data-go="tarifs"><span class="ico">ð¶</span>RÃ©fÃ©rentiel Tarifs<small>Grille SEFI 2025 / CPAM</small></button>
-    <button class="menu-btn" type="button" data-go="codes"><span class="ico">ð</span>Codes d'accÃ¨s<small>Sync pCloud / import local</small></button>
-    <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">ð¥</span>Services HÃ´pitaux<small>Sainte-Anne / Sainte-Musse</small></button>
+    <button class="menu-btn" type="button" data-go="km"><span class="ico">📏</span>Référentiel KM<small>Distances conventionnelles</small></button>
+    <button class="menu-btn" type="button" data-go="tarifs"><span class="ico">💶</span>Référentiel Tarifs<small>Grille SEFI 2025 / CPAM</small></button>
+    <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Sync pCloud / import local</small></button>
+    <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></button>
   </nav>
 </section>
 
 <!-- ============ VUE 1 : AMBULANCE (simulateur complet) ============ -->
 <section class="view" id="view-ambulance">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>Ambulance Â· Facturation VASP - ASSU</h2>
-    <button class="btn ghost small" id="resetBtn" type="button">RÃ©initialiser</button>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Ambulance · Facturation VASP - ASSU</h2>
+    <button class="btn ghost small" id="resetBtn" type="button">Réinitialiser</button>
   </div>
   <div class="wrap">
   <div>
     <section class="card">
       <h2>Forfait</h2>
       <div class="seg">
-        <label><input type="radio" name="zone" value="dep" checked>DÃ©partemental</label>
+        <label><input type="radio" name="zone" value="dep" checked>Départemental</label>
         <label><input type="radio" name="zone" value="toulon">Agglo Grand Toulon</label>
       </div>
       <div class="locked" id="forfaitInfo"></div>
-      <div class="locked">Tarif appliquÃ© : MajorÃ© SEFI (verrouillÃ©)</div>
+      <div class="locked">Tarif appliqué : Majoré SEFI (verrouillé)</div>
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>KilomÃ©trage</h2>
+      <h2>Kilométrage</h2>
       <div class="field" style="margin-top:0">
-        <label for="dep">Commune / Lieu de dÃ©part</label>
+        <label for="dep">Commune / Lieu de départ</label>
         <input type="text" id="dep" list="placesDl" autocomplete="off" placeholder="ex : Toulon">
       </div>
       <div class="field">
-        <label for="arr">Commune / Lieu d'arrivÃ©e</label>
-        <input type="text" id="arr" list="placesDl" autocomplete="off" placeholder="ex : HyÃ¨res">
+        <label for="arr">Commune / Lieu d'arrivée</label>
+        <input type="text" id="arr" list="placesDl" autocomplete="off" placeholder="ex : Hyères">
       </div>
       <datalist id="placesDl"></datalist>
       <div class="field">
-        <label for="km">KilomÃ¨tres parcourus (km entamÃ© = km dÃ»)</label>
+        <label for="km">Kilomètres parcourus (km entamé = km dû)</label>
         <input type="number" id="km" min="0" step="1" value="" inputmode="numeric" placeholder="0">
       </div>
       <div class="locked" id="kmHint"></div>
-      <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le rÃ©fÃ©rentiel kilomÃ©trique imposÃ©</button>
-      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le rÃ©fÃ©rentiel imposÃ©</span> - <br>Le kilomÃ©trage se remplit automatiquement. <br>Sinon, saisissez les km Ã  la main. Le forfait se suggÃ¨re aussi automatiquement, tout est modifiable Ã  tout moment.</div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
+      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
     </section>
 
     <section class="card" style="margin-top:14px">
       <h2>MISSION CENTRE 15</h2>
       <div class="c15box">
-        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 â¬ (20 km inclus), 2,32 â¬/km au-delÃ  de 20 km. Ãcrase le calcul standard, sans majoration ni Valorisation trajet court.</span></span></label>
+        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 € (20 km inclus), 2,32 €/km au-delà de 20 km. Écrase le calcul standard, sans majoration ni Valorisation trajet court.</span></span></label>
       </div>
     </section>
 
@@ -239,50 +235,50 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       <div class="seg three" id="periodSeg">
         <label><input type="radio" name="period" value="normal" checked>Jour normal<br><small>(8h - 20h)</small></label>
         <label><input type="radio" name="period" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
-        <label><input type="radio" name="period" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, FÃ©riÃ©)</small></label>
+        <label><input type="radio" name="period" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations (forfaits et trajets courts) : appliquÃ©es au forfait et Ã  la valorisation trajet court uniquement.</p>
-      <p class="kmRuleMain">Les kilomÃ¨tres ne sont jamais majorÃ©s.</p>
+      <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
+      <p class="kmRuleMain">Les kilomètres ne sont jamais majorés.</p>
       <div class="note" id="periodNote"></div>
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>PÃ©ages autoroutiers</h2>
+      <h2>Péages autoroutiers</h2>
       <div class="field" style="margin-top:0">
-        <label for="peageIn">Montant d'un pÃ©age (â¬, dÃ©cimales possibles)</label>
+        <label for="peageIn">Montant d'un péage (€, décimales possibles)</label>
         <div class="row">
           <input type="number" id="peageIn" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
-          <button class="btn" id="addTicket" type="button">Ajouter un pÃ©age</button>
+          <button class="btn" id="addTicket" type="button">Ajouter un péage</button>
         </div>
       </div>
       <ul class="tickets" id="ticketList"></ul>
-      <div class="rowline" style="border:0;padding-top:8px"><span>Total pÃ©ages (sans majoration)</span><strong id="peageTotal">0,00 â¬</strong></div>
-      <div class="note" style="margin-top:0">AjoutÃ© au total quel que soit le mode, au prix coÃ»tant.</div>
+      <div class="rowline" style="border:0;padding-top:8px"><span>Total péages (sans majoration)</span><strong id="peageTotal">0,00 €</strong></div>
+      <div class="note" style="margin-top:0">Ajouté au total quel que soit le mode, au prix coûtant.</div>
     </section>
   </div>
 
   <div>
     <section class="card">
-      <h2>SupplÃ©ments remboursables (non cumulables)</h2>
-      <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aÃ©roport <span class="p">21,67 â¬</span></label>
-      <label class="check"><input type="checkbox" id="sPrem"> Transport prÃ©maturÃ© <span class="p">10,83 â¬</span></label>
+      <h2>Suppléments remboursables (non cumulables)</h2>
+      <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
+      <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
     </section>
 
     <section class="card" style="margin-top:14px">
       <details>
-        <summary>Prestations complÃ©mentaires non remboursables</summary>
+        <summary>Prestations complémentaires non remboursables</summary>
         <div class="rowline">
-          <span>Attente &gt; 15 min (tranches de 30 min)<br><span class="note" style="margin:0">45,00 â¬ par tranche</span></span>
+          <span>Attente &gt; 15 min (tranches de 30 min)<br><span class="note" style="margin:0">45,00 € par tranche</span></span>
           <div class="counter"><button type="button" data-act="wait" data-d="-1">-</button><output id="waitN">0</output><button type="button" data-act="wait" data-d="1">+</button></div>
         </div>
         <label class="check"><input type="checkbox" id="pVide">
           <span style="display:flex; flex-direction:column; flex:1; margin:0 8px;">
-            <span>DÃ©placement / Portage</span>
-            <span class="note" style="margin:0; font-size:0.75rem; color:#888;">(soumis Ã  majoration)</span>
+            <span>Déplacement / Portage</span>
+            <span class="note" style="margin:0; font-size:0.75rem; color:#888;">(soumis à majoration)</span>
           </span>
-          <span class="p">90,00 â¬</span></label>
+          <span class="p">90,00 €</span></label>
         <div class="rowline">
-          <span>Bagages supplÃ©mentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 â¬ par bagage</span></span>
+          <span>Bagages supplémentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
           <div class="counter"><button type="button" data-act="bags" data-d="-1">-</button><output id="bagsN">0</output><button type="button" data-act="bags" data-d="1">+</button></div>
         </div>
         <div class="field">
@@ -293,14 +289,14 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>RÃ©sumÃ© du calcul</h2>
+      <h2>Résumé du calcul</h2>
       <table id="detail"></table>
-      <div class="total"><span>TOTAL</span><span id="grand">0,00 â¬</span></div>
+      <div class="total"><span>TOTAL</span><span id="grand">0,00 €</span></div>
       <div class="actions">
         <button class="btn ok" id="copyBtn" type="button">Copier le devis / la facture</button>
-        <button class="btn ghost" id="resetBtn2" type="button">RÃ©initialiser</button>
+        <button class="btn ghost" id="resetBtn2" type="button">Réinitialiser</button>
       </div>
-      <div class="note">Estimation indicative selon la grille SEFI 2025 retenue. Ã vÃ©rifier avant facturation.</div>
+      <div class="note">Estimation indicative selon la grille SEFI 2025 retenue. À vérifier avant facturation.</div>
     </section>
   </div>
 </div>
@@ -309,12 +305,12 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 <!-- ============ VUE 2 : VSL ============ -->
 <section class="view" id="view-vsl">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>VSL Â· Calculateur</h2>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>VSL · Calculateur</h2>
   </div>
   <div class="pad">
     <div class="placeholder card">
-      <p style="font-size:2rem;margin:0">ð£ï¸</p>
+      <p style="font-size:2rem;margin:0">🛣️</p>
       <p><strong style="color:var(--acc)">Calculateur VSL en cours de finalisation</strong></p>
       <p class="note-soft">Cette vue sera disponible prochainement.</p>
     </div>
@@ -324,83 +320,83 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 <!-- ============ VUE 3 : REFERENTIEL KM ============ -->
 <section class="view" id="view-km">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>RÃ©fÃ©rentiel KM</h2>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel KM</h2>
   </div>
   <div class="pad">
     <div class="field" style="margin-top:0">
-      <input type="text" id="kmSearch" class="search" placeholder="Rechercher une commune (ex : HyÃ¨res)" autocomplete="off">
+      <input type="text" id="kmSearch" class="search" placeholder="Rechercher une commune (ex : Hyères)" autocomplete="off">
     </div>
     <div class="card"><div id="kmList"></div></div>
-    <p class="note-soft">Distances conventionnelles issues du rÃ©fÃ©rentiel kilomÃ©trique Var (grilles 2025). Les kilomÃ¨tres entamÃ©s sont dus.</p>
+    <p class="note-soft">Distances conventionnelles issues du référentiel kilométrique Var (grilles 2025). Les kilomètres entamés sont dus.</p>
   </div>
 </section>
 
 <!-- ============ VUE 4 : REFERENTIEL TARIFS ============ -->
 <section class="view" id="view-tarifs">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>RÃ©fÃ©rentiel Tarifs Â· SEFI 2025 / CPAM</h2>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel Tarifs · SEFI 2025 / CPAM</h2>
   </div>
   <div class="pad">
     <div class="card refBody">
     <h3>Forfaits conventionnels SEFI Var 2025</h3>
     <table>
-      <tr><td>Forfait agglomÃ©ration Grand Toulon (3 km inclus)</td><td class="n">64,08 â¬</td></tr>
-      <tr><td>Forfait dÃ©partemental (3 km inclus)</td><td class="n">57,39 â¬</td></tr>
-      <tr><td>Tarif kilomÃ©trique, au-delÃ  des 3 km inclus</td><td class="n">2,44 â¬ / km</td></tr>
+      <tr><td>Forfait agglomération Grand Toulon (3 km inclus)</td><td class="n">64,08 €</td></tr>
+      <tr><td>Forfait départemental (3 km inclus)</td><td class="n">57,39 €</td></tr>
+      <tr><td>Tarif kilométrique, au-delà des 3 km inclus</td><td class="n">2,44 € / km</td></tr>
     </table>
 
     <h3>Valorisation trajet court (VTC, distance de 19 km ou moins)</h3>
     <table>
-      <tr><td>Jusqu'Ã  5 km</td><td class="n">9,75 â¬</td></tr>
-      <tr><td>De 6 Ã  10 km</td><td class="n">7,53 â¬</td></tr>
-      <tr><td>De 11 Ã  15 km</td><td class="n">5,47 â¬</td></tr>
-      <tr><td>De 16 Ã  19 km</td><td class="n">3,42 â¬</td></tr>
+      <tr><td>Jusqu'à 5 km</td><td class="n">9,75 €</td></tr>
+      <tr><td>De 6 à 10 km</td><td class="n">7,53 €</td></tr>
+      <tr><td>De 11 à 15 km</td><td class="n">5,47 €</td></tr>
+      <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td></tr>
     </table>
 
-    <h3>RÃ¨gle d'assiette des majorations</h3>
+    <h3>Règle d'assiette des majorations</h3>
     <ul>
-      <li>Nuit (20 h Ã  8 h) : +75 %.</li>
-      <li>Samedi aprÃ¨s-midi, dimanche et jours fÃ©riÃ©s : +50 %.</li>
+      <li>Nuit (20 h à 8 h) : +75 %.</li>
+      <li>Samedi après-midi, dimanche et jours fériés : +50 %.</li>
       <li>Ces majorations s'appliquent uniquement sur forfait + VTC.</li>
     </ul>
-    <p class="kmRule">Les kilomÃ¨tres ne sont jamais majorÃ©s.</p>
+    <p class="kmRule">Les kilomètres ne sont jamais majorés.</p>
 
-    <h3>RÃ©gime dÃ©rogatoire T.UPH (SAMU / Centre 15)</h3>
+    <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
     <ul>
-      <li>Forfait de 150,00 â¬ pour les 20 premiers km.</li>
-      <li>2,32 â¬ par km au-delÃ  de 20 km.</li>
+      <li>Forfait de 150,00 € pour les 20 premiers km.</li>
+      <li>2,32 € par km au-delà de 20 km.</li>
       <li>Sans majoration ni valorisation trajet court.</li>
     </ul>
 
-    <h3>SupplÃ©ments fixes conventionnels</h3>
+    <h3>Suppléments fixes conventionnels</h3>
     <ul>
-      <li>Prise en charge gare, port ou aÃ©roport : 21,67 â¬.</li>
-      <li>Transport en incubateur (prÃ©maturÃ©) : 10,83 â¬.</li>
-      <li>Non cumulables, non majorÃ©s.</li>
+      <li>Prise en charge gare, port ou aéroport : 21,67 €.</li>
+      <li>Transport en incubateur (prématuré) : 10,83 €.</li>
+      <li>Non cumulables, non majorés.</li>
     </ul>
 
-    <h3>Prestations non remboursables (Ã  compter du 07/11/2023)</h3>
+    <h3>Prestations non remboursables (à compter du 07/11/2023)</h3>
     <ul>
-      <li>Transmission de donnÃ©es : 15,00 â¬</li>
-      <li>Attente au-delÃ  de 15 min (par tranche de 30 min) : 45,00 â¬</li>
+      <li>Transmission de données : 15,00 €</li>
+      <li>Attente au-delà de 15 min (par tranche de 30 min) : 45,00 €</li>
       <li>Ambulancier en renfort : Sur devis</li>
-      <li>DÃ©tour demandÃ© par le client (par km) : 2,44 â¬</li>
-      <li>Bagage supplÃ©mentaire au-delÃ  de 2 : 2,00 â¬</li>
-      <li>ASSU demandÃ©e par le client (% total facture) : 10 %</li>
-      <li>DÃ©placement / portage (soumis Ã  majoration WE, JF, Nuit) : 90,00 â¬</li>
+      <li>Détour demandé par le client (par km) : 2,44 €</li>
+      <li>Bagage supplémentaire au-delà de 2 : 2,00 €</li>
+      <li>ASSU demandée par le client (% total facture) : 10 %</li>
+      <li>Déplacement / portage (soumis à majoration WE, JF, Nuit) : 90,00 €</li>
     </ul>
-    <p class="small">Transports hors conventionnement : soumis Ã  devis prÃ©alable. Frais de contentieux, bancaires et administratifs Ã  la charge du client en cas de non prise en charge.</p>
+    <p class="small">Transports hors conventionnement : soumis à devis préalable. Frais de contentieux, bancaires et administratifs à la charge du client en cas de non prise en charge.</p>
 
     <h3>Sources officielles</h3>
     <ul>
       <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/facturation/tarifs/ambulances-tarifs-conventionnels" target="_blank" rel="noopener">Ameli Pro : tarifs conventionnels ambulances</a></li>
-      <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/tuph-modalites-et-demarches" target="_blank" rel="noopener">Ameli Pro : TUPH, modalitÃ©s et dÃ©marches</a></li>
-      <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener">LÃ©gifrance : arrÃªtÃ© du 3 mai 2023 (avenant TUPH)</a></li>
+      <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/tuph-modalites-et-demarches" target="_blank" rel="noopener">Ameli Pro : TUPH, modalités et démarches</a></li>
+      <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener">Légifrance : arrêté du 3 mai 2023 (avenant TUPH)</a></li>
       <li><a href="https://www.federationnationaleambulanciersprives.fr/index.php/assurance-maladie/1078-les-revalorisations-tarifaires-applicables-depuis-le-7-novembre-2023" target="_blank" rel="noopener">FNAP : revalorisations applicables depuis le 7 novembre 2023</a></li>
     </ul>
-    <p class="small">Valeurs indicatives. VÃ©rifier sur les sources officielles avant facturation.</p>
+    <p class="small">Valeurs indicatives. Vérifier sur les sources officielles avant facturation.</p>
     
   
     </div>
@@ -410,20 +406,20 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 <!-- ============ VUE 5 : CODES D'ACCES ============ -->
 <section class="view" id="view-codes">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>Codes d'accÃ¨s</h2>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Codes d'accès</h2>
   </div>
   <div class="pad">
     <div class="card">
       <h2>Synchronisation pCloud</h2>
-      <div class="status"><strong>Statut :</strong> <span id="pcloudStatus">non configurÃ©e (structure prÃªte)</span></div>
+      <div class="status"><strong>Statut :</strong> <span id="pcloudStatus">non configurée (structure prête)</span></div>
       <button class="btn" id="pcloudSync" type="button">Synchroniser depuis pCloud</button>
-      <p class="note-soft">Emplacement rÃ©servÃ© : la synchronisation pCloud n'est pas encore branchÃ©e. Utilisez l'import local en attendant.</p>
+      <p class="note-soft">Emplacement réservé : la synchronisation pCloud n'est pas encore branchée. Utilisez l'import local en attendant.</p>
     </div>
     <div class="card" style="margin-top:14px">
       <h2>Import local</h2>
       <p class="note-soft" style="margin-top:0">Une ligne par code au format : Nom;Code (ou fichier JSON : [{"nom":"...","code":"..."}]).</p>
-      <textarea id="codesIn" placeholder="Ex : AccÃ¨s HÃ´pital;ABC123"></textarea>
+      <textarea id="codesIn" placeholder="Ex : Accès Hôpital;ABC123"></textarea>
       <div class="row" style="margin-top:8px">
         <input type="file" id="codesFile" accept=".json,application/json" style="color:var(--muted)">
       </div>
@@ -432,7 +428,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       <div class="status" id="codesMsg" style="display:none"></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <h2>Codes enregistrÃ©s (stockage local)</h2>
+      <h2>Codes enregistrés (stockage local)</h2>
       <div id="codesList"></div>
     </div>
   </div>
@@ -441,64 +437,64 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 <!-- ============ VUE 6 : SERVICES HOPITAUX ============ -->
 <section class="view" id="view-hopitaux">
   <div class="subbar">
-    <button class="btn ghost small" type="button" data-back>â Menu</button>
-    <h2>Services HÃ´pitaux</h2>
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Services Hôpitaux</h2>
   </div>
   <div class="pad">
     <div class="tabs" role="tablist" id="hopEtab">
-      <button type="button" role="tab" data-etab="sa" class="on" aria-selected="true">Sainte-Anne (Ãtab. 2)</button>
-      <button type="button" role="tab" data-etab="sm" aria-selected="false">Sainte-Musse (Ãtab. 1)</button>
+      <button type="button" role="tab" data-etab="sa" class="on" aria-selected="true">Sainte-Anne (Étab. 2)</button>
+      <button type="button" role="tab" data-etab="sm" aria-selected="false">Sainte-Musse (Étab. 1)</button>
     </div>
     <div class="tabs" role="tablist" id="hopType">
       <button type="button" role="tab" data-type="all" class="on" aria-selected="true">Tous</button>
       <button type="button" role="tab" data-type="hosp" aria-selected="false">Hospitalisation</button>
       <button type="button" role="tab" data-type="cons" aria-selected="false">Consultations</button>
     </div>
-    <input type="search" id="hopSearch" class="search" placeholder="Rechercher un service, &eacute;tage, aile..." autocomplete="off" aria-label="Rechercher un service">
+    <input type="search" id="hopSearch" class="search" placeholder="Rechercher un service, un étage, un secteur" autocomplete="off" aria-label="Rechercher un service">
     <div class="card hopUrg" id="hopUrg"></div>
     <div class="hopCount" id="hopCount"></div>
     <div id="hopList"></div>
-    <p class="note-soft">Source : fiche ALIX (Notion), derniÃ¨re modification du 22/11/2026. VÃ©rifier sur place en cas de doute.</p>
+    <p class="note-soft">Source : fiche ALIX (Notion), dernière modification du 22/11/2026. Vérifier sur place en cas de doute.</p>
   </div>
 </section>
 
 <script>
-/* RÃ©fÃ©rentiel kilomÃ©trique (copie inline de referentiel-data.js, page autonome) */
-/* RÃ©fÃ©rentiel kilomÃ©trique Var - source : Infos_pour_application.pdf (grilles 2025). PartagÃ© par index.html et referentiel.html. */
+/* Référentiel kilométrique (copie inline de referentiel-data.js, page autonome) */
+/* Référentiel kilométrique Var - source : Infos_pour_application.pdf (grilles 2025). Partagé par index.html et referentiel.html. */
 (function (g) {
   'use strict';
 
-  // Zones Grand Toulon. HyÃ¨res Plage et HyÃ¨res Giens sont rattachÃ©es Ã  HyÃ¨res (Z2).
+  // Zones Grand Toulon. Hyères Plage et Hyères Giens sont rattachées à Hyères (Z2).
   var ZONES = {
-    Z1: { label: 'Zone 1', communes: ['Toulon', 'La FarlÃ¨de', 'La Garde', 'La Valette du Var', 'Le Pradet', 'Le Revest'] },
-    Z2: { label: 'Zone 2', communes: ['Carqueiranne', 'HyÃ¨res', 'HyÃ¨res Plage', 'HyÃ¨res Giens', 'La Crau', 'SolliÃ¨s-Pont', 'SolliÃ¨s-Toucas', 'SolliÃ¨s-Ville'] },
+    Z1: { label: 'Zone 1', communes: ['Toulon', 'La Farlède', 'La Garde', 'La Valette du Var', 'Le Pradet', 'Le Revest'] },
+    Z2: { label: 'Zone 2', communes: ['Carqueiranne', 'Hyères', 'Hyères Plage', 'Hyères Giens', 'La Crau', 'Solliès-Pont', 'Solliès-Toucas', 'Solliès-Ville'] },
     Z3: { label: 'Zone 3', communes: ['La Seyne-sur-Mer', 'Ollioules', 'Sanary-sur-Mer', 'Saint-Mandrier', 'Six-Fours-les-Plages'] }
   };
 
   var HOPITAUX = [
-    { ville: 'HyÃ¨res', items: ['HÃ´pital LÃ©on BÃ©rard', 'HÃ´pital Pomponiana', 'HÃ´pital San Salvadour (HyÃ¨res Plage)', 'HÃ´pital RenÃ© Sabran (HyÃ¨res Giens)'] },
-    { ville: 'Marseille Centre', items: ['La Timone', 'La Conception', 'St Joseph', 'EuropÃ©en', 'Clinique Juge', 'Centre Monticelli'] },
+    { ville: 'Hyères', items: ['Hôpital Léon Bérard', 'Hôpital Pomponiana', 'Hôpital San Salvadour (Hyères Plage)', 'Hôpital René Sabran (Hyères Giens)'] },
+    { ville: 'Marseille Centre', items: ['La Timone', 'La Conception', 'St Joseph', 'Européen', 'Clinique Juge', 'Centre Monticelli'] },
     { ville: 'Marseille Sud', items: ['Clairval', 'Paoli Calmette', 'Ste Marguerite'] },
-    { ville: 'Marseille Nord', items: ['HÃ´pital Nord'] },
-    { ville: 'Nice AÃ©roport / Ouest', items: ['Archet 1', 'Archet 2', 'Lenval'] },
+    { ville: 'Marseille Nord', items: ['Hôpital Nord'] },
+    { ville: 'Nice Aéroport / Ouest', items: ['Archet 1', 'Archet 2', 'Lenval'] },
     { ville: 'Nice Nord', items: ['Pasteur', 'Lacassagne'] },
     { ville: 'Nice Centre', items: ['Saint Roch', 'Cimiez'] }
   ];
 
-  // Distances conventionnelles [dÃ©part, arrivÃ©e, km]
+  // Distances conventionnelles [départ, arrivée, km]
   var PAIRS = [
-    ['Toulon','Aix',90],['Toulon','Antibes',136],['Toulon','Arles',167],['Toulon','Aubagne',46],['Toulon','Avignon',160],['Toulon','Bandol',19],['Toulon','Bargemon',106],['Toulon','Barjols',76],['Toulon','Belgentier',24],['Toulon','Berre',120],['Toulon','Brignoles',52],['Toulon','Callian',118],['Toulon','Cannes (Le Cannet)',125],['Toulon','Carpentras',185],['Toulon','Carnoules',35],['Toulon','Cavaillon',150],['Toulon','Cavalaire',62],['Toulon','Cogolin',63],['Toulon','Cuers',22],['Toulon','Draguignan',88],['Toulon','Fayence',115],['Toulon','Fos',115],['Toulon','FrÃ©jus',92],['Toulon','Gonfaron',45],['Toulon','Grasse',140],['Toulon','HyÃ¨res',20],['Toulon','HyÃ¨res Plage',25],['Toulon','HyÃ¨res Giens',32],['Toulon','Istres',125],['Toulon','La CadiÃ¨re',25],['Toulon','La Londe',32],['Toulon','Le Beausset',19],['Toulon','Le Beausset Matra',26],['Toulon','Le Beausset Vieux',18],['Toulon','Le Brulat',22],['Toulon','Le Castellet',24],['Toulon','Le Lavandou',45],['Toulon','Le Luc',57],['Toulon','Le Muy',80],['Toulon','Le Pradet',10],['Toulon','Mandelieu',116],['Toulon','Manosque',140],['Toulon','Marignane',90],['Toulon','Marseille Centre',70],['Toulon','Marseille Sud',82],['Toulon','Marseille Nord',82],['Toulon','MÃ©ounes',30],['Toulon','Menton',192],['Toulon','Miramas',135],['Toulon','Mons',129],['Toulon','Montauroux',120],['Toulon','Monte-Carlo',180],['Toulon','Nice AÃ©roport',147],['Toulon','Nice Nord',158],['Toulon','Nice Centre',153],['Toulon','Nice Est',162],['Toulon','Pierrefeu',30],['Toulon','Puget-Ville',30],['Toulon','La Roquebrussanne',36],['Toulon','Salon',120],['Toulon','Seillans',114],['Toulon','St-Cyr',33],['Toulon','St-Laurent du Var',147],['Toulon','St-Maximin',58],['Toulon','St-Paul en ForÃªt',114],['Toulon','St-RaphaÃ«l',97],['Toulon','St-Tropez',75],['Toulon','St-Zacharie',65],['Toulon','Ste-Anne du Castellet',25],['Toulon','Tavernes',81],['Toulon','Tourves',48],['Toulon','Vidauban',69],['Toulon','Vitrolles',108],
-    ['HyÃ¨res','FrÃ©jus',91],['HyÃ¨res','La Crau',8],['HyÃ¨res','La Londe',10],['HyÃ¨res','Marseille Centre',90],['HyÃ¨res','Marseille Nord',100],['HyÃ¨res','Marseille Sud',90],['HyÃ¨res','Pierrefeu',20],['HyÃ¨res','Toulon',20],
-    ['Brignoles','Aups',35],['Brignoles','Barjols',25],['Brignoles','Besse',18],['Brignoles','Bras',15],['Brignoles','Cabasse',15],['Brignoles','Camps la Source',6],['Brignoles','CarcÃ¨s',20],['Brignoles','Chateauvert',15],['Brignoles','Correns',15],['Brignoles','Cotignac',23],['Brignoles','Draguignan',55],['Brignoles','Entrecasteaux',25],['Brignoles','Flassans',15],['Brignoles','Forcalqueiret',13],['Brignoles','FrÃ©jus',65],['Brignoles','GarÃ©oult',15],['Brignoles','Gonfaron',25],['Brignoles','HyÃ¨res',54],['Brignoles','La Celle',6],['Brignoles','Le Luc',25],['Brignoles','Les CensiÃ©s',6],['Brignoles','Le Val',6],['Brignoles','Lorgues',35],['Brignoles','Marseille Sud',78],['Brignoles','Marseille Centre',62],['Brignoles','Marseille Nord',72],['Brignoles','Mazaugues',15],['Brignoles','MÃ©ounes',25],['Brignoles','Montfort',12],['Brignoles','Montmeyan',40],['Brignoles','NÃ©oules',20],['Brignoles','Pierrefeu',34],['Brignoles','Pignans',25],['Brignoles','Pourcieux',30],['Brignoles','PourriÃ¨res',35],['Brignoles','La Roquebrussanne',15],['Brignoles','Ste Anastasie',18],['Brignoles','St Maximin',23],['Brignoles','Salernes',39],['Brignoles','Tavernes',30],['Brignoles','Toulon',52],['Brignoles','Tourves',13],['Brignoles','Varages',36],['Brignoles','Vins',9],
-    ['Draguignan','Bargemon',21],['Draguignan','Callas',15],['Draguignan','Callian',39],['Draguignan','Fayence',35],['Draguignan','FiganiÃ¨res',12],['Draguignan','Flayosc',8],['Draguignan','FrÃ©jus',32],['Draguignan','HyÃ¨res',84],['Draguignan','HyÃ¨res Plage',89],['Draguignan','Giens',96],['Draguignan','Les Arcs',10],['Draguignan','Lorgues',13],['Draguignan','Marseille Sud',145],['Draguignan','Marseille Centre',140],['Draguignan','Marseille Nord',135],['Draguignan','Mons',49],['Draguignan','Montauroux',39],['Draguignan','Nice Nord',96],['Draguignan','Nice Centre',91],['Draguignan','Nice Est',100],['Draguignan','Pierrefeu',60],['Draguignan','St Laurent du Var',83],['Draguignan','St RaphaÃ«l',35],['Draguignan','Seillans',38],['Draguignan','Toulon',88],['Draguignan','Trans',5],['Draguignan','Vidauban',18],
-    ['St RaphaÃ«l','Agay',10],['St RaphaÃ«l','AnthÃ©or',16],['St RaphaÃ«l','Bagnols en ForÃªt',21],['St RaphaÃ«l','Bargemon',46],['St RaphaÃ«l','Boulouris',5],['St RaphaÃ«l','Callian',32],['St RaphaÃ«l','Cannes',33],['St RaphaÃ«l','Cavalaire',46],['St RaphaÃ«l','Cogolin',37],['St RaphaÃ«l','Draguignan',35],['St RaphaÃ«l','Fayence',38],['St RaphaÃ«l','FiganiÃ¨res',42],['St RaphaÃ«l','Grasse',56],['St RaphaÃ«l','HyÃ¨res',94],['St RaphaÃ«l','HyÃ¨res Plage',99],['St RaphaÃ«l','Giens',106],['St RaphaÃ«l','La Motte',26],['St RaphaÃ«l','Le Dramont',9],['St RaphaÃ«l','Le Luc',43],['St RaphaÃ«l','Le Muy',20],['St RaphaÃ«l','Le Trayas',21],['St RaphaÃ«l','Les Issambres',14],['St RaphaÃ«l','Marignane',151],['St RaphaÃ«l','Marseille Nord',139],['St RaphaÃ«l','Marseille Sud',153],['St RaphaÃ«l','Marseille Centre',148],['St RaphaÃ«l','Mons',52],['St RaphaÃ«l','Montauroux',27],['St RaphaÃ«l','Nice AÃ©roport',63],['St RaphaÃ«l','Nice Nord',74],['St RaphaÃ«l','Nice Centre',69],['St RaphaÃ«l','Nice Est',78],['St RaphaÃ«l','Pierrefeu',71],['St RaphaÃ«l','Puget-sur-Argens',9],['St RaphaÃ«l','Quartier CaÃ¯s Bonfin',11],['St RaphaÃ«l','Roquebrune',17],['St RaphaÃ«l','Seillans',43],['St RaphaÃ«l','St Aygulf',10],['St RaphaÃ«l','St Laurent du Var',61],['St RaphaÃ«l','St Paul en ForÃªt',28],['St RaphaÃ«l','St Tropez',38],['St RaphaÃ«l','Ste Maxime',24],['St RaphaÃ«l','Toulon',95],['St RaphaÃ«l','Tour de Mare',5],['St RaphaÃ«l','Tourrettes',38],['St RaphaÃ«l',"Val d'EsquiÃ¨res",14],
-    ['FrÃ©jus','Agay',13],['FrÃ©jus','AnthÃ©or',19],['FrÃ©jus','Bagnols en ForÃªt',18],['FrÃ©jus','Bargemon',43],['FrÃ©jus','Boulouris',8],['FrÃ©jus','Callian',35],['FrÃ©jus','Cannes',36],['FrÃ©jus','Cavalaire',43],['FrÃ©jus','Cogolin',34],['FrÃ©jus','Draguignan',32],['FrÃ©jus','Fayence',35],['FrÃ©jus','FiganiÃ¨res',39],['FrÃ©jus','Grasse',53],['FrÃ©jus','HyÃ¨res',91],['FrÃ©jus','HyÃ¨res Plage',96],['FrÃ©jus','Giens',103],['FrÃ©jus','La Motte',23],['FrÃ©jus','Le Dramont',12],['FrÃ©jus','Le Luc',40],['FrÃ©jus','Le Muy',17],['FrÃ©jus','Le Trayas',24],['FrÃ©jus','Les Issambres',11],['FrÃ©jus','Marignane',148],['FrÃ©jus','Marseille Nord',136],['FrÃ©jus','Marseille Sud',150],['FrÃ©jus','Marseille Centre',145],['FrÃ©jus','Mons',49],['FrÃ©jus','Montauroux',30],['FrÃ©jus','Nice AÃ©roport',60],['FrÃ©jus','Nice Nord',71],['FrÃ©jus','Nice Centre',66],['FrÃ©jus','Nice Est',75],['FrÃ©jus','Pierrefeu',68],['FrÃ©jus','Puget-sur-Argens',6],['FrÃ©jus','Quartier CaÃ¯s Bonfin',8],['FrÃ©jus','Roquebrune',14],['FrÃ©jus','Seillans',40],['FrÃ©jus','St Aygulf',7],['FrÃ©jus','St Laurent du Var',58],['FrÃ©jus','St Paul en ForÃªt',25],['FrÃ©jus','St RaphaÃ«l',3],['FrÃ©jus','St Tropez',35],['FrÃ©jus','Ste Maxime',21],['FrÃ©jus','Toulon',92],['FrÃ©jus','Tour de Mare',8],['FrÃ©jus','Tourrettes',35],['FrÃ©jus',"Val d'EsquiÃ¨res",17]
+    ['Toulon','Aix',90],['Toulon','Antibes',136],['Toulon','Arles',167],['Toulon','Aubagne',46],['Toulon','Avignon',160],['Toulon','Bandol',19],['Toulon','Bargemon',106],['Toulon','Barjols',76],['Toulon','Belgentier',24],['Toulon','Berre',120],['Toulon','Brignoles',52],['Toulon','Callian',118],['Toulon','Cannes (Le Cannet)',125],['Toulon','Carpentras',185],['Toulon','Carnoules',35],['Toulon','Cavaillon',150],['Toulon','Cavalaire',62],['Toulon','Cogolin',63],['Toulon','Cuers',22],['Toulon','Draguignan',88],['Toulon','Fayence',115],['Toulon','Fos',115],['Toulon','Fréjus',92],['Toulon','Gonfaron',45],['Toulon','Grasse',140],['Toulon','Hyères',20],['Toulon','Hyères Plage',25],['Toulon','Hyères Giens',32],['Toulon','Istres',125],['Toulon','La Cadière',25],['Toulon','La Londe',32],['Toulon','Le Beausset',19],['Toulon','Le Beausset Matra',26],['Toulon','Le Beausset Vieux',18],['Toulon','Le Brulat',22],['Toulon','Le Castellet',24],['Toulon','Le Lavandou',45],['Toulon','Le Luc',57],['Toulon','Le Muy',80],['Toulon','Le Pradet',10],['Toulon','Mandelieu',116],['Toulon','Manosque',140],['Toulon','Marignane',90],['Toulon','Marseille Centre',70],['Toulon','Marseille Sud',82],['Toulon','Marseille Nord',82],['Toulon','Méounes',30],['Toulon','Menton',192],['Toulon','Miramas',135],['Toulon','Mons',129],['Toulon','Montauroux',120],['Toulon','Monte-Carlo',180],['Toulon','Nice Aéroport',147],['Toulon','Nice Nord',158],['Toulon','Nice Centre',153],['Toulon','Nice Est',162],['Toulon','Pierrefeu',30],['Toulon','Puget-Ville',30],['Toulon','La Roquebrussanne',36],['Toulon','Salon',120],['Toulon','Seillans',114],['Toulon','St-Cyr',33],['Toulon','St-Laurent du Var',147],['Toulon','St-Maximin',58],['Toulon','St-Paul en Forêt',114],['Toulon','St-Raphaël',97],['Toulon','St-Tropez',75],['Toulon','St-Zacharie',65],['Toulon','Ste-Anne du Castellet',25],['Toulon','Tavernes',81],['Toulon','Tourves',48],['Toulon','Vidauban',69],['Toulon','Vitrolles',108],
+    ['Hyères','Fréjus',91],['Hyères','La Crau',8],['Hyères','La Londe',10],['Hyères','Marseille Centre',90],['Hyères','Marseille Nord',100],['Hyères','Marseille Sud',90],['Hyères','Pierrefeu',20],['Hyères','Toulon',20],
+    ['Brignoles','Aups',35],['Brignoles','Barjols',25],['Brignoles','Besse',18],['Brignoles','Bras',15],['Brignoles','Cabasse',15],['Brignoles','Camps la Source',6],['Brignoles','Carcès',20],['Brignoles','Chateauvert',15],['Brignoles','Correns',15],['Brignoles','Cotignac',23],['Brignoles','Draguignan',55],['Brignoles','Entrecasteaux',25],['Brignoles','Flassans',15],['Brignoles','Forcalqueiret',13],['Brignoles','Fréjus',65],['Brignoles','Garéoult',15],['Brignoles','Gonfaron',25],['Brignoles','Hyères',54],['Brignoles','La Celle',6],['Brignoles','Le Luc',25],['Brignoles','Les Censiés',6],['Brignoles','Le Val',6],['Brignoles','Lorgues',35],['Brignoles','Marseille Sud',78],['Brignoles','Marseille Centre',62],['Brignoles','Marseille Nord',72],['Brignoles','Mazaugues',15],['Brignoles','Méounes',25],['Brignoles','Montfort',12],['Brignoles','Montmeyan',40],['Brignoles','Néoules',20],['Brignoles','Pierrefeu',34],['Brignoles','Pignans',25],['Brignoles','Pourcieux',30],['Brignoles','Pourrières',35],['Brignoles','La Roquebrussanne',15],['Brignoles','Ste Anastasie',18],['Brignoles','St Maximin',23],['Brignoles','Salernes',39],['Brignoles','Tavernes',30],['Brignoles','Toulon',52],['Brignoles','Tourves',13],['Brignoles','Varages',36],['Brignoles','Vins',9],
+    ['Draguignan','Bargemon',21],['Draguignan','Callas',15],['Draguignan','Callian',39],['Draguignan','Fayence',35],['Draguignan','Figanières',12],['Draguignan','Flayosc',8],['Draguignan','Fréjus',32],['Draguignan','Hyères',84],['Draguignan','Hyères Plage',89],['Draguignan','Giens',96],['Draguignan','Les Arcs',10],['Draguignan','Lorgues',13],['Draguignan','Marseille Sud',145],['Draguignan','Marseille Centre',140],['Draguignan','Marseille Nord',135],['Draguignan','Mons',49],['Draguignan','Montauroux',39],['Draguignan','Nice Nord',96],['Draguignan','Nice Centre',91],['Draguignan','Nice Est',100],['Draguignan','Pierrefeu',60],['Draguignan','St Laurent du Var',83],['Draguignan','St Raphaël',35],['Draguignan','Seillans',38],['Draguignan','Toulon',88],['Draguignan','Trans',5],['Draguignan','Vidauban',18],
+    ['St Raphaël','Agay',10],['St Raphaël','Anthéor',16],['St Raphaël','Bagnols en Forêt',21],['St Raphaël','Bargemon',46],['St Raphaël','Boulouris',5],['St Raphaël','Callian',32],['St Raphaël','Cannes',33],['St Raphaël','Cavalaire',46],['St Raphaël','Cogolin',37],['St Raphaël','Draguignan',35],['St Raphaël','Fayence',38],['St Raphaël','Figanières',42],['St Raphaël','Grasse',56],['St Raphaël','Hyères',94],['St Raphaël','Hyères Plage',99],['St Raphaël','Giens',106],['St Raphaël','La Motte',26],['St Raphaël','Le Dramont',9],['St Raphaël','Le Luc',43],['St Raphaël','Le Muy',20],['St Raphaël','Le Trayas',21],['St Raphaël','Les Issambres',14],['St Raphaël','Marignane',151],['St Raphaël','Marseille Nord',139],['St Raphaël','Marseille Sud',153],['St Raphaël','Marseille Centre',148],['St Raphaël','Mons',52],['St Raphaël','Montauroux',27],['St Raphaël','Nice Aéroport',63],['St Raphaël','Nice Nord',74],['St Raphaël','Nice Centre',69],['St Raphaël','Nice Est',78],['St Raphaël','Pierrefeu',71],['St Raphaël','Puget-sur-Argens',9],['St Raphaël','Quartier Caïs Bonfin',11],['St Raphaël','Roquebrune',17],['St Raphaël','Seillans',43],['St Raphaël','St Aygulf',10],['St Raphaël','St Laurent du Var',61],['St Raphaël','St Paul en Forêt',28],['St Raphaël','St Tropez',38],['St Raphaël','Ste Maxime',24],['St Raphaël','Toulon',95],['St Raphaël','Tour de Mare',5],['St Raphaël','Tourrettes',38],['St Raphaël',"Val d'Esquières",14],
+    ['Fréjus','Agay',13],['Fréjus','Anthéor',19],['Fréjus','Bagnols en Forêt',18],['Fréjus','Bargemon',43],['Fréjus','Boulouris',8],['Fréjus','Callian',35],['Fréjus','Cannes',36],['Fréjus','Cavalaire',43],['Fréjus','Cogolin',34],['Fréjus','Draguignan',32],['Fréjus','Fayence',35],['Fréjus','Figanières',39],['Fréjus','Grasse',53],['Fréjus','Hyères',91],['Fréjus','Hyères Plage',96],['Fréjus','Giens',103],['Fréjus','La Motte',23],['Fréjus','Le Dramont',12],['Fréjus','Le Luc',40],['Fréjus','Le Muy',17],['Fréjus','Le Trayas',24],['Fréjus','Les Issambres',11],['Fréjus','Marignane',148],['Fréjus','Marseille Nord',136],['Fréjus','Marseille Sud',150],['Fréjus','Marseille Centre',145],['Fréjus','Mons',49],['Fréjus','Montauroux',30],['Fréjus','Nice Aéroport',60],['Fréjus','Nice Nord',71],['Fréjus','Nice Centre',66],['Fréjus','Nice Est',75],['Fréjus','Pierrefeu',68],['Fréjus','Puget-sur-Argens',6],['Fréjus','Quartier Caïs Bonfin',8],['Fréjus','Roquebrune',14],['Fréjus','Seillans',40],['Fréjus','St Aygulf',7],['Fréjus','St Laurent du Var',58],['Fréjus','St Paul en Forêt',25],['Fréjus','St Raphaël',3],['Fréjus','St Tropez',35],['Fréjus','Ste Maxime',21],['Fréjus','Toulon',92],['Fréjus','Tour de Mare',8],['Fréjus','Tourrettes',35],['Fréjus',"Val d'Esquières",17]
   ];
 
-  // PÃ©ages (EUR), tarifs 2025 : Escota depuis La Seyne (VSL/TPMR gros volume, puis TPMR/Ambulance CAT A) et tunnel Prado
-  var PEAGES_ESCOTA_VSL = [['Sanary',0.9],['Bandol',1.4],['La CadiÃ¨re',2.5],['St Cyr Les Lecques',2.5],['La Ciotat',3.9],['Cassis',5.1],['La BÃ©doule',5.1],['Aubagne',5.1],['Auriol',6.3],['Pas de Trets',6.5],['BelcodÃ¨ne',7.2],['Aix en Provence',8.8]];
-  var PEAGES_ESCOTA_CATA = [['Sanary',1.4],['Bandol',2],['La CadiÃ¨re',4.1],['St Cyr Les Lecques',4.1],['La Ciotat',6.3],['Cassis',8.5],['La BÃ©doule',8.5],['Aubagne',8.5],['Auriol',10.5],['Pas de Trets',10.6],['BelcodÃ¨ne',11.6],['Aix en Provence',14.3]];
-  var PEAGES_PRADO = [['Tunnel Prado CarÃ©nage',3.3],['Tunnel Prado Sud',2.8],['CarÃ©nage + Sud',6.1]];
+  // Péages (EUR), tarifs 2025 : Escota depuis La Seyne (VSL/TPMR gros volume, puis TPMR/Ambulance CAT A) et tunnel Prado
+  var PEAGES_ESCOTA_VSL = [['Sanary',0.9],['Bandol',1.4],['La Cadière',2.5],['St Cyr Les Lecques',2.5],['La Ciotat',3.9],['Cassis',5.1],['La Bédoule',5.1],['Aubagne',5.1],['Auriol',6.3],['Pas de Trets',6.5],['Belcodène',7.2],['Aix en Provence',8.8]];
+  var PEAGES_ESCOTA_CATA = [['Sanary',1.4],['Bandol',2],['La Cadière',4.1],['St Cyr Les Lecques',4.1],['La Ciotat',6.3],['Cassis',8.5],['La Bédoule',8.5],['Aubagne',8.5],['Auriol',10.5],['Pas de Trets',10.6],['Belcodène',11.6],['Aix en Provence',14.3]];
+  var PEAGES_PRADO = [['Tunnel Prado Carénage',3.3],['Tunnel Prado Sud',2.8],['Carénage + Sud',6.1]];
 
   // Normalisation : minuscules, sans accents, sans espaces ni tirets, Saint -> st
   function norm(s) {
@@ -534,7 +530,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     return null;
   }
 
-  // Forfait selon les rÃ¨gles : 'toulon' (Agglo) ou 'dep' (DÃ©partemental), ou null si indÃ©terminÃ©
+  // Forfait selon les règles : 'toulon' (Agglo) ou 'dep' (Départemental), ou null si indéterminé
   function forfaitFor(depart, arrivee) {
     var zd = zoneOf(depart), za = zoneOf(arrivee);
     if (!depart || !arrivee) return null;
@@ -592,7 +588,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 })();
 </script>
 <script>
-/* ---- RÃ©fÃ©rentiel KM : liste filtrable ---- */
+/* ---- Référentiel KM : liste filtrable ---- */
 (function () {
   var R = window.REF; if (!R) return;
   var list = document.getElementById('kmList');
@@ -602,9 +598,9 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     var rows = R.PAIRS.filter(function (p) {
       return !q || R.norm(p[0]).indexOf(q) !== -1 || R.norm(p[1]).indexOf(q) !== -1;
     });
-    if (!rows.length) { list.innerHTML = '<div class="empty">Aucun trajet trouvÃ©.</div>'; return; }
+    if (!rows.length) { list.innerHTML = '<div class="empty">Aucun trajet trouvé.</div>'; return; }
     list.innerHTML = rows.slice(0, 400).map(function (p) {
-      return '<div class="listItem"><span>' + p[0] + ' â ' + p[1] + '</span><span class="m">' + p[2] + ' km</span></div>';
+      return '<div class="listItem"><span>' + p[0] + ' → ' + p[1] + '</span><span class="m">' + p[2] + ' km</span></div>';
     }).join('') + (rows.length > 400 ? '<div class="empty">Affinez la recherche (' + rows.length + ' trajets).</div>' : '');
   }
   input.addEventListener('input', draw);
@@ -612,20 +608,20 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 })();
 </script>
 <script>
-/* ---- Codes d'accÃ¨s : import et stockage local ---- */
+/* ---- Codes d'accès : import et stockage local ---- */
 (function () {
   var KEY = 'ambulance-var-codes';
   var $ = function (id) { return document.getElementById(id); };
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function save(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); }
   function msg(t) { var m = $('codesMsg'); m.style.display = 'block'; m.textContent = t; }
-  function mask(c) { c = String(c); return c.length <= 2 ? 'â¢â¢' : 'â¢â¢â¢â¢' + c.slice(-2); }
+  function mask(c) { c = String(c); return c.length <= 2 ? '••' : '••••' + c.slice(-2); }
   function draw() {
     var arr = load();
     $('codesList').innerHTML = arr.length ? arr.map(function (x, i) {
       return '<div class="listItem"><span>' + String(x.nom).replace(/</g, '&lt;') + '</span><span class="m">' + mask(x.code) +
         ' <button class="btn ghost small" type="button" data-del="' + i + '">Supprimer</button></span></div>';
-    }).join('') : '<div class="empty">Aucun code enregistrÃ©.</div>';
+    }).join('') : '<div class="empty">Aucun code enregistré.</div>';
   }
   function parseText(t) {
     return t.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
@@ -634,7 +630,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   }
   function add(items) {
     var arr = load().concat(items); save(arr); draw();
-    msg(items.length + ' code(s) importÃ©(s).');
+    msg(items.length + ' code(s) importé(s).');
   }
   $('codesSave').addEventListener('click', function () {
     var items = parseText($('codesIn').value);
@@ -656,27 +652,27 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     r.readAsText(f);
   });
   $('codesClear').addEventListener('click', function () {
-    if (!confirm('Supprimer tous les codes enregistrÃ©s sur cet appareil ?')) return;
-    save([]); draw(); msg('Codes supprimÃ©s.');
+    if (!confirm('Supprimer tous les codes enregistrés sur cet appareil ?')) return;
+    save([]); draw(); msg('Codes supprimés.');
   });
   $('codesList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-del]'); if (!b) return;
     var arr = load(); arr.splice(parseInt(b.getAttribute('data-del'), 10), 1); save(arr); draw();
   });
   $('pcloudSync').addEventListener('click', function () {
-    $('pcloudStatus').textContent = 'non branchÃ©e : utilisez l\'import local.';
+    $('pcloudStatus').textContent = 'non branchée : utilisez l\'import local.';
   });
   draw();
 })();
 </script>
 <script>
-/* ---- Services HÃ´pitaux : Sainte-Anne / Sainte-Musse, filtre type, recherche instantanÃ©e ---- */
+/* ---- Services Hôpitaux : Sainte-Anne / Sainte-Musse, filtre type, recherche instantanée ---- */
 (function () {
-  var DATA = [{"e":"SA","s":"Accueil patient JO (Z zÃ©ro)","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Bureau des admissions et facturation","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Caisse","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Centre de consultations externes (CCE)","n":"Niveau 0","z":"Est","t":"cons"},{"e":"SA","s":"Accueil secrÃ©tariat chirurgie","n":"Niveau 2","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrÃ©tariat pneumologie","n":"Niveau 2","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrÃ©tariats mÃ©decine","n":"Niveau 3","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrÃ©tariat neurochirurgie","n":"Niveau 3","z":"Centre","t":"autre"},{"e":"SA","s":"CEMPN","n":"Base Vie Sainte-Anne","z":"-","t":"autre"},{"e":"SA","s":"Chambre mortuaire","n":"Niveau -2","z":"Ouest","t":"autre"},{"e":"SA","s":"Consultation anesthÃ©sie","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"PrÃ©admission","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Consultation nÃ©phrologie (AVODD)","n":"Niveau -1","z":"Est","t":"cons"},{"e":"SA","s":"Consultation cardiologie","n":"Niveau 0","z":"Centre","t":"cons"},{"e":"SA","s":"Consultation psychiatrie","n":"Niveau 0","z":"Ouest","t":"cons"},{"e":"SA","s":"Point info","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"SMHEP (Expertise plongÃ©e)","n":"BÃ¢timent 18","z":"-","t":"autre"},{"e":"SA","s":"Urgences","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Centre de traitement des brÃ»lÃ©s","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"RÃ©animation","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"UnitÃ© de soins intensifs polyvalents (USIP)","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"UnitÃ© de soins intensifs cardiologie (USIC)","n":"Niveau 2","z":"Ouest","t":"hosp"},{"e":"SA","s":"Allergologie","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Chirurgie dentaire","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Chirurgie maxillo-faciale","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"MÃ©decine des voyages","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Dermatologie - VÃ©nÃ©rÃ©ologie","n":"Niveau 0","z":"Ligne jaune","t":"cons"},{"e":"SA","s":"Ophtalmologie","n":"Niveau 0","z":"Ligne orange","t":"cons"},{"e":"SA","s":"ORL & Chirurgie cervico-faciale","n":"Niveau 0","z":"Ligne noire","t":"cons"},{"e":"SA","s":"MPR - MÃ©decine physique & rÃ©adaptation","n":"Niveau 0","z":"Ligne noire","t":"cons"},{"e":"SA","s":"Neurologie - Neurochirurgie","n":"Niveau 0","z":"Ligne verte","t":"cons"},{"e":"SA","s":"EEG - EMG","n":"Niveau 0","z":"Ligne verte","t":"cons"},{"e":"SA","s":"Chirurgie orthopÃ©dique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie thoracique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie urologique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie vasculaire","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie viscÃ©rale","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"HÃ©pato-gastro-entÃ©rologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"MÃ©decine interne - Infectiologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Oncologie - HÃ©matologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Pneumologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Cardiologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"HÃ©modialyse (AVODD)","n":"Niveau -1","z":"Est","t":"cons"},{"e":"SA","s":"HÃ´pital mÃ©dical de jour (HMJ)","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"UnitÃ© de chirurgie ambulatoire (UCA)","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"Cardiologie (consultation, niveau 2)","n":"Niveau 2","z":"Ouest","t":"cons"},{"e":"SA","s":"Psychiatrie et psychologie clinique","n":"Niveau 0","z":"Ouest","t":"cons"},{"e":"SA","s":"Chirurgie thoracique et vasculaire","n":"2e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Pneumologie-allergologie","n":"2e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Chirurgie des brÃ»lÃ©s, plastique et reconstructive","n":"2e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie digestive et oncologique","n":"2e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie urologique","n":"2e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie maxillo-faciale (CMF)","n":"2e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Chirurgie orthopÃ©dique et traumatologie","n":"2e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Ophtalmologie","n":"2e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"ORL et chirurgie cervico-faciale","n":"2e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Est (2.001 Ã  2.038)","n":"2e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Centre (2.039 Ã  2.075 et 2.077)","n":"2e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chambres zone Ouest (2.076 et 2.078 Ã  2.114)","n":"2e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Dermatologie-vÃ©nÃ©rÃ©ologie","n":"3e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"HÃ©pato-gastro-entÃ©rologie","n":"3e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"MÃ©decine interne-infectiologie","n":"3e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Piratox","n":"3e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Neurochirurgie","n":"3e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Neurologie","n":"3e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"HÃ´pital mÃ©dical de semaine (HMS)","n":"3e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Oncologie-hÃ©matologie","n":"3e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Est (3.001 Ã  3.036)","n":"3e Ã©tage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Centre (3.037 Ã  3.073 et 3.075)","n":"3e Ã©tage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chambres zone Ouest (3.074 et 3.076 Ã  3.112)","n":"3e Ã©tage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Bloc opÃ©ratoire","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"DÃ©pÃ´t de sang","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Endoscopie","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Laboratoires / Centre de prÃ©lÃ¨vements","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Caisson hyperbare","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Imagerie mÃ©dicale (Radiologie, IRM, Scanner)","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Pharmacie (PUI)","n":"Niveau -2","z":"Ouest","t":"autre"},{"e":"SA","s":"StÃ©rilisation","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"MÃ©decine nuclÃ©aire","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"MÃ©decine physique rÃ©adaptation (MPR)","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Don du sang","n":"Niveau 0","z":"Esplanade","t":"autre"},{"e":"SA","s":"Parking 1","n":"Niveau -3","z":"Ouest / Centre / Est","t":"autre"},{"e":"SA","s":"DÃ©pose minute / Ambulance / Taxi","n":"Niveau -3","z":"Est","t":"autre"},{"e":"SA","s":"Parking 2","n":"Niveaux -1 Ã  -6","z":"P2","t":"autre"},{"e":"SA","s":"BibliothÃ¨que","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"CafÃ©tÃ©ria Point Presse","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Cultes","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Coiffeur","n":"Niveau 0","z":"Ouest","t":"autre"},{"e":"SA","s":"Location TV","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Service social","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Archives mÃ©dicales","n":"Niveau -2","z":"Est","t":"autre"},{"e":"SA","s":"HÃ´tellerie de garde","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"SÃ©curitÃ© incendie","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Service financier","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Services techniques et logistiques","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Service intÃ©rieur et de sÃ©curitÃ©","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Service qualitÃ©","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Vaguemestre","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Direction","n":"Niveau 4","z":"Est","t":"autre"},{"e":"SA","s":"Ressources humaines","n":"Niveau 4","z":"Est","t":"autre"},{"e":"SM","s":"HÃ©listation","n":"Niveau 4","z":"Jaune","t":"autre"},{"e":"SM","s":"Chirurgie OrthopÃ©dique, Traumatologique et VertÃ©brale","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Urologie","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Ophtalmologie","n":"Niveau 3","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Chirurgie ViscÃ©rale et Onco-GynÃ©cologique","n":"Niveau 3","z":"Jaune / Bleu, Nord","t":"hosp"},{"e":"SM","s":"HÃ´pital de semaine Chirurgie","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Oncologie - HÃ©matologie","n":"Niveau 3","z":"Jaune / Bleu, Sud","t":"hosp"},{"e":"SM","s":"E.F.R.","n":"Niveau 3","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"HÃ©pato Gastro EntÃ©rologie","n":"Niveau 3","z":"Bleu, Nord","t":"hosp"},{"e":"SM","s":"MÃ©decine GÃ©riatrique","n":"Niveau 3","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Pneumologie","n":"Niveau 3","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"Infectiologie","n":"Niveau 3","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"MÃ©decine interne polyvalente","n":"Niveau 3","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"HÃ´pital de semaine Cardiologie","n":"Niveau 2","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Cardiologie","n":"Niveau 2","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"MÃ©decine Vasculaire","n":"Niveau 2","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Chirurgie Thoracique et Chirurgie Vasculaire","n":"Niveau 2","z":"Jaune / Bleu, Nord","t":"hosp"},{"e":"SM","s":"Neurologie, Explorations du sommeil, USINV","n":"Niveau 2","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"UnitÃ© de soins intensifs neuro-vasculaire","n":"Niveau 2","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"NÃ©phrologie - Dialyse PÃ©ritonÃ©ale","n":"Niveau 2","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Endocrinologie","n":"Niveau 2","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"PÃ©diatrie","n":"Niveau 2","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"USC PÃ©diatrie","n":"Niveau 2","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"UnitÃ© de Soins Intensifs Cardiologiques","n":"Niveau 1","z":"Jaune, Centre","t":"hosp"},{"e":"SM","s":"RÃ©animation Polyvalente","n":"Niveau 1","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"UnitÃ© de Surveillance Continue","n":"Niveau 1","z":"Bleu, Nord","t":"hosp"},{"e":"SM","s":"O.R.L.","n":"Niveau 1","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Stomatologie","n":"Niveau 1","z":"Rose","t":"hosp"},{"e":"SM","s":"GynÃ©cologie - Surveillance de grossesses","n":"Niveau 1","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"MaternitÃ©","n":"Niveau 1","z":"Rose, Sud / Centre","t":"hosp"},{"e":"SM","s":"Bloc Cardio Interventionnelle","n":"Niveau 1","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Bloc OpÃ©ratoire","n":"Niveau 1","z":"Jaune / Bleu, Sud","t":"hosp"},{"e":"SM","s":"SSPI (salle de surveillance post interventionnelle)","n":"Niveau 1","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Endoscopies","n":"Niveau 1","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Bloc ObstÃ©trical / Urgence GynÃ©cologique","n":"Niveau 1","z":"Bleu / Rose, Sud","t":"hosp"},{"e":"SM","s":"NÃ©onatologie","n":"Niveau 1","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"SAMU / Foyer de garde","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"UnitÃ© d'accueil Medico judiciaire (UAMJ)","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"UnitÃ© d'accueil PÃ©diatrique Enfant en Danger (UAPED)","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Consultation Addictologie","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Sud","t":"cons"},{"e":"SM","s":"Imagerie - IRM - Scanner","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune / Bleu, Sud","t":"autre"},{"e":"SM","s":"IRM GIE 83","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Urgences","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, extÃ©rieur","t":"autre"},{"e":"SM","s":"Hospitalisation de trÃ¨s courte durÃ©e","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Salon de sortie","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, extÃ©rieur","t":"autre"},{"e":"SM","s":"CAP 48","n":"Rez-de-ChaussÃ©e (RH)","z":"Jaune, Centre","t":"hosp"},{"e":"SM","s":"MÃ©decine NuclÃ©aire","n":"Rez-de-ChaussÃ©e (RH)","z":"Bleu, Sud","t":"autre"},{"e":"SM","s":"Service Social","n":"Rez-de-ChaussÃ©e (RH)","z":"Bleu, Centre","t":"autre"},{"e":"SM","s":"Laboratoires","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Sud","t":"autre"},{"e":"SM","s":"AumÃ´nerie / Service postal","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Centre","t":"autre"},{"e":"SM","s":"Centre d'Ãvaluation et d'Observation des Adolescents","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Nord","t":"autre"},{"e":"SM","s":"HÃ©modialyse / Transports sanitaires","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Nord","t":"autre"},{"e":"SM","s":"EFS","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Sud","t":"autre"},{"e":"SM","s":"Don du sang","n":"Rez-de-ChaussÃ©e (RH)","z":"Rose, Centre","t":"autre"},{"e":"SM","s":"AnesthÃ©sie","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"GÃ©nÃ©tique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"GynÃ©cologie mÃ©dicale et oncologique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"ObstÃ©trique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Oto-rhino-laryngologie (O.R.L.)","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Planning familial","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Sage femme","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Salle de soins et prÃ©lÃ¨vements","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Stomatologie","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Addictologie (E.L.S.A.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Algologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Cardiologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie pÃ©diatrique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Consultation de la mÃ©moire","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Consultation du sommeil (C.E.S.N.E.S.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Endocrinologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Explorations fonctionnelles du systÃ¨me nerveux","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"MÃ©decine du sport Explorations (U.M.T.S.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"MÃ©decine du sport (Consultations)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"OstÃ©odensitomÃ©trie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"MÃ©decine vasculaire","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"NÃ©onatologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"NÃ©phrologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Neurologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"PÃ©diatrie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"PÃ©diatrie (Cardio - Dermato)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Rhumatologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"NÃ©phrologie et dialyse pÃ©ritonÃ©ale (HÃ´pital de jour)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"PÃ©diatrie (HÃ´pital de jour)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"UnitÃ© de mÃ©decine ambulatoire (U.M.A.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Centre du pied diabÃ©tique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"DiabÃ¨te gestationnel","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Psychologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Ãducation thÃ©rapeutique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie onco-gynÃ©cologique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie orthopÃ©dique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie thoracique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie vasculaire","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie viscÃ©rale","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"GÃ©riatrie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"HÃ©pato-gastro-entÃ©rologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"HÃ©matologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Infectiologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Neurochirurgie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Oncologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Onco-Dermatologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Ophtalmologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Pneumologie - E.F.R. Ventilation Ã  domicile","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Tabacologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Urologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Infectiologie C.E.G.I.D.D. (HÃ´pital de jour)","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Centre de vaccinations internationales et conseils aux voyageurs","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Oncologie - HÃ©matologie (HÃ´pital de jour)","n":"Niveau 3","z":"Bleu","t":"cons"}];
-  var ETAB = { sa: 'Sainte-Anne (HIA, Ãtab. 2)', sm: 'Sainte-Musse (Ãtab. 1)' };
+  var DATA = [{"e":"SA","s":"Accueil patient JO (Z zéro)","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Bureau des admissions et facturation","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Caisse","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Centre de consultations externes (CCE)","n":"Niveau 0","z":"Est","t":"cons"},{"e":"SA","s":"Accueil secrétariat chirurgie","n":"Niveau 2","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrétariat pneumologie","n":"Niveau 2","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrétariats médecine","n":"Niveau 3","z":"Centre","t":"autre"},{"e":"SA","s":"Accueil secrétariat neurochirurgie","n":"Niveau 3","z":"Centre","t":"autre"},{"e":"SA","s":"CEMPN","n":"Base Vie Sainte-Anne","z":"-","t":"autre"},{"e":"SA","s":"Chambre mortuaire","n":"Niveau -2","z":"Ouest","t":"autre"},{"e":"SA","s":"Consultation anesthésie","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"Préadmission","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Consultation néphrologie (AVODD)","n":"Niveau -1","z":"Est","t":"cons"},{"e":"SA","s":"Consultation cardiologie","n":"Niveau 0","z":"Centre","t":"cons"},{"e":"SA","s":"Consultation psychiatrie","n":"Niveau 0","z":"Ouest","t":"cons"},{"e":"SA","s":"Point info","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"SMHEP (Expertise plongée)","n":"Bâtiment 18","z":"-","t":"autre"},{"e":"SA","s":"Urgences","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Centre de traitement des brûlés","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"Réanimation","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"Unité de soins intensifs polyvalents (USIP)","n":"Niveau -1","z":"Centre","t":"hosp"},{"e":"SA","s":"Unité de soins intensifs cardiologie (USIC)","n":"Niveau 2","z":"Ouest","t":"hosp"},{"e":"SA","s":"Allergologie","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Chirurgie dentaire","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Chirurgie maxillo-faciale","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Médecine des voyages","n":"Niveau 0","z":"Ligne grise","t":"cons"},{"e":"SA","s":"Dermatologie - Vénéréologie","n":"Niveau 0","z":"Ligne jaune","t":"cons"},{"e":"SA","s":"Ophtalmologie","n":"Niveau 0","z":"Ligne orange","t":"cons"},{"e":"SA","s":"ORL & Chirurgie cervico-faciale","n":"Niveau 0","z":"Ligne noire","t":"cons"},{"e":"SA","s":"MPR - Médecine physique & réadaptation","n":"Niveau 0","z":"Ligne noire","t":"cons"},{"e":"SA","s":"Neurologie - Neurochirurgie","n":"Niveau 0","z":"Ligne verte","t":"cons"},{"e":"SA","s":"EEG - EMG","n":"Niveau 0","z":"Ligne verte","t":"cons"},{"e":"SA","s":"Chirurgie orthopédique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie thoracique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie urologique","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie vasculaire","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Chirurgie viscérale","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Hépato-gastro-entérologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Médecine interne - Infectiologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Oncologie - Hématologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Pneumologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Cardiologie","n":"Niveau 0","z":"Ligne bleue","t":"cons"},{"e":"SA","s":"Hémodialyse (AVODD)","n":"Niveau -1","z":"Est","t":"cons"},{"e":"SA","s":"Hôpital médical de jour (HMJ)","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"Unité de chirurgie ambulatoire (UCA)","n":"Niveau -1","z":"Ouest","t":"cons"},{"e":"SA","s":"Cardiologie (consultation, niveau 2)","n":"Niveau 2","z":"Ouest","t":"cons"},{"e":"SA","s":"Psychiatrie et psychologie clinique","n":"Niveau 0","z":"Ouest","t":"cons"},{"e":"SA","s":"Chirurgie thoracique et vasculaire","n":"2e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Pneumologie-allergologie","n":"2e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Chirurgie des brûlés, plastique et reconstructive","n":"2e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie digestive et oncologique","n":"2e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie urologique","n":"2e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chirurgie maxillo-faciale (CMF)","n":"2e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Chirurgie orthopédique et traumatologie","n":"2e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Ophtalmologie","n":"2e étage","z":"Est","t":"hosp"},{"e":"SA","s":"ORL et chirurgie cervico-faciale","n":"2e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Est (2.001 à 2.038)","n":"2e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Centre (2.039 à 2.075 et 2.077)","n":"2e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chambres zone Ouest (2.076 et 2.078 à 2.114)","n":"2e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Dermatologie-vénéréologie","n":"3e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Hépato-gastro-entérologie","n":"3e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Médecine interne-infectiologie","n":"3e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Piratox","n":"3e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Neurochirurgie","n":"3e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Neurologie","n":"3e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Hôpital médical de semaine (HMS)","n":"3e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Oncologie-hématologie","n":"3e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Est (3.001 à 3.036)","n":"3e étage","z":"Est","t":"hosp"},{"e":"SA","s":"Chambres zone Centre (3.037 à 3.073 et 3.075)","n":"3e étage","z":"Centre","t":"hosp"},{"e":"SA","s":"Chambres zone Ouest (3.074 et 3.076 à 3.112)","n":"3e étage","z":"Ouest","t":"hosp"},{"e":"SA","s":"Bloc opératoire","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Dépôt de sang","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Endoscopie","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Laboratoires / Centre de prélèvements","n":"Niveau -1","z":"Ouest","t":"autre"},{"e":"SA","s":"Caisson hyperbare","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Imagerie médicale (Radiologie, IRM, Scanner)","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Pharmacie (PUI)","n":"Niveau -2","z":"Ouest","t":"autre"},{"e":"SA","s":"Stérilisation","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Médecine nucléaire","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Médecine physique réadaptation (MPR)","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Don du sang","n":"Niveau 0","z":"Esplanade","t":"autre"},{"e":"SA","s":"Parking 1","n":"Niveau -3","z":"Ouest / Centre / Est","t":"autre"},{"e":"SA","s":"Dépose minute / Ambulance / Taxi","n":"Niveau -3","z":"Est","t":"autre"},{"e":"SA","s":"Parking 2","n":"Niveaux -1 à -6","z":"P2","t":"autre"},{"e":"SA","s":"Bibliothèque","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Cafétéria Point Presse","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Cultes","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Coiffeur","n":"Niveau 0","z":"Ouest","t":"autre"},{"e":"SA","s":"Location TV","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Service social","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Archives médicales","n":"Niveau -2","z":"Est","t":"autre"},{"e":"SA","s":"Hôtellerie de garde","n":"Niveau -1","z":"Est","t":"autre"},{"e":"SA","s":"Sécurité incendie","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Service financier","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Services techniques et logistiques","n":"Niveau -2","z":"Centre","t":"autre"},{"e":"SA","s":"Service intérieur et de sécurité","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Service qualité","n":"Niveau 0","z":"Centre","t":"autre"},{"e":"SA","s":"Vaguemestre","n":"Niveau 0","z":"Est","t":"autre"},{"e":"SA","s":"Direction","n":"Niveau 4","z":"Est","t":"autre"},{"e":"SA","s":"Ressources humaines","n":"Niveau 4","z":"Est","t":"autre"},{"e":"SM","s":"Hélistation","n":"Niveau 4","z":"Jaune","t":"autre"},{"e":"SM","s":"Chirurgie Orthopédique, Traumatologique et Vertébrale","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Urologie","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Ophtalmologie","n":"Niveau 3","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Chirurgie Viscérale et Onco-Gynécologique","n":"Niveau 3","z":"Jaune / Bleu, Nord","t":"hosp"},{"e":"SM","s":"Hôpital de semaine Chirurgie","n":"Niveau 3","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Oncologie - Hématologie","n":"Niveau 3","z":"Jaune / Bleu, Sud","t":"hosp"},{"e":"SM","s":"E.F.R.","n":"Niveau 3","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Hépato Gastro Entérologie","n":"Niveau 3","z":"Bleu, Nord","t":"hosp"},{"e":"SM","s":"Médecine Gériatrique","n":"Niveau 3","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Pneumologie","n":"Niveau 3","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"Infectiologie","n":"Niveau 3","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"Médecine interne polyvalente","n":"Niveau 3","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"Hôpital de semaine Cardiologie","n":"Niveau 2","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Cardiologie","n":"Niveau 2","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Médecine Vasculaire","n":"Niveau 2","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Chirurgie Thoracique et Chirurgie Vasculaire","n":"Niveau 2","z":"Jaune / Bleu, Nord","t":"hosp"},{"e":"SM","s":"Neurologie, Explorations du sommeil, USINV","n":"Niveau 2","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Unité de soins intensifs neuro-vasculaire","n":"Niveau 2","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Néphrologie - Dialyse Péritonéale","n":"Niveau 2","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Endocrinologie","n":"Niveau 2","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"Pédiatrie","n":"Niveau 2","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"USC Pédiatrie","n":"Niveau 2","z":"Rose, Centre","t":"hosp"},{"e":"SM","s":"Unité de Soins Intensifs Cardiologiques","n":"Niveau 1","z":"Jaune, Centre","t":"hosp"},{"e":"SM","s":"Réanimation Polyvalente","n":"Niveau 1","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Unité de Surveillance Continue","n":"Niveau 1","z":"Bleu, Nord","t":"hosp"},{"e":"SM","s":"O.R.L.","n":"Niveau 1","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Stomatologie","n":"Niveau 1","z":"Rose","t":"hosp"},{"e":"SM","s":"Gynécologie - Surveillance de grossesses","n":"Niveau 1","z":"Rose, Nord","t":"hosp"},{"e":"SM","s":"Maternité","n":"Niveau 1","z":"Rose, Sud / Centre","t":"hosp"},{"e":"SM","s":"Bloc Cardio Interventionnelle","n":"Niveau 1","z":"Jaune, Sud","t":"hosp"},{"e":"SM","s":"Bloc Opératoire","n":"Niveau 1","z":"Jaune / Bleu, Sud","t":"hosp"},{"e":"SM","s":"SSPI (salle de surveillance post interventionnelle)","n":"Niveau 1","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Endoscopies","n":"Niveau 1","z":"Bleu, Sud","t":"hosp"},{"e":"SM","s":"Bloc Obstétrical / Urgence Gynécologique","n":"Niveau 1","z":"Bleu / Rose, Sud","t":"hosp"},{"e":"SM","s":"Néonatologie","n":"Niveau 1","z":"Rose, Sud","t":"hosp"},{"e":"SM","s":"SAMU / Foyer de garde","n":"Rez-de-Chaussée (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Unité d'accueil Medico judiciaire (UAMJ)","n":"Rez-de-Chaussée (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Unité d'accueil Pédiatrique Enfant en Danger (UAPED)","n":"Rez-de-Chaussée (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Consultation Addictologie","n":"Rez-de-Chaussée (RH)","z":"Jaune, Sud","t":"cons"},{"e":"SM","s":"Imagerie - IRM - Scanner","n":"Rez-de-Chaussée (RH)","z":"Jaune / Bleu, Sud","t":"autre"},{"e":"SM","s":"IRM GIE 83","n":"Rez-de-Chaussée (RH)","z":"Jaune, Sud","t":"autre"},{"e":"SM","s":"Urgences","n":"Rez-de-Chaussée (RH)","z":"Jaune, extérieur","t":"autre"},{"e":"SM","s":"Hospitalisation de très courte durée","n":"Rez-de-Chaussée (RH)","z":"Jaune, Nord","t":"hosp"},{"e":"SM","s":"Salon de sortie","n":"Rez-de-Chaussée (RH)","z":"Jaune, extérieur","t":"autre"},{"e":"SM","s":"CAP 48","n":"Rez-de-Chaussée (RH)","z":"Jaune, Centre","t":"hosp"},{"e":"SM","s":"Médecine Nucléaire","n":"Rez-de-Chaussée (RH)","z":"Bleu, Sud","t":"autre"},{"e":"SM","s":"Service Social","n":"Rez-de-Chaussée (RH)","z":"Bleu, Centre","t":"autre"},{"e":"SM","s":"Laboratoires","n":"Rez-de-Chaussée (RH)","z":"Rose, Sud","t":"autre"},{"e":"SM","s":"Aumônerie / Service postal","n":"Rez-de-Chaussée (RH)","z":"Rose, Centre","t":"autre"},{"e":"SM","s":"Centre d'Évaluation et d'Observation des Adolescents","n":"Rez-de-Chaussée (RH)","z":"Rose, Nord","t":"autre"},{"e":"SM","s":"Hémodialyse / Transports sanitaires","n":"Rez-de-Chaussée (RH)","z":"Rose, Nord","t":"autre"},{"e":"SM","s":"EFS","n":"Rez-de-Chaussée (RH)","z":"Rose, Sud","t":"autre"},{"e":"SM","s":"Don du sang","n":"Rez-de-Chaussée (RH)","z":"Rose, Centre","t":"autre"},{"e":"SM","s":"Anesthésie","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Génétique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Gynécologie médicale et oncologique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Obstétrique","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Oto-rhino-laryngologie (O.R.L.)","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Planning familial","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Sage femme","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Salle de soins et prélèvements","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Stomatologie","n":"Niveau 1","z":"Bleu","t":"cons"},{"e":"SM","s":"Addictologie (E.L.S.A.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Algologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Cardiologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie pédiatrique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Consultation de la mémoire","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Consultation du sommeil (C.E.S.N.E.S.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Endocrinologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Explorations fonctionnelles du système nerveux","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Médecine du sport Explorations (U.M.T.S.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Médecine du sport (Consultations)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Ostéodensitométrie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Médecine vasculaire","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Néonatologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Néphrologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Neurologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Pédiatrie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Pédiatrie (Cardio - Dermato)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Rhumatologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Néphrologie et dialyse péritonéale (Hôpital de jour)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Pédiatrie (Hôpital de jour)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Unité de médecine ambulatoire (U.M.A.)","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Centre du pied diabétique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Diabète gestationnel","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Psychologie","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Éducation thérapeutique","n":"Niveau 2","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie onco-gynécologique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie orthopédique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie thoracique","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie vasculaire","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Chirurgie viscérale","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Gériatrie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Hépato-gastro-entérologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Hématologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Infectiologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Neurochirurgie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Oncologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Onco-Dermatologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Ophtalmologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Pneumologie - E.F.R. Ventilation à domicile","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Tabacologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Urologie","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Infectiologie C.E.G.I.D.D. (Hôpital de jour)","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Centre de vaccinations internationales et conseils aux voyageurs","n":"Niveau 3","z":"Bleu","t":"cons"},{"e":"SM","s":"Oncologie - Hématologie (Hôpital de jour)","n":"Niveau 3","z":"Bleu","t":"cons"}];
+  var ETAB = { sa: 'Sainte-Anne (HIA, Étab. 2)', sm: 'Sainte-Musse (Étab. 1)' };
   var TYPE = { hosp: 'Hospitalisation', cons: 'Consultation', autre: 'Accueil / logistique / urgences' };
   var URG = [
-    ['Urgences HyÃ¨res', '04.94.00.24.51'],
+    ['Urgences Hyères', '04.94.00.24.51'],
     ['Urgences Sainte-Musse', '04.94.14.50.40'],
     ['Urgences Sainte-Anne', '04.83.16.20.15'],
     ['Urgences La Seyne', '04.94.11.31.31'],
@@ -688,8 +684,8 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   var count = document.getElementById('hopCount');
   var urg = document.getElementById('hopUrg');
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
-  urg.innerHTML = '<h2>NumÃ©ros d\'urgence</h2>' + URG.map(function (u) {
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ophthalm/g, 'ophtalm'); }
+  urg.innerHTML = '<h2>Numéros d\'urgence</h2>' + URG.map(function (u) {
     return '<div class="ul"><span>' + esc(u[0]) + '</span><a href="tel:' + u[1].replace(/\./g, '') + '">' + esc(u[1]) + '</a></div>';
   }).join('');
   function draw() {
@@ -698,11 +694,10 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       if (String(x.e).toLowerCase() !== etab) return false;
       if (type !== 'all' && x.t !== type) return false;
       if (!q) return true;
-      var hay = norm([x.s, x.n, x.z, TYPE[x.t]].join(' ')).split(' ');
-      return q.split(' ').every(function (tok) { return hay.some(function (w) { return w.indexOf(tok) === 0; }); });
+      return norm([x.s, x.n, x.z, TYPE[x.t]].join(' ')).indexOf(q) !== -1;
     });
-    count.textContent = items.length + ' service' + (items.length > 1 ? 's' : '') + ' Â· ' + ETAB[etab] + (type === 'all' ? '' : ' Â· ' + TYPE[type]);
-    if (!items.length) { list.innerHTML = '<div class="hopEmpty">Aucun rÃ©sultat.</div>'; return; }
+    count.textContent = items.length + ' service' + (items.length > 1 ? 's' : '') + ' · ' + ETAB[etab] + (type === 'all' ? '' : ' · ' + TYPE[type]);
+    if (!items.length) { list.innerHTML = '<div class="hopEmpty">Aucun résultat.</div>'; return; }
     var groups = {}, order = [];
     items.forEach(function (x) { if (!groups[x.n]) { groups[x.n] = []; order.push(x.n); } groups[x.n].push(x); });
     list.innerHTML = order.map(function (g) {
@@ -767,7 +762,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     var c15 = $('c15').checked;
     var zone = document.querySelector('input[name=zone]:checked').value;
     var period = document.querySelector('input[name=period]:checked').value;
-    // RÃ¨gle mÃ©tier : tout km entamÃ© est un km dÃ», le kilomÃ©trage est toujours un entier arrondi au supÃ©rieur
+    // Règle métier : tout km entamé est un km dû, le kilométrage est toujours un entier arrondi au supérieur
     var km = Math.ceil(num($('km').value));
     var sections = [];
     var conv = [];
@@ -777,9 +772,9 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       var kmSup = Math.max(0, km - UPH.incl);
       var kmAmt = r2(kmSup * UPH.km);
       conv.push(['Forfait SAMU / T.UPH (20 km inclus)', UPH.forfait]);
-      if (kmSup > 0) conv.push(['Km au-delÃ  de 20 km (' + fkm(kmSup) + ' x 2,32 â¬)', kmAmt]);
+      if (kmSup > 0) conv.push(['Km au-delà de 20 km (' + fkm(kmSup) + ' x 2,32 €)', kmAmt]);
       convTotal = r2(UPH.forfait + kmAmt);
-      conv.push(['RÃ©sultat conventionnel', convTotal, 'sub']);
+      conv.push(['Résultat conventionnel', convTotal, 'sub']);
       sections.push({ title: 'Mission SAMU (T.UPH)', rows: conv });
     } else {
       var base = FORFAIT[zone];
@@ -790,36 +785,36 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
       var baseMajore = r2(baseM * coef);
       convTotal = r2(baseMajore + kmAmt2);
-      conv.push(['Forfait ' + (zone === 'dep' ? 'dÃ©partemental' : 'agglomÃ©ration Grand Toulon') + ' (3 km inclus)', base]);
-      if (v.amt > 0) conv.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + v.amt.toFixed(2) + ' â¬', v.amt, 'vtc']);
+      conv.push(['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]);
+      if (v.amt > 0) conv.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + v.amt.toFixed(2) + ' €', v.amt, 'vtc']);
       if (coef > 1) {
         conv.push(['Sous-total forfait + VTC avant majoration', baseM, 'sub']);
-        var lab = period === 'nuit' ? 'Majoration nuit (+75 %) sur forfait + VTC' : 'Majoration samedi apm / dimanche / fÃ©riÃ© (+50 %) sur forfait + VTC';
+        var lab = period === 'nuit' ? 'Majoration nuit (+75 %) sur forfait + VTC' : 'Majoration samedi apm / dimanche / férié (+50 %) sur forfait + VTC';
         conv.push([lab, r2(baseMajore - baseM)]);
-        conv.push(['Forfait + VTC majorÃ©s', baseMajore, 'sub']);
+        conv.push(['Forfait + VTC majorés', baseMajore, 'sub']);
       }
-      if (kmF > 0) conv.push(['Km facturÃ©s non majorÃ©s (' + fkm(kmF) + ' x 2,44 â¬)', kmAmt2]);
-      conv.push(['RÃ©sultat conventionnel' + (coef > 1 ? '' : ' (sans majoration)'), convTotal, 'sub']);
+      if (kmF > 0) conv.push(['Km facturés non majorés (' + fkm(kmF) + ' x 2,44 €)', kmAmt2]);
+      conv.push(['Résultat conventionnel' + (coef > 1 ? '' : ' (sans majoration)'), convTotal, 'sub']);
       sections.push({ title: 'Calcul conventionnel', rows: conv });
     }
 
     var peage = r2(state.tickets.reduce(function (a, b) { return a + b; }, 0));
     var peRows = [];
-    state.tickets.forEach(function (amt, i) { peRows.push(['PÃ©age ' + (i + 1), amt]); });
-    sections.push({ title: 'PÃ©ages', rows: peRows });
+    state.tickets.forEach(function (amt, i) { peRows.push(['Péage ' + (i + 1), amt]); });
+    sections.push({ title: 'Péages', rows: peRows });
 
     var remb = [];
-    if ($('sPort').checked) remb.push(['Prise en charge port / gare / aÃ©roport', 21.67]);
-    if ($('sPrem').checked) remb.push(['Transport prÃ©maturÃ©', 10.83]);
-    sections.push({ title: 'SupplÃ©ments remboursables (non cumulables)', rows: remb });
+    if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
+    if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
+    sections.push({ title: 'Suppléments remboursables (non cumulables)', rows: remb });
 
     var non = [];
     if (state.wait > 0) non.push(['Attente > 15 min (' + state.wait + ' x 30 min)', r2(state.wait * WAIT)]);
-    if ($('pVide').checked) non.push(['DÃ©placement / Portage', 90]);
-    if (state.bags > 0) non.push(['Bagages supplÃ©mentaires (' + state.bags + ' x 2,00 â¬)', r2(state.bags * BAG)]);
+    if ($('pVide').checked) non.push(['Déplacement / Portage', 90]);
+    if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
     var renfort = num($('renfort').value);
     if (renfort > 0) non.push(['Ambulancier en renfort', r2(renfort)]);
-    sections.push({ title: 'Prestations complÃ©mentaires non remboursables', rows: non });
+    sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
 
     var total = 0;
     sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub') total += r[1]; }); });
@@ -842,10 +837,10 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   function textHtml(d) {
     var t = 'FACTURE TRANSPORT AMBULANCE - VAR (83)\n';
     t += 'Date : ' + new Date().toLocaleString('fr-FR') + '\n';
-    t += 'Tarif : MajorÃ© SEFI 2025\n';
-    t += 'Zone : ' + (d.zone === 'dep' ? 'DÃ©partemental' : 'Agglo Grand Toulon') + '\n';
+    t += 'Tarif : Majoré SEFI 2025\n';
+    t += 'Zone : ' + (d.zone === 'dep' ? 'Départemental' : 'Agglo Grand Toulon') + '\n';
     t += 'Mode : ' + (d.c15 ? 'Mission SAMU (T.UPH)' : 'Conventionnel') + '\n';
-    t += 'KilomÃ©trage total : ' + d.km + ' km\n';
+    t += 'Kilométrage total : ' + d.km + ' km\n';
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
@@ -860,7 +855,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     ul.innerHTML = '';
     state.tickets.forEach(function (amt, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<span>PÃ©age ' + (i + 1) + '</span><span>' + fmt(amt) + ' <button class="btn ghost small" type="button" data-act="del" data-i="' + i + '">Supprimer</button></span>';
+      li.innerHTML = '<span>Péage ' + (i + 1) + '</span><span>' + fmt(amt) + ' <button class="btn ghost small" type="button" data-act="del" data-i="' + i + '">Supprimer</button></span>';
       ul.appendChild(li);
     });
     $('peageTotal').textContent = fmt(state.tickets.reduce(function (a, b) { return a + b; }, 0));
@@ -869,7 +864,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   function render() {
     var c15 = $('c15').checked;
     document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    $('periodNote').textContent = c15 ? 'DÃ©sactivÃ© en mode Mission SAMU : aucune majoration horaire ou calendaire.' : '';
+    $('periodNote').textContent = c15 ? 'Désactivé en mode Mission SAMU : aucune majoration horaire ou calendaire.' : '';
     $('forfaitInfo').textContent = 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
     $('waitN').textContent = state.wait;
     $('bagsN').textContent = state.bags;
@@ -880,7 +875,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   }
 
   function resetAll() {
-    if (!confirm('RÃ©initialiser le calcul ?')) return;
+    if (!confirm('Réinitialiser le calcul ?')) return;
     state = { tickets: [], wait: 0, bags: 0 };
     $('km').value = '';
     $('c15').checked = false;
@@ -931,14 +926,14 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 })();
 </script>
 <script>
-/* DÃ©part / arrivÃ©e : forfait et km automatiques, toujours modifiables Ã  la main */
+/* Départ / arrivée : forfait et km automatiques, toujours modifiables à la main */
 (function () {
   var R = window.REF;
   if (!R) return;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var dep = $('dep'), arr = $('arr'), km = $('km'), hint = $('kmHint');
-  var kmAuto = false; // true = la valeur de km vient du rÃ©fÃ©rentiel et n'a pas Ã©tÃ© retouchÃ©e
+  var kmAuto = false; // true = la valeur de km vient du référentiel et n'a pas été retouchée
 
   $('placesDl').innerHTML = R.suggestions().map(function (p) {
     return '<option value="' + esc(p) + '"></option>';
@@ -952,7 +947,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   // Saisie utilisateur dans km : on reprend la main, la valeur devient manuelle
   km.addEventListener('input', function (e) { if (e.isTrusted) setAuto(false); });
 
-  // RÃ¨gle mÃ©tier : kilomÃ¨tre entamÃ© = kilomÃ¨tre dÃ». Le champ ne garde qu'un entier arrondi au supÃ©rieur.
+  // Règle métier : kilomètre entamé = kilomètre dû. Le champ ne garde qu'un entier arrondi au supérieur.
   function normalizeKm() {
     var raw = String(km.value).trim().replace(',', '.');
     if (raw === '') return;
@@ -972,7 +967,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
   }
 
-  // Efface le km seulement s'il provient du rÃ©fÃ©rentiel (un km saisi Ã  la main est conservÃ©)
+  // Efface le km seulement s'il provient du référentiel (un km saisi à la main est conservé)
   function clearAutoKm() {
     if (kmAuto) km.value = '';
     setAuto(false);
@@ -994,13 +989,13 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     }
 
     var f = R.forfaitFor(a, b);
-    var label = f === 'toulon' ? 'Agglo Grand Toulon' : 'DÃ©partemental';
+    var label = f === 'toulon' ? 'Agglo Grand Toulon' : 'Départemental';
     if (f) setZone(f);
 
-    // MÃªme commune au dÃ©part et Ã  l'arrivÃ©e : trajet intramuros, pas de distance rÃ©fÃ©rentiel
+    // Même commune au départ et à l'arrivée : trajet intramuros, pas de distance référentiel
     if (R.norm(a) === R.norm(b)) {
       clearAutoKm();
-      hint.textContent = 'MÃªme commune au dÃ©part et Ã  l\'arrivÃ©e : saisissez le kilomÃ©trage manuellement.';
+      hint.textContent = 'Même commune au départ et à l\'arrivée : saisissez le kilométrage manuellement.';
       notifyCalc();
       return;
     }
@@ -1010,15 +1005,15 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       if (km.value === '' || kmAuto) {
         km.value = String(d);
         setAuto(true);
-        hint.innerHTML = '<span class="kmAutoNote">KilomÃ©trage prÃ©-rempli automatiquement depuis le rÃ©fÃ©rentiel.</span><br>Forfait ' + label + ' suggÃ©rÃ©.';
+        hint.innerHTML = '<span class="kmAutoNote">Kilométrage pré-rempli automatiquement depuis le référentiel.</span><br>Forfait ' + label + ' suggéré.';
       } else {
         setAuto(false);
-        hint.textContent = 'Distance rÃ©fÃ©rentiel ' + d + ' km (' + a + ' â ' + b + ') non appliquÃ©e : kilomÃ©trage dÃ©jÃ  saisi Ã  la main. Forfait ' + label + ' suggÃ©rÃ©.';
+        hint.textContent = 'Distance référentiel ' + d + ' km (' + a + ' → ' + b + ') non appliquée : kilométrage déjà saisi à la main. Forfait ' + label + ' suggéré.';
       }
     } else {
-      // Trajet absent du rÃ©fÃ©rentiel : on vide l'ancien km automatique pour Ã©viter une erreur
+      // Trajet absent du référentiel : on vide l'ancien km automatique pour éviter une erreur
       clearAutoKm();
-      hint.textContent = 'Trajet absent du rÃ©fÃ©rentiel : saisissez les km. Forfait ' + label + ' suggÃ©rÃ© (modifiable).';
+      hint.textContent = 'Trajet absent du référentiel : saisissez les km. Forfait ' + label + ' suggéré (modifiable).';
     }
     notifyCalc();
   }
@@ -1028,7 +1023,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   arr.addEventListener('input', update);
   arr.addEventListener('change', update);
 
-  // RÃ©initialisation : on vide dÃ©part/arrivÃ©e si le calcul a bien Ã©tÃ© remis Ã  zÃ©ro
+  // Réinitialisation : on vide départ/arrivée si le calcul a bien été remis à zéro
   function afterReset() {
     setTimeout(function () {
       if (km.value === '') { dep.value = ''; arr.value = ''; hint.textContent = ''; setAuto(false); }
