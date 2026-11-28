@@ -781,15 +781,28 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     var d = new Date(data.updated);
     setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
   }
+  var SYNC_HOSTS = ['https://eapi.pcloud.com', 'https://api.pcloud.com'];
   $('codeSyncBtn').addEventListener('click', function () {
     setSync('Synchronisation en cours…');
-    fetch('https://api.pcloud.com/getpublinkdownload?code=' + SYNC_CODE)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j || j.result !== 0 || !j.hosts || !j.hosts.length || !j.path) throw new Error('lien');
-        return fetch('https://' + j.hosts[0] + j.path).then(function (r) { return r.json(); });
-      })
-      .then(function (d) { applyRemote(parseRemote(d)); })
+    var last = null;
+    (function tryApi(i) {
+      if (i >= SYNC_HOSTS.length) return Promise.reject(last || new Error('api'));
+      return fetch(SYNC_HOSTS[i] + '/getpublinkdownload?code=' + encodeURIComponent(SYNC_CODE))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || j.result !== 0 || !j.hosts || !j.hosts.length || !j.path) throw new Error('lien');
+          return j;
+        })
+        .catch(function (e) { last = e; return tryApi(i + 1); });
+    })(0).then(function (j) {
+      var tryHost = function (k, lastErr) {
+        if (k >= j.hosts.length) return Promise.reject(lastErr || new Error('dl'));
+        return fetch('https://' + j.hosts[k] + j.path)
+          .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+          .catch(function (e) { return tryHost(k + 1, e); });
+      };
+      return tryHost(0);
+    }).then(function (d) { applyRemote(parseRemote(d)); })
       .catch(function () {
         setSync('Synchronisation automatique impossible depuis cet appareil. Importez le fichier codes_acces.json ci-dessous.');
         $('codeMaint').open = true;
