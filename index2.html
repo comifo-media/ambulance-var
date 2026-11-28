@@ -195,7 +195,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   <nav class="menu-grid" aria-label="Menu principal">
     <button class="menu-btn" type="button" data-go="ambulance"><span class="ico">🚑</span>Ambulance<small>Simulateur / Calculateur ASSU</small></button>
     <button class="menu-btn" type="button" data-go="vsl"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M6 41v-7c0-3 3-5 5-5l7-3 6-8c1-2 4-3 7-3h12c3 0 5 2 7 4l6 7 5 3c3 1 4 3 4 5v7c0 2-2 3-3 3h-5a7 7 0 0 0-14 0h-8a7 7 0 0 0-14 0H8c-2 0-2-2-2-3z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M25 18h13l6 8H21z" fill="#334155" opacity=".9"/><path d="M32 26v15" stroke="#94a3b8" stroke-width="1"/><g stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"><line x1="39" y1="31" x2="39" y2="39"/><line x1="35.5" y1="33" x2="42.5" y2="37"/><line x1="35.5" y1="37" x2="42.5" y2="33"/></g><circle cx="16" cy="44" r="6.5" fill="#1e293b"/><circle cx="16" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="48" cy="44" r="6.5" fill="#1e293b"/><circle cx="48" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="58" cy="33" r="1.5" fill="#facc15"/><rect x="6" y="32" width="1.5" height="4" rx="0.5" fill="#ef4444"/></svg></span>VSL<small>Simulateur / Calculateur VSL</small></button>
-    <button class="menu-btn" type="button" data-go="km"><span class="ico">📏</span>Référentiel KM<small>Distances conventionnelles</small></button>
+    <button class="menu-btn" type="button" data-go="km"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M10 56 L26 8 H38 L54 56 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M32 10 V16 M32 24 V32 M32 40 V48" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 8 H38" stroke="#334155" stroke-width="1.5"/></svg></span>Référentiel KM<small>Distances conventionnelles</small></button>
     <button class="menu-btn" type="button" data-go="tarifs"><span class="ico">💶</span>Référentiel Tarifs<small>Grille SEFI 2025 / CPAM</small></button>
     <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Sync pCloud / import local</small></button>
     <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></button>
@@ -460,8 +460,8 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   </div>
   <div class="pad">
     <div class="tabs" role="tablist" id="hopEtab">
-      <button type="button" role="tab" data-etab="sa" class="on" aria-selected="true">Sainte-Anne (Étab. 2)</button>
-      <button type="button" role="tab" data-etab="sm" aria-selected="false">Sainte-Musse (Étab. 1)</button>
+      <button type="button" role="tab" data-etab="sm" class="on" aria-selected="true">Sainte-Musse (Étab. 1)</button>
+      <button type="button" role="tab" data-etab="sa" aria-selected="false">Sainte-Anne (Étab. 2)</button>
     </div>
     <div class="tabs" role="tablist" id="hopType">
       <button type="button" role="tab" data-type="all" class="on" aria-selected="true">Tous</button>
@@ -696,7 +696,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     ['Urgences La Seyne', '04.94.11.31.31'],
     ['Caisson HIA Sainte-Anne', '04.83.16.21.82']
   ];
-  var etab = 'sa', type = 'all';
+  var etab = 'sm', type = 'all';
   var list = document.getElementById('hopList');
   var input = document.getElementById('hopSearch');
   var count = document.getElementById('hopCount');
