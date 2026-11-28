@@ -684,17 +684,18 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   var count = document.getElementById('hopCount');
   var urg = document.getElementById('hopUrg');
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   urg.innerHTML = '<h2>Numéros d\'urgence</h2>' + URG.map(function (u) {
     return '<div class="ul"><span>' + esc(u[0]) + '</span><a href="tel:' + u[1].replace(/\./g, '') + '">' + esc(u[1]) + '</a></div>';
   }).join('');
   function draw() {
     var q = norm(input.value.trim());
     var items = DATA.filter(function (x) {
-      if (x.e !== etab) return false;
+      if (String(x.e).toLowerCase() !== etab) return false;
       if (type !== 'all' && x.t !== type) return false;
       if (!q) return true;
-      return norm([x.s, x.n, x.z, TYPE[x.t]].join(' ')).indexOf(q) !== -1;
+      var hay = norm([x.s, x.n, x.z, TYPE[x.t]].join(' ')).split(' ');
+      return q.split(' ').every(function (tok) { return hay.some(function (w) { return w.indexOf(tok) === 0; }); });
     });
     count.textContent = items.length + ' service' + (items.length > 1 ? 's' : '') + ' · ' + ETAB[etab] + (type === 'all' ? '' : ' · ' + TYPE[type]);
     if (!items.length) { list.innerHTML = '<div class="hopEmpty">Aucun résultat.</div>'; return; }
