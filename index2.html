@@ -683,7 +683,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     if (/sass/.test(s)) return 'SASS';
     if (/porte/.test(s)) return 'Porte';
     if (/casier/.test(s)) return 'Casier';
-    return 'Autre accès';
+    return 'Numéro d\'identification';
   }
   function msg(t) { var m = $('codeMsg'); m.style.display = 'block'; m.textContent = t; }
   function card(x) {
@@ -691,8 +691,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     return '<article class="codeCard"><span class="codeType">' + esc(t) + '</span>' +
       '<div class="codeName">' + esc(p.place) + '</div>' +
       (p.detail ? '<div class="codeSub">' + esc(p.detail) + '</div>' : '') +
-      '<div class="codeRow"><span class="codeVal">' + esc(x.c) + '</span>' +
-      '<button class="codeCopy" type="button" data-copy="' + esc(x.c) + '">Copier</button></div></article>';
+      '<div class="codeRow"><span class="codeVal">' + esc(x.c) + '</span></div></article>';
   }
   function render() {
     var q = norm($('codeSearch').value);
