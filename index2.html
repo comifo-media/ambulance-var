@@ -782,29 +782,19 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
   }
   var SYNC_HOSTS = ['https://eapi.pcloud.com', 'https://api.pcloud.com'];
+  var GIST_URL = 'https://gist.githubusercontent.com/comifo-media/96be62db444323965ca2fdbf5c5eddea/raw/codes.json';
   $('codeSyncBtn').addEventListener('click', function () {
     setSync('Synchronisation en cours…');
-    var last = null;
-    (function tryApi(i) {
-      if (i >= SYNC_HOSTS.length) return Promise.reject(last || new Error('api'));
-      return fetch(SYNC_HOSTS[i] + '/getpublinkdownload?code=' + encodeURIComponent(SYNC_CODE))
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (!j || j.result !== 0 || !j.hosts || !j.hosts.length || !j.path) throw new Error('lien');
-          return j;
-        })
-        .catch(function (e) { last = e; return tryApi(i + 1); });
-    })(0).then(function (j) {
-      var tryHost = function (k, lastErr) {
-        if (k >= j.hosts.length) return Promise.reject(lastErr || new Error('dl'));
-        return fetch('https://' + j.hosts[k] + j.path)
-          .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-          .catch(function (e) { return tryHost(k + 1, e); });
-      };
-      return tryHost(0);
-    }).then(function (d) { applyRemote(parseRemote(d)); })
-      .catch(function () {
-        setSync('Synchronisation automatique bloquée par le navigateur (CORS pCloud). Utilisez l’import de fichier ci-dessous ou un lien direct de dossier Public.');
+    fetch(GIST_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) {
+        var items = parseRemote(d);
+        if (!items.length) throw new Error('vide');
+        applyRemote(items);
+        msg(items.length + ' code(s) chargé(s) depuis le Gist.');
+      })
+      .catch(function (e) {
+        setSync('Synchronisation impossible (' + (e && e.message ? e.message : 'erreur réseau') + '). Utilisez l’import de fichier ci-dessous.');
         $('codeMaint').open = true;
       });
   });
