@@ -729,24 +729,38 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     items.forEach(function (x) { if (!groups[x.n]) { groups[x.n] = []; order.push(x.n); } groups[x.n].push(x); });
     list.innerHTML = order.map(function (g) {
       return '<div class="hopGroup">' + esc(g) + '</div>' + groups[g].map(function (x) {
-        var sc = sectorClass(x.e, x.z);
+        var ss = sectorStyle(x.z);
         return '<div class="hopCard ' + x.t + '"><div class="nm">' + esc(x.s) + '</div><div class="meta">' +
           '<span class="tag t">' + esc(TYPE[x.t]) + '</span>' +
           '<span class="tag">' + esc(x.n) + '</span>' +
-          (x.z && x.z !== '-' ? '<span class="tag' + (sc ? ' sec ' + sc : '') + '">Secteur : ' + esc(x.z) + '</span>' : '') +
+          (x.z && x.z !== '-' ? '<span class="tag' + (ss ? ' sec' : '') + '"' + (ss ? ' style="' + ss + '"' : '') + '>Secteur : ' + esc(x.z) + '</span>' : '') +
           '</div></div>';
       }).join('');
     }).join('');
   }
-  var SECTOR = {
-    sa: { 'Est': 'sec-jaune', 'Centre': 'sec-vert', 'Ouest': 'sec-bleu-fonce' },
-    sm: { 'Jaune': 'sec-jaune', 'Bleu': 'sec-bleu', 'Rose': 'sec-rose' }
+  // Couleurs de secteur en fond plein (style inline + !important : aucune règle CSS ne peut les écraser)
+  var SECTOR_COLORS = {
+    jaune: { bg: '#eab308', fg: '#0f172a' },
+    vert: { bg: '#16a34a', fg: '#ffffff' },
+    ouest: { bg: '#1e40af', fg: '#ffffff' },
+    centre: { bg: '#16a34a', fg: '#ffffff' },
+    est: { bg: '#eab308', fg: '#0f172a' },
+    bleu: { bg: '#2563eb', fg: '#ffffff' },
+    rose: { bg: '#db2777', fg: '#ffffff' }
   };
-  function sectorClass(e, z) {
-    var key = String(z || '').trim();
-    if (e === 'sm') key = key.split(/[\s,\/]+/)[0];
-    var m = SECTOR[e] || {};
-    return Object.prototype.hasOwnProperty.call(m, key) ? m[key] : '';
+  // Mots-clés reconnus, dans l'ordre de priorité en cas d'égalité de position (ouest avant est)
+  var SECTOR_KEYS = ['ouest', 'centre', 'est', 'bleu', 'jaune', 'rose'];
+  function sectorStyle(z) {
+    var t = String(z || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    if (!t || t === '-') return '';
+    var best = null, bestPos = Infinity;
+    SECTOR_KEYS.forEach(function (k) {
+      var m = new RegExp('(^|[^a-z])' + k + '([^a-z]|$)').exec(t);
+      if (m && m.index < bestPos) { bestPos = m.index; best = k; }
+    });
+    if (!best) return '';
+    var c = SECTOR_COLORS[best];
+    return 'display:inline-block !important;background:' + c.bg + ' !important;background-color:' + c.bg + ' !important;color:' + c.fg + ' !important;font-weight:700 !important;padding:4px 10px !important;border-radius:999px !important;border:0 !important;';
   }
   document.querySelectorAll('[data-etab]').forEach(function (b) {
     b.addEventListener('click', function () {
