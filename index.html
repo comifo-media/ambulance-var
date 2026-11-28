@@ -91,7 +91,7 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
 .refFoot{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.35}
 .refLinkBtn{display:inline-block;margin-top:12px;text-decoration:none}
 .autoKm{background:#ffe680 !important;color:#1b2130 !important;border-color:#e0b400 !important}
-.kmAutoNote{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#ffe680;color:#1b2130;font-size:.8rem}
+.kmAutoNote{display:inline-block;margin-top:6px;color:#e6a100;font-size:.8rem}
 .kmHelp{margin-top:8px;font-size:.85rem;color:var(--txt);line-height:1.45}
 .kmYellow{color:#e6a100;font-weight:600}
 </style>
@@ -559,7 +559,7 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
       if (km.value === '' || kmAuto) {
         km.value = String(d);
         setAuto(true);
-        hint.innerHTML = '<span class="kmAutoNote">Kilométrage prérempli automatiquement depuis le référentiel : ' + d + ' km (' + esc(a) + ' → ' + esc(b) + ')</span><br>Forfait ' + label + ' suggéré.';
+        hint.innerHTML = '<span class="kmAutoNote">Kilométrage pré-rempli automatiquement depuis le référentiel.</span><br>Forfait ' + label + ' suggéré.';
       } else {
         setAuto(false);
         hint.textContent = 'Distance référentiel ' + d + ' km (' + a + ' → ' + b + ') non appliquée : kilométrage déjà saisi à la main. Forfait ' + label + ' suggéré.';
