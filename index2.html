@@ -730,9 +730,10 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     list.innerHTML = order.map(function (g) {
       return '<div class="hopGroup">' + esc(g) + '</div>' + groups[g].map(function (x) {
         var ss = sectorStyle(x.z);
+        var tb = typeBadge(x);
         return '<div class="hopCard ' + x.t + '"><div class="nm">' + esc(x.s) + '</div><div class="meta">' +
-          '<span class="tag t">' + esc(TYPE[x.t]) + '</span>' +
-          '<span class="tag">' + esc(x.n) + '</span>' +
+          '<span class="tag t"' + (tb.style ? ' style="' + tb.style + '"' : '') + '>' + esc(tb.label) + '</span>' +
+          '<span class="tag niv" style="' + pill('#475569', '#ffffff') + '">' + esc(x.n) + '</span>' +
           (x.z && x.z !== '-' ? '<span class="tag' + (ss ? ' sec' : '') + '"' + (ss ? ' style="' + ss + '"' : '') + '>Secteur : ' + esc(x.z) + '</span>' : '') +
           '</div></div>';
       }).join('');
@@ -750,6 +751,17 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   };
   // Mots-clés reconnus, dans l'ordre de priorité en cas d'égalité de position (ouest avant est)
   var SECTOR_KEYS = ['ouest', 'centre', 'est', 'bleu', 'jaune', 'rose'];
+  // Badges de type et de niveau : fond plein, style inline + !important
+  function pill(bg, fg) {
+    return 'display:inline-block !important;background:' + bg + ' !important;background-color:' + bg + ' !important;color:' + fg + ' !important;font-weight:700 !important;padding:4px 10px !important;border-radius:999px !important;border:0 !important;';
+  }
+  function typeBadge(x) {
+    if (x.t === 'autre') {
+      if (/urgence/i.test(x.s)) return { label: 'Urgences', style: pill('#dc2626', '#ffffff') };
+      return { label: 'Accueil / Logistique', style: pill('#e2e8f0', '#0f172a') };
+    }
+    return { label: TYPE[x.t], style: '' };
+  }
   function sectorStyle(z) {
     var t = String(z || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     if (!t || t === '-') return '';
