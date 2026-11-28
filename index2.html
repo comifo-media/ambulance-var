@@ -467,7 +467,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
     <div id="codeList"></div>
     <details class="codeMaint" id="codeMaint">
-      <summary>Mise à jour des codes</summary>
+      <summary>Mise à jour manuelle des codes</summary>
       <p class="note-soft" style="margin-top:0">Les codes sont enregistrés sur cet appareil et restent consultables hors connexion. Importez le fichier JSON des codes, ou une liste « Nom;Code » par ligne (un nom existant est mis à jour).</p>
       <input type="file" id="codeFile" accept=".json,application/json" style="color:var(--muted)">
       <textarea id="codeIn" placeholder="Ex : Porte Hyères;ABC123"></textarea>
@@ -804,7 +804,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
       return tryHost(0);
     }).then(function (d) { applyRemote(parseRemote(d)); })
       .catch(function () {
-        setSync('Synchronisation automatique impossible depuis cet appareil. Importez le fichier codes_acces.json ci-dessous.');
+        setSync('Synchronisation automatique bloquée par le navigateur (CORS pCloud). Utilisez l’import de fichier ci-dessous ou un lien direct de dossier Public.');
         $('codeMaint').open = true;
       });
   });
