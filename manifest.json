@@ -1,6 +1,6 @@
 {
-  "name": "Ambulance Var - Tarifs 2025",
-  "short_name": "Ambulance Var",
+  "name": "FactAmbu - Tarifs 2025",
+  "short_name": "FactAmbu",
   "description": "Calculateur de facture ambulance, Var (83), grille 2025. Fonctionne hors ligne.",
   "start_url": "./index.html",
   "scope": "./",
