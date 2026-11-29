@@ -218,3 +218,6 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 
 /* ---- Bouton ← Menu : fond slate contrasté + bordure (visibilité) ---- */
 .subbar .btn[data-back]{background:#334155 !important;border:1px solid #475569 !important;color:#f8fafc !important}
+
+/* ---- Référentiel KM : distances en blanc gras ---- */
+#kmList .listItem span.m{color:#ffffff !important;font-weight:700 !important}
