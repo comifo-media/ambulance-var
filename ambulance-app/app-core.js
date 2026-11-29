@@ -197,7 +197,7 @@
     var d = new Date(syncData.updated);
     setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
   }
-  var GIST_URL = 'https://gist.githubusercontent.com/comifo-media/96be62db444323965ca2fdbf5c5eddea/raw/codes.json';
+  var GIST_URL = 'https://gist.githubusercontent.com/comifo-media/e811a59667cb8a4ca9066a2c1d0dd5c7/raw/f608f7be7434089d6b3b8ba22dd4f8c9bda2414c/codes.json';
   $('codeSyncBtn').addEventListener('click', function () {
     setSync('Synchronisation en cours…');
     fetch(GIST_URL + '?t=' + Date.now(), { cache: 'no-store' })
