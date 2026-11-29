@@ -151,13 +151,80 @@
 <section class="view" id="view-vsl">
   <div class="subbar">
     <button class="btn ghost small" type="button" data-back>← Menu</button>
-    <h2>VSL · Calculateur</h2>
+    <h2>VSL · Calculateur SEFI 2025</h2>
+    <button class="btn ghost small" id="vslReset" type="button">Réinitialiser</button>
   </div>
-  <div class="pad">
-    <div class="placeholder card">
-      <p style="font-size:2rem;margin:0">🛣️</p>
-      <p><strong style="color:var(--acc)">Calculateur VSL en cours de finalisation</strong></p>
-      <p class="note-soft">Cette vue sera disponible prochainement.</p>
+  <div class="wrap">
+    <div>
+      <section class="card">
+        <h2>Trajet</h2>
+        <div class="field" style="margin-top:0">
+          <label for="vslDep">Origine (commune)</label>
+          <input type="text" id="vslDep" list="vslPlaces" autocomplete="off" placeholder="ex : Toulon" style="font-size:17px">
+        </div>
+        <div class="field">
+          <label for="vslArr">Destination (commune)</label>
+          <input type="text" id="vslArr" list="vslPlaces" autocomplete="off" placeholder="ex : Hyères" style="font-size:17px">
+        </div>
+        <datalist id="vslPlaces"></datalist>
+        <div class="field">
+          <label for="vslKm">Kilomètres (saisie directe possible, km entamé = km dû)</label>
+          <input type="number" id="vslKm" min="0" step="1" inputmode="numeric" placeholder="0" style="font-size:17px">
+        </div>
+        <div class="locked" id="vslKmHint"></div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2>Forfait</h2>
+        <div class="seg">
+          <label><input type="radio" name="vslZone" value="dep" checked>Départemental</label>
+          <label><input type="radio" name="vslZone" value="toulon">Agglomération</label>
+        </div>
+        <div class="locked">Forfait de base : 15,75 € (suggéré selon le trajet, modifiable)</div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2>Période</h2>
+        <div class="seg three">
+          <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal<br><small>0 %</small></label>
+          <label><input type="radio" name="vslPeriod" value="we">Samedi après-midi / Dimanche / Férié<br><small>+25 %</small></label>
+          <label><input type="radio" name="vslPeriod" value="nuit">Nuit (20h - 08h)<br><small>+50 %</small></label>
+        </div>
+        <div class="note">Majorations appliquées au forfait et à la valorisation trajet court. Les kilomètres ne sont jamais majorés.</div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>Transport simultané</h2>
+        <div class="seg three">
+          <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>individuel</small></label>
+          <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
+          <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
+        </div>
+        <div class="note">L'abattement s'applique à la facture de chaque patient (hors péages et suppléments).</div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2>Péages et suppléments</h2>
+        <div class="field" style="margin-top:0">
+          <label for="vslPeage">Péages éventuels (€, total véhicule, hors abattement)</label>
+          <input type="number" id="vslPeage" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
+        </div>
+        <div class="field">
+          <label for="vslSupp">Suppléments éventuels (€ par patient, hors abattement)</label>
+          <input type="number" id="vslSupp" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2>Résultat</h2>
+        <table id="vslDetail"></table>
+        <div class="rowline" style="border:0;padding-top:10px"><span>Prix par patient (net à facturer par bon de transport)</span><strong id="vslPerPatient">0,00 €</strong></div>
+        <div class="total" id="vslVehicleBox" style="display:none"><span id="vslVehicleLbl"></span><span id="vslVehicle">0,00 €</span></div>
+        <div class="total"><span id="vslTotalLbl">Total à facturer</span><span id="vslTotal">0,00 €</span></div>
+        <div class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</div>
+      </section>
     </div>
   </div>
 </section>
@@ -173,7 +240,7 @@
       <input type="text" id="kmSearch" class="search" placeholder="Rechercher une commune (ex : Hyères)" autocomplete="off">
     </div>
     <div class="card"><div id="kmList"></div></div>
-    <p class="note-soft">Distances conventionnelles issues du référentiel kilométrique Var (grilles 2025). Les kilomètres entamés sont dus.</p>
+    <p class="note-soft">Distances conventionnelles issues du référentiel kilométrique Var (grilles 2025).</p>
   </div>
 </section>
 
@@ -305,5 +372,6 @@
 <script src="ambulance-app/app-core.js"></script>
 <script src="ambulance-app/app-hopitaux.js"></script>
 <script src="ambulance-app/tarifs.js"></script>
+<script src="ambulance-app/app-vsl.js"></script>
 </body>
 </html>
