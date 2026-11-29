@@ -1,4 +1,4 @@
-/* ---- Calculateur VSL : tarifs SEFI 2025. Calcul POUR UN PATIENT : son trajet, ses km, son forfait, son abattement. ---- */
+/* ---- Calculateur VSL : tarifs SEFI 2025. Calcul POUR UN PATIENT : son trajet, ses km, son forfait, ses suppléments, son abattement. ---- */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -8,14 +8,17 @@
   var num = function (x) { var v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  // Tarifs VSL SEFI 2025 (valeurs transmises pour la mission).
-  var FORFAIT = 15.75;      // forfait de base, identique pour l'agglo Grand Toulon et le départemental
-  var KM_INCL = 3;          // km inclus dans le forfait (validé : Toulon -> Hyères 20 km = 15,75 + 17 x 1,10 = 34,45)
-  var KM_RATE = 1.10;       // tarif kilométrique au-delà des km inclus (non majoré)
+  // Tarifs VSL SEFI 2025 (Majoré SEFI).
+  var FORFAIT = 15.75;      // forfait de base, départemental et agglomération
+  var KM_INCL = 3;          // km inclus dans le forfait (contrôlé : Toulon -> Hyères 20 km = 15,75 + 17 x 1,10 = 34,45)
+  var KM_RATE = 1.10;       // tarif kilométrique au-delà des km inclus (jamais majoré)
   var VTC_0_7 = 8.54;       // valorisation trajet court, 0 à 7 km
   var VTC = { 8: 7.68, 9: 7.03, 10: 6.35, 11: 5.22, 12: 4.62, 13: 4.01, 14: 3.41, 15: 2.80, 16: 2.07, 17: 1.50, 18: 0.91 };
-  var COEF = { normal: 0, we: 0.25, nuit: 0.5 };   // majorations sur forfait + valorisation trajet court
-  var ABAT = { 1: 0, 2: 0.15, 3: 0.33 };          // abattement transport partagé, selon le nombre de patients dans le véhicule
+  var COEF = { normal: 0, we: 0.25, nuit: 0.5 };   // majorations : forfait + valorisation trajet court uniquement
+  var ABAT = { 1: 0, 2: 0.15, 3: 0.33 };          // abattement transport partagé, sur toute la facture du patient sauf péages
+  var SUPP = { port: 19.07, fauteuil: 30 };        // suppléments remboursables VSL, non cumulables
+
+  var tolls = [];                                   // péages du trajet (hors abattement)
 
   function vtc(km) {
     if (km <= 0 || km > 18) return 0;
@@ -23,27 +26,27 @@
     return VTC[km];
   }
 
-  // Calcul pour UN patient. o = { km, zone, period, patients, peage, supp }
+  // Calcul pour UN patient. o = { km, period, patients, supp, peage }
   function calc(o) {
-    var km = Math.ceil(o.km);                        // un km entamé est un km dû
+    var km = Math.ceil(o.km);                         // un km entamé est un km dû
     var v = vtc(km);
-    var sousTotal = r2(FORFAIT + v);
+    var sousTotal = r2(FORFAIT + v);                  // base majorable
     var coef = COEF[o.period] || 0;
     var majo = r2(sousTotal * coef);
     var kmSup = Math.max(0, km - KM_INCL);
-    var kmAmt = r2(kmSup * KM_RATE);
-    var brut = r2(sousTotal + majo + kmAmt);          // total brut du trajet de ce patient
+    var kmAmt = r2(kmSup * KM_RATE);                  // non majoré
+    var brut = r2(sousTotal + majo + kmAmt);          // total brut du trajet du patient
+    var supp = r2(o.supp || 0);                       // supplément remboursable (non cumulable)
+    var base = r2(brut + supp);                       // montant soumis à l'abattement
     var n = ABAT[o.patients] !== undefined ? o.patients : 1;
     var abatPct = ABAT[n];
-    var abat = r2(brut * abatPct);
-    var net = r2(brut - abat);
-    var supp = r2(o.supp || 0);                       // suppléments de ce patient, hors abattement
-    var peage = r2(o.peage || 0);                     // péages de ce trajet, hors abattement
-    var total = r2(net + supp + peage);               // net à facturer / régler pour ce patient
+    var abat = r2(base * abatPct);
+    var net = r2(base - abat);
+    var peage = r2(o.peage || 0);                     // péages : hors abattement
+    var total = r2(net + peage);                      // net à facturer / régler pour ce patient
     return {
-      km: km, kmSup: kmSup, kmAmt: kmAmt, forfait: FORFAIT, vtc: v, sousTotal: sousTotal,
-      coef: coef, majo: majo, brut: brut, n: n, abatPct: abatPct, abat: abat, net: net,
-      supp: supp, peage: peage, total: total
+      km: km, vtc: v, sousTotal: sousTotal, coef: coef, majo: majo, kmSup: kmSup, kmAmt: kmAmt,
+      brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage, total: total
     };
   }
 
@@ -51,25 +54,30 @@
     var r = document.querySelector('input[name="' + name + '"]:checked');
     return r ? r.value : '';
   }
+  function isChecked(id) { var e = $(id); return !!(e && e.checked); }
+  function tollSum() {
+    return r2(tolls.reduce(function (s, x) { return s + x; }, 0));
+  }
 
   function rows(o, d) {
     var zoneLbl = o.zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon';
     var out = [];
-    out.push(['Forfait de base ' + zoneLbl, d.forfait]);
-    if (d.vtc > 0) out.push(['Valorisation trajet court (' + d.km + ' km)', d.vtc]);
+    out.push(['Forfait de base ' + zoneLbl + ' (majorable)', FORFAIT]);
+    if (d.vtc > 0) out.push(['Valorisation trajet court, ' + d.km + ' km (majorable)', d.vtc]);
     if (d.coef > 0) {
-      out.push(['Sous-total forfait + valorisation', d.sousTotal, 'sub']);
+      out.push(['Sous-total majorable (forfait + trajet court)', d.sousTotal, 'sub']);
       var lab = o.period === 'nuit' ? 'Majoration nuit 20h - 8h (+50 %)' : 'Majoration samedi après-midi / dimanche / férié (+25 %)';
       out.push([lab, d.majo]);
     }
     if (d.kmSup > 0) out.push(['Kilomètres au-delà de ' + KM_INCL + ' km (' + d.kmSup + ' km x 1,10 €, non majorés)', d.kmAmt]);
     out.push(['Total brut (trajet du patient)', d.brut, 'sub']);
+    if (d.supp > 0) out.push(['Supplément remboursable (non cumulable)', d.supp]);
     if (d.abatPct > 0) {
-      out.push(['Abattement transport partagé (' + d.n + ' patients dans le véhicule : -' + Math.round(d.abatPct * 100) + '%)', -d.abat, 'abat']);
+      out.push(['Montant soumis à l\'abattement', d.base, 'sub']);
+      out.push(['Abattement transport partagé (' + d.n + ' patients dans le véhicule : -' + Math.round(d.abatPct * 100) + ' %)', -d.abat, 'abat']);
       out.push(['Net après abattement', d.net, 'sub']);
     }
-    if (d.supp > 0) out.push(['Suppléments de ce patient (hors abattement)', d.supp]);
-    if (d.peage > 0) out.push(['Péages de ce trajet (hors abattement)', d.peage]);
+    if (d.peage > 0) out.push(['Péages (hors abattement)', d.peage]);
     return out;
   }
 
@@ -80,18 +88,26 @@
     }).join('');
   }
 
+  function renderTolls() {
+    $('vslTicketList').innerHTML = tolls.map(function (x, i) {
+      return '<li><span>Péage ' + (i + 1) + '</span><span>' + fmt(x) + ' <button type="button" class="btn ghost small" data-del="' + i + '">Retirer</button></span></li>';
+    }).join('');
+    $('vslPeageTotal').textContent = fmt(tollSum());
+  }
+
   function render() {
     var o = {
       km: num($('vslKm').value),
       zone: radio('vslZone') || 'dep',
       period: radio('vslPeriod') || 'normal',
       patients: parseInt(radio('vslPatients'), 10) || 1,
-      peage: num($('vslPeage').value),
-      supp: num($('vslSupp').value)
+      supp: (isChecked('vslSPort') ? SUPP.port : 0) + (isChecked('vslSFauteuil') ? SUPP.fauteuil : 0),
+      peage: tollSum()
     };
     var d = calc(o);
     $('vslDetail').innerHTML = tableHtml(rows(o, d));
     $('vslTotal').textContent = fmt(d.total);
+    renderTolls();
   }
 
   // Référentiel kilométrique : même comportement que la section Ambulance (km auto en jaune, modifiable)
@@ -149,6 +165,53 @@
     $('vslPlaces').innerHTML = R.suggestions().map(function (p) { return '<option value="' + esc(p) + '"></option>'; }).join('');
   }
 
+  // Suppléments non cumulables : un seul coché à la fois
+  function onSupp(e) {
+    if (!e.target.classList.contains('vslSupp') || !e.target.checked) return;
+    document.querySelectorAll('.vslSupp').forEach(function (c) { if (c !== e.target) c.checked = false; });
+  }
+
+  function addToll() {
+    var v = num($('vslPeageIn').value);
+    if (!v) return;
+    tolls.push(r2(v));
+    $('vslPeageIn').value = '';
+    render();
+  }
+
+  function copyText() {
+    var lines = [];
+    document.querySelectorAll('#vslDetail tr').forEach(function (tr) {
+      var t = tr.querySelectorAll('td');
+      lines.push(t[0].textContent + ' : ' + t[1].textContent);
+    });
+    lines.push('Net à facturer / régler pour ce patient : ' + $('vslTotal').textContent);
+    var text = lines.join('\n');
+    var btn = $('vslCopy');
+    function ok() { btn.textContent = 'Copié ✓'; setTimeout(function () { btn.textContent = 'Copier le devis / la facture'; }, 1500); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (err) { btn.textContent = 'Erreur'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+
+  function resetAll() {
+    ['vslDep', 'vslArr', 'vslKm', 'vslPeageIn'].forEach(function (id) { $(id).value = ''; });
+    setAuto(false);
+    hint.textContent = '';
+    tolls = [];
+    document.querySelectorAll('.vslSupp').forEach(function (c) { c.checked = false; });
+    setZone('dep');
+    document.querySelector('input[name="vslPeriod"][value="normal"]').checked = true;
+    document.querySelector('input[name="vslPatients"][value="1"]').checked = true;
+    render();
+  }
+
   var root = $('view-vsl');
   if (!root) return;
   fillPlaces();
@@ -161,19 +224,18 @@
   });
   root.addEventListener('change', function (e) {
     if (e.target.id === 'vslDep' || e.target.id === 'vslArr') onRoute();
+    onSupp(e);
     render();
+  });
+  root.addEventListener('click', function (e) {
+    var del = e.target.closest('[data-del]');
+    if (del) { tolls.splice(parseInt(del.getAttribute('data-del'), 10), 1); render(); }
   });
 
-  $('vslReset').addEventListener('click', function () {
-    if (!confirm('Réinitialiser le calcul VSL ?')) return;
-    ['vslDep', 'vslArr', 'vslKm', 'vslPeage', 'vslSupp'].forEach(function (id) { $(id).value = ''; });
-    setAuto(false);
-    hint.textContent = '';
-    setZone('dep');
-    document.querySelector('input[name="vslPeriod"][value="normal"]').checked = true;
-    document.querySelector('input[name="vslPatients"][value="1"]').checked = true;
-    render();
-  });
+  $('vslAddToll').addEventListener('click', addToll);
+  $('vslCopy').addEventListener('click', copyText);
+  $('vslReset').addEventListener('click', function () { if (confirm('Réinitialiser le calcul VSL ?')) resetAll(); });
+  $('vslReset2').addEventListener('click', function () { if (confirm('Réinitialiser le calcul VSL ?')) resetAll(); });
 
   render();
 })();
