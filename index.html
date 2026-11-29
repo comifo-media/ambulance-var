@@ -3,107 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1e293b">
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ambulance Var">
-<link rel="apple-touch-icon" href="icons/icon.svg">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-<title>Aide à la facturation ambulance VASP - ASSU</title>
-<style>
-:root{--bg:#f5f6f8;--card:#ffffff;--txt:#1b2130;--muted:#6d7587;--acc:#1b6ca8;--red:#c8323f;--line:#e3e7ee;--ok:#2a9d5c}
-@media (prefers-color-scheme:dark){:root{--bg:#0e131d;--card:#171f2e;--txt:#e9edf5;--muted:#9aa4b8;--acc:#4ea8e8;--red:#ff5b6b;--line:#2a3447;--ok:#44c17d}}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;line-height:1.4}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h1{font-size:1rem;margin:0}
-header small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
-.wrap{max-width:1100px;margin:0 auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.card h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:0 0 10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg.three{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:520px){.seg.three{grid-template-columns:1fr}}
-.seg label{border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;font-size:.92rem}
-.seg small{color:var(--muted);font-size:.75rem}
-.seg label:has(input:checked) small{color:#fff}
-.seg input{display:none}
-.seg label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.seg label:has(input:disabled){opacity:.4;cursor:not-allowed}
-.locked{margin-top:8px;font-size:.8rem;color:var(--muted)}
-.check{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
-.check:last-child{border-bottom:0}
-.check input{width:20px;height:20px;accent-color:var(--acc);flex:0 0 auto}
-.check .p{margin-left:auto;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.c15box{border:2px solid var(--red);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.c15box .check input{accent-color:var(--red)}
-.c15box .check{border:0;padding:4px 0}
-.majNote{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.35}
-.kmRuleMain{margin:6px 0 0;font-size:.85rem;font-weight:600;color:var(--red);line-height:1.35}
-.note{font-size:.8rem;color:var(--muted);margin-top:6px}
-.field{margin-top:10px}
-.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-input[type=number],input[type=text]{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt)}
-.row{display:flex;gap:8px;align-items:center}
-.row input{flex:1}
-.btn{padding:12px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;font-size:.95rem;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.btn.ok{background:var(--ok)}
-.btn.small{padding:6px 10px;font-size:.8rem}
-.tickets small{color:var(--muted);font-weight:400;font-size:.75rem}
-.tickets{list-style:none;margin:8px 0 0;padding:0}
-.tickets li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
-.counter{display:flex;align-items:center;gap:10px}
-.counter button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:1.2rem;cursor:pointer}
-.counter output{min-width:28px;text-align:center;font-weight:700}
-.rowline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line)}
-details summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--acc)}
-details[open] summary{margin-bottom:6px}
-table{width:100%;border-collapse:collapse;font-size:.93rem;table-layout:fixed}
-td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-td.n{width:34%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.head td{font-weight:700;color:var(--acc);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding-top:14px;border-bottom:0}
-tr.vtc td{color:var(--acc);font-weight:700;border-top:1px dashed var(--acc);border-bottom:1px dashed var(--acc)}
-tr.sub td{font-weight:600;border-top:2px solid var(--line)}
-.total{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:14px;padding:16px;border-radius:12px;background:var(--acc);color:#fff;font-size:1.35rem;font-weight:800}
-.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
-@media(max-width:420px){.actions{grid-template-columns:1fr}}
-.actions .btn{padding:14px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:8px;display:none;font-weight:600}
-.refLink{display:block;margin:18px auto 4px;width:max-content;background:none;border:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:6px 12px;border-radius:999px;cursor:pointer}
-.refLink:hover{color:var(--acc);border-color:var(--acc)}
-.sig{margin:0 auto 24px;text-align:center;color:var(--muted);font-size:.72rem;max-width:520px;line-height:1.35}
-dialog.ref{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:88vh;background:var(--card);color:var(--txt);box-shadow:0 10px 40px rgba(0,0,0,.35)}
-dialog.ref::backdrop{background:rgba(10,14,22,.55)}
-.refHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
-.refHead h2{font-size:1rem;margin:0}
-.refBody{padding:6px 16px 18px;font-size:.9rem;overflow:auto;max-height:calc(88vh - 60px)}
-.refBody h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin:18px 0 6px}
-.refBody table{font-size:.88rem}
-.refBody td.n{width:30%}
-.refBody ul{padding-left:18px;margin:6px 0}
-.refBody li{margin:3px 0}
-.refBody a{color:var(--acc)}
-.refBody .small{font-size:.78rem;color:var(--muted)}
-.refBody .kmRule{color:var(--red);font-weight:600;margin:10px 0 0}
-.refFoot{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.35}
-.refLinkBtn{display:inline-block;margin-top:12px;text-decoration:none}
-.autoKm{background:#ffe680 !important;color:#1b2130 !important;border-color:#e0b400 !important}
-.kmAutoNote{display:inline-block;margin-top:6px;color:#e6a100;font-size:.8rem}
-.kmHelp{margin-top:8px;font-size:.85rem;color:var(--txt);line-height:1.45}
-.kmYellow{color:#e6a100;font-weight:600}
-</style>
+<meta name="apple-mobile-web-app-title" content="Aide Facturation">
+<title>Aide à la Facturation &amp; Logistique</title>
+  <link rel="stylesheet" href="ambulance-app/style.css">
+  <style>
+    /* Centrage robuste des boutons du Référentiel Tarifs */
+    .tarifs-picker{width:100%!important;display:flex !important;flex-direction:row;flex-wrap:wrap;justify-content:center !important;align-items:center !important;gap:10px;margin:0 !important;padding:0 !important;float:none !important;text-align:center}
+    .tarifs-picker > .tarif-btn{float:none !important;display:flex !important;flex:0 0 220px !important;max-width:100% !important;margin:0 !important;align-items:center;justify-content:center;flex-direction:column;background:#1759ED !important;border:2px solid #60a5fa !important;color:#ffffff !important;box-shadow:0 4px 14px rgba(23,89,237,.45) !important}
+  </style>
 </head>
 <body>
-<header>
-  <h1>Aide à la facturation ambulance VASP - ASSU<small>Estimation pour Var Assistance</small></h1>
-  <button class="btn ghost small" id="resetBtn" type="button">Réinitialiser</button>
+<header class="app-head" id="appHead">
+  <h1>Aide à la Facturation &amp; Logistique</h1>
+  <p>Transport sanitaire Ambulances · VASP - ASSU</p>
 </header>
 
-<div class="wrap">
+<!-- ============ MENU : grille 2 x 3 ============ -->
+<section class="view active" id="view-menu">
+  <nav class="menu-grid" aria-label="Menu principal">
+    <button class="menu-btn" type="button" data-go="ambulance"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Ambulances<small>Simulateur / Calculateur ASSU</small></button>
+    <button class="menu-btn" type="button" data-go="vsl"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>VSL<small>Simulateur / Calculateur VSL</small></button>
+    <button class="menu-btn" type="button" data-go="km"><span class="ico">🛣️</span>Référentiel KM<small>Distances conventionnelles</small></button>
+    <button class="menu-btn" type="button" data-go="tarifs"><span class="ico">💶</span>Référentiel Tarifs<small>Ambulances / VSL, séparés</small></button>
+    <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Portes, barrières, ascenseurs</small></button>
+    <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></button>
+  </nav>
+</section>
+
+<!-- ============ VUE 1 : AMBULANCE (simulateur complet) ============ -->
+<section class="view" id="view-ambulance">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Ambulances · Facturation VASP - ASSU</h2>
+    <button class="btn ghost small" id="resetBtn" type="button">Réinitialiser</button>
+  </div>
+  <div class="wrap">
   <div>
     <section class="card">
       <h2>Forfait</h2>
@@ -131,7 +69,7 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
         <input type="number" id="km" min="0" step="1" value="" inputmode="numeric" placeholder="0">
       </div>
       <div class="locked" id="kmHint"></div>
-      <a class="btn ghost small refLinkBtn" href="referentiel.html">Consulter le référentiel kilométrique imposé</a>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
       <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
     </section>
 
@@ -209,19 +147,245 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
         <button class="btn ghost" id="resetBtn2" type="button">Réinitialiser</button>
       </div>
       <div class="note">Estimation indicative selon la grille SEFI 2025 retenue. À vérifier avant facturation.</div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="tarifs-amb">Référentiel Tarifs Ambulances</button>
     </section>
   </div>
 </div>
-<div class="toast" id="toast">Copié dans le presse-papiers</div>
+</section>
 
-<button class="refLink" id="refOpen" type="button">ℹ️ Grilles &amp; Références réglementaires</button>
-<p class="sig">Application créée par David et Alix (assistante IA Poke) v 0.70</p>
-<dialog class="ref" id="refDialog" aria-labelledby="refTitle">
-  <div class="refHead">
-    <h2 id="refTitle">Grilles &amp; Références réglementaires</h2>
-    <button class="btn ghost small" id="refClose" type="button" aria-label="Fermer">Fermer</button>
+<!-- ============ VUE 2 : VSL ============ -->
+<section class="view" id="view-vsl">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>VSL · Calculateur SEFI 2025</h2>
+    <button class="btn ghost small" id="vslReset" type="button">Réinitialiser</button>
   </div>
-  <div class="refBody">
+  <div class="wrap">
+  <div>
+    <section class="card">
+      <h2>Forfait</h2>
+      <div class="seg">
+        <label><input type="radio" name="vslZone" value="dep" checked>Départemental</label>
+        <label><input type="radio" name="vslZone" value="toulon">Agglo Grand Toulon</label>
+      </div>
+      <div class="locked">Forfait de base : 15,75 € (Majoré SEFI, suggéré selon le trajet, modifiable)</div>
+      <div class="locked">Forfait majorable (nuit, samedi après-midi, dimanche, férié)</div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Kilométrage</h2>
+      <div class="field" style="margin-top:0">
+        <label for="vslDep">Commune / Lieu de départ</label>
+        <input type="text" id="vslDep" list="vslPlaces" autocomplete="off" placeholder="ex : Toulon" style="font-size:17px">
+      </div>
+      <div class="field">
+        <label for="vslArr">Commune / Lieu d'arrivée</label>
+        <input type="text" id="vslArr" list="vslPlaces" autocomplete="off" placeholder="ex : Hyères" style="font-size:17px">
+      </div>
+      <datalist id="vslPlaces"></datalist>
+      <div class="field">
+        <label for="vslKm">Kilomètres parcourus (km entamé = km dû)</label>
+        <input type="number" id="vslKm" min="0" step="1" inputmode="numeric" placeholder="0" style="font-size:17px">
+      </div>
+      <div class="locked" id="vslKmHint"></div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
+      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <p class="kmRuleMain">Les kilomètres sont jamais majorés, un kilomètre entamé est dû.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>MAJORATIONS</h2>
+      <div class="seg three" id="vslPeriodSeg">
+        <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal<br><small>(8h - 20h)</small></label>
+        <label><input type="radio" name="vslPeriod" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
+        <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
+      </div>
+      <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
+      <p class="kmRuleMain">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Péages autoroutiers</h2>
+      <div class="field" style="margin-top:0">
+        <label for="vslPeageIn">Montant d'un péage (€, décimales possibles)</label>
+        <div class="row">
+          <input type="number" id="vslPeageIn" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
+          <button class="btn" id="vslAddToll" type="button">Ajouter un péage</button>
+        </div>
+      </div>
+      <ul class="tickets" id="vslTicketList"></ul>
+      <div class="rowline" style="border:0;padding-top:8px"><span>Total péages</span><strong id="vslPeageTotal">0,00 €</strong></div>
+      <div class="note" style="margin-top:0;color:#ff5b6b;font-weight:600">Ajoutés au prix coûtant, non soumis à l'abattement.</div>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <h2>Abattement sur transport simultané</h2>
+      <div class="seg three">
+        <label><input type="radio" name="vslPatients" value="1" checked>Sans</label>
+        <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
+        <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
+      </div>
+      <p class="kmRuleMain">L'abattement s'applique à la totalité de la facture, hors péages</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Suppléments remboursables (non cumulables, non soumis à majoration)</h2>
+      <label class="check"><input type="checkbox" class="vslSupp" id="vslSPort"> Prise en charge port / gare / aéroport <span class="p">19,07 €</span></label>
+      <label class="check"><input type="checkbox" class="vslSupp" id="vslSFauteuil"> Patient sur son fauteuil roulant (par trajet) <span class="p">30,00 €</span></label>
+      <p class="kmRuleMain">Montants fixes non majorés et non cumulables.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Résumé du calcul (ce patient)</h2>
+      <table id="vslDetail"></table>
+      <div class="total"><span>Net à facturer / régler pour ce patient</span><span id="vslTotal">0,00 €</span></div>
+      <div class="actions">
+        <button class="btn ok" id="vslCopy" type="button">Copier le devis / la facture</button>
+        <button class="btn ghost" id="vslReset2" type="button">Réinitialiser</button>
+      </div>
+      <div class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="tarifs-vsl">Référentiel Tarifs VSL</button>
+    </section>
+  </div>
+</div>
+</section>
+
+<!-- ============ VUE 3 : REFERENTIEL KM ============ -->
+<section class="view" id="view-km">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel KM</h2>
+  </div>
+  <div class="pad">
+    <div class="field" style="margin-top:0">
+      <input type="text" id="kmSearch" class="search" placeholder="Rechercher une commune (ex : Hyères)" autocomplete="off">
+    </div>
+    <div class="card"><div id="kmList"></div></div>
+    <p class="note-soft">Distances conventionnelles issues du référentiel kilométrique Var (grilles 2025).</p>
+  </div>
+</section>
+
+<!-- ============ VUE 4 : CHOIX DU REFERENTIEL TARIFS ============ -->
+<section class="view" id="view-tarifs">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel Tarifs</h2>
+  </div>
+  <div class="pad">
+    <p class="note-soft" style="margin:0 0 12px">Choisissez le référentiel. Les deux tarifs sont séparés : les taux de nuit, de week-end et de valorisation trajet court ne sont pas les mêmes.</p>
+    <div class="tarifs-picker">
+      <button class="menu-btn tarif-btn" type="button" data-go="tarifs-vsl"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif VSL<small style="color:#dbeafe">Véhicule sanitaire léger</small></button>
+      <button class="menu-btn tarif-btn" type="button" data-go="tarifs-amb"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif Ambulance<small style="color:#dbeafe">Transport assis / couché</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VUE 4a : REFERENTIEL TARIFS VSL ============ -->
+<section class="view" id="view-tarifs-vsl">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel Tarifs VSL</h2>
+    <button class="btn ghost small" type="button" data-go="vsl">Calculette VSL</button>
+  </div>
+  <div class="pad">
+    <div class="card refBody">
+    <h2 style="font-size:1.05rem;color:#f8fafc;margin:0 0 4px">VSL · Véhicule sanitaire léger (SEFI 2025)</h2>
+    <p class="small" style="margin:0 0 6px">Tarifs du document VSL transmis. Valeurs indicatives, à vérifier avant facturation.</p>
+
+    <h3>1. Forfaits (3 km inclus)</h3>
+    <table>
+      <tr><td>Forfait départemental (Majoré SEFI, utilisé dans le calculateur)</td><td class="n">15,75 €</td></tr>
+      <tr><td>Forfait agglomération Grand Toulon (Majoré SEFI)</td><td class="n">15,75 €</td></tr>
+    </table>
+    <p class="small">Le document mentionne aussi un forfait Socle à 12,11 € (non utilisé dans le calculateur).</p>
+
+    <h3>2. Kilométrage</h3>
+    <table>
+      <tr><td>Taux kilométrique au-delà des 3 km inclus (Majoré SEFI)</td><td class="n">1,10 € / km</td></tr>
+    </table>
+    <p class="small">Taux Socle indiqué dans le document : 0,93 € / km (non utilisé dans le calculateur).</p>
+    <p class="kmRule">Les kilomètres ne sont jamais majorés.</p>
+
+    <h3>3. Valorisation trajet court (0 à 18 km)</h3>
+    <table>
+      <tr><td>0 à 7 km</td><td class="n">8,54 €</td></tr>
+      <tr><td>8 km</td><td class="n">7,68 €</td></tr>
+      <tr><td>9 km</td><td class="n">7,03 €</td></tr>
+      <tr><td>10 km</td><td class="n">6,35 €</td></tr>
+      <tr><td>11 km</td><td class="n">5,22 €</td></tr>
+      <tr><td>12 km</td><td class="n">4,62 €</td></tr>
+      <tr><td>13 km</td><td class="n">4,01 €</td></tr>
+      <tr><td>14 km</td><td class="n">3,41 €</td></tr>
+      <tr><td>15 km</td><td class="n">2,80 €</td></tr>
+      <tr><td>16 km</td><td class="n">2,07 €</td></tr>
+      <tr><td>17 km</td><td class="n">1,50 €</td></tr>
+      <tr><td>18 km</td><td class="n">0,91 €</td></tr>
+    </table>
+    <p class="small">Au-delà de 18 km, pas de valorisation trajet court. Un km entamé est un km dû.</p>
+
+    <h3>4. Majorations (forfait et valorisation trajet court uniquement)</h3>
+    <table>
+      <tr><td>Jour normal</td><td class="n">0 %</td></tr>
+      <tr><td>Nuit (20 h à 8 h)</td><td class="n">+50 %</td></tr>
+      <tr><td>Samedi après 12 h, dimanche et jours fériés</td><td class="n">+25 %</td></tr>
+    </table>
+
+    <h3>5. Suppléments remboursables (montants fixes)</h3>
+    <table>
+      <tr><td>Prise en charge port / gare / aéroport</td><td class="n">19,07 €</td></tr>
+      <tr><td>Patient sur son fauteuil roulant (par trajet)</td><td class="n">30,00 €</td></tr>
+    </table>
+    <p class="small">Non cumulables. Non soumis à majoration. Soumis à l'abattement transport simultané.</p>
+
+    <h3>6. Abattement transport simultané (sur toute la facture, sauf péages)</h3>
+    <table>
+      <tr><td>1 patient (sans abattement)</td><td class="n">0 %</td></tr>
+      <tr><td>2 patients</td><td class="n">-15 %</td></tr>
+      <tr><td>3 patients</td><td class="n">-33 %</td></tr>
+    </table>
+
+    <h3>7. Péages</h3>
+    <p class="small">Tarif en vigueur, au prix coûtant. Hors majoration et hors abattement.</p>
+
+    <h3>8. Règles clés VSL</h3>
+    <ul>
+      <li><strong>Kilomètres</strong> : jamais majorés.</li>
+      <li><strong>Majorations</strong> : uniquement sur le forfait et la valorisation trajet court.</li>
+      <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
+      <li><strong>Abattement</strong> : appliqué sur toute la facture du patient, sauf péages.</li>
+      <li><strong>Péages</strong> : hors abattement, ajoutés après réduction.</li>
+    </ul>
+
+    <div style="margin-top:18px;padding:12px 14px;border:2px solid #e6a100;border-radius:12px;background:rgba(230,161,0,0.15)">
+      <h3 style="margin:0 0 6px;color:#ffe680">Sources et références</h3>
+      <ul style="color:#f8fafc">
+        <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/facturation/tarifs/vsl-tarifs-conventionnels" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Tarifs VSL</a></li>
+        <li><a href="https://www.ameli.fr/transporteur-sanitaire/textes-reference/convention-nationale/avenants" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Avenants</a></li>
+        <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/forfait-aide-equipement" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Aides</a></li>
+        <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Légifrance - Arrêté 2023</a></li>
+        <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052304334" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Légifrance - Texte 52304334</a></li>
+        <li><a href="https://www.federationnationaleambulanciersprives.fr/index.php/assurance-maladie?layout=blog" target="_blank" rel="noopener noreferrer" style="color:#ffe680">FNAP - Assurance Maladie</a></li>
+      </ul>
+      <p class="small" style="margin:6px 0 0;color:#ffe680">Valeurs indicatives. Vérifier sur les sources officielles avant facturation.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VUE 4b : REFERENTIEL TARIFS AMBULANCES ============ -->
+<section class="view" id="view-tarifs-amb">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Référentiel Tarifs Ambulances</h2>
+    <button class="btn ghost small" type="button" data-go="ambulance">Calculette Ambulance</button>
+  </div>
+  <div class="pad">
+    <div class="card refBody">
+    <h2 style="font-size:1.05rem;color:#f8fafc;margin:0 0 4px">Ambulances · Facturation SEFI 2025 / CPAM</h2>
+    <p class="small" style="margin:0 0 6px">Référence du simulateur Ambulances.</p>
+
     <h3>Forfaits conventionnels SEFI Var 2025</h3>
     <table>
       <tr><td>Forfait agglomération Grand Toulon (3 km inclus)</td><td class="n">64,08 €</td></tr>
@@ -237,12 +401,11 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
       <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td></tr>
     </table>
 
-    <h3>Règle d'assiette des majorations</h3>
-    <ul>
-      <li>Nuit (20 h à 8 h) : +75 %.</li>
-      <li>Samedi après-midi, dimanche et jours fériés : +50 %.</li>
-      <li>Ces majorations s'appliquent uniquement sur forfait + VTC.</li>
-    </ul>
+    <h3>Majorations (forfait + VTC uniquement)</h3>
+    <table>
+      <tr><td>Nuit (20 h à 8 h)</td><td class="n">+75 %</td></tr>
+      <tr><td>Samedi après-midi, dimanche et jours fériés</td><td class="n">+50 %</td></tr>
+    </table>
     <p class="kmRule">Les kilomètres ne sont jamais majorés.</p>
 
     <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
@@ -269,343 +432,82 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
       <li>ASSU demandée par le client (% total facture) : 10 %</li>
       <li>Déplacement / portage (soumis à majoration WE, JF, Nuit) : 90,00 €</li>
     </ul>
-    <p class="small">Transports hors conventionnement : soumis à devis préalable. Frais de contentieux, bancaires et administratifs à la charge du client en cas de non prise en charge.</p>
+    <p class="small">Transports hors conventionnement : soumis à devis préalable.</p>
 
-    <h3>Sources officielles</h3>
-    <ul>
-      <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/facturation/tarifs/ambulances-tarifs-conventionnels" target="_blank" rel="noopener">Ameli Pro : tarifs conventionnels ambulances</a></li>
-      <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/tuph-modalites-et-demarches" target="_blank" rel="noopener">Ameli Pro : TUPH, modalités et démarches</a></li>
-      <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener">Légifrance : arrêté du 3 mai 2023 (avenant TUPH)</a></li>
-      <li><a href="https://www.federationnationaleambulanciersprives.fr/index.php/assurance-maladie/1078-les-revalorisations-tarifaires-applicables-depuis-le-7-novembre-2023" target="_blank" rel="noopener">FNAP : revalorisations applicables depuis le 7 novembre 2023</a></li>
-    </ul>
-    <p class="small">Valeurs indicatives pour Var Assistance. Vérifier sur les sources officielles avant facturation.</p>
-    <p class="refFoot">Application créée par David et Alix (assistante IA Poke) v 0.70</p>
+    <div style="margin-top:18px;padding:12px 14px;border:2px solid #e6a100;border-radius:12px;background:rgba(230,161,0,0.15)">
+      <h3 style="margin:0 0 6px;color:#ffe680">Sources officielles</h3>
+      <ul style="color:#f8fafc">
+        <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/facturation/tarifs/ambulances-tarifs-conventionnels" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Tarifs conventionnels</a></li>
+        <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/tuph-modalites-et-demarches" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - TUPH</a></li>
+        <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Légifrance - Arrêté 3 mai 2023</a></li>
+        <li><a href="https://www.federationnationaleambulanciersprives.fr/index.php/assurance-maladie/1078-les-revalorisations-tarifaires-applicables-depuis-le-7-novembre-2023" target="_blank" rel="noopener noreferrer" style="color:#ffe680">FNAP - Revalorisations</a></li>
+      </ul>
+      <p class="small" style="margin:6px 0 0;color:#ffe680">Valeurs indicatives. Vérifier sur les sources officielles avant facturation.</p>
+    </div>
+    </div>
   </div>
-</dialog>
+</section>
 
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var r2 = function (x) { return Math.round((x + Number.EPSILON) * 100) / 100; };
-  var nf = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
-  var fmt = function (x) { return nf.format(r2(x)); };
-  var num = function (x) { var v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
-  var fmtNum = function (x) { return r2(x).toFixed(2).replace('.', ','); };
-  var fkm = function (x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); };
+<!-- ============ VUE 5 : CODES D'ACCES ============ -->
+<section class="view" id="view-codes">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Codes d'accès</h2>
+  </div>
+  <div class="pad">
+    <div class="card" style="margin-bottom:12px">
+      <h2>Synchronisation à distance</h2>
+      <div class="status"><strong>Statut :</strong> <span id="codeSyncStatus">aucune synchronisation effectuée sur cet appareil</span></div>
+      <button class="btn" id="codeSyncBtn" type="button">Synchroniser</button>
+      <p class="note-soft">Télécharge la liste des codes depuis le lien distant (sécurité Gist) et l'enregistre sur cet appareil.</p>
+    </div>
+    <input type="search" id="codeSearch" class="codeSearch" placeholder="Rechercher un lieu, une ville, un accès (ex : Sainte-Anne, Hyères, Cerruti)" autocomplete="off" aria-label="Rechercher un code d'accès">
+    <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
+    <div id="codeList"></div>
+    <details class="codeMaint" id="codeMaint">
+      <summary>Mise à jour manuelle des codes</summary>
+      <p class="note-soft" style="margin-top:0">Les codes sont enregistrés sur cet appareil et restent consultables hors connexion. Importez le fichier JSON des codes, ou une liste « Nom;Code » par ligne (un nom existant est mis à jour).</p>
+      <input type="file" id="codeFile" accept=".json,application/json" style="color:var(--muted)">
+      <textarea id="codeIn" placeholder="Ex : Porte Hyères;ABC123"></textarea>
+      <button class="btn ok" id="codeImport" type="button">Importer les codes</button>
+      <button class="btn ghost" id="codeReset" type="button">Vider les codes enregistrés</button>
+      <div class="status" id="codeMsg" style="display:none"></div>
+    </details>
+  </div>
+</section>
 
-  var FORFAIT = { dep: 57.39, toulon: 64.08 };
-  var KM = 2.44;
-  var VTC = [[5, 9.75], [10, 7.53], [15, 5.47], [19, 3.42]];
-  var UPH = { forfait: 150, incl: 20, km: 2.32 };
-  var WAIT = 45, BAG = 2;
+<!-- ============ VUE 6 : SERVICES HOPITAUX ============ -->
+<section class="view" id="view-hopitaux">
+  <div class="subbar">
+    <button class="btn ghost small" type="button" data-back>← Menu</button>
+    <h2>Services Hôpitaux</h2>
+  </div>
+  <div class="pad">
+    <div class="tabs" role="tablist" id="hopEtab">
+      <button type="button" role="tab" data-etab="sm" class="on" aria-selected="true">Sainte-Musse</button>
+      <button type="button" role="tab" data-etab="sa" aria-selected="false">Sainte-Anne</button>
+    </div>
+    <div class="tabs" role="tablist" id="hopType">
+      <button type="button" role="tab" data-type="cons" class="on" aria-selected="true">Consultation</button>
+      <button type="button" role="tab" data-type="hosp" aria-selected="false">Hospitalisation</button>
+      <button type="button" role="tab" data-type="all" aria-selected="false">Tous</button>
+    </div>
+    <input type="search" id="hopSearch" class="search" placeholder="Rechercher un service, un étage, un secteur" autocomplete="off" aria-label="Rechercher un service">
+    <div class="card hopUrg" id="hopUrg"></div>
+    <div class="hopCount" id="hopCount"></div>
+    <div id="hopList"></div>
+    <p class="note-soft">Source : Fiches Alix, dernière modification du 22/11/2026. Vérifier sur place en cas de doute.</p>
+  </div>
+</section>
 
-  var state = { tickets: [], wait: 0, bags: 0 };
+<!-- ============ PIED DE PAGE GLOBAL ============ -->
+<footer class="app-footer" style="text-align:center;padding:14px 12px 22px;font-size:0.75rem;color:#64748b;letter-spacing:0.02em">Application créée par David et Alix (assistante IA Poke) v 0.80</footer>
 
-  function vtc(km) {
-    if (km <= 0 || km > 19) return { amt: 0, label: '' };
-    for (var i = 0; i < VTC.length; i++) {
-      if (km <= VTC[i][0]) {
-        var lo = i === 0 ? 0 : VTC[i - 1][0] + 1;
-        return { amt: VTC[i][1], label: lo + '-' + VTC[i][0] + ' km' };
-      }
-    }
-    return { amt: 0, label: '' };
-  }
-
-  function compute() {
-    var c15 = $('c15').checked;
-    var zone = document.querySelector('input[name=zone]:checked').value;
-    var period = document.querySelector('input[name=period]:checked').value;
-    // Règle métier : tout km entamé est un km dû, le kilométrage est toujours un entier arrondi au supérieur
-    var km = Math.ceil(num($('km').value));
-    var sections = [];
-    var conv = [];
-    var convTotal = 0;
-
-    if (c15) {
-      var kmSup = Math.max(0, km - UPH.incl);
-      var kmAmt = r2(kmSup * UPH.km);
-      conv.push(['Forfait SAMU / T.UPH (20 km inclus)', UPH.forfait]);
-      if (kmSup > 0) conv.push(['Km au-delà de 20 km (' + fkm(kmSup) + ' x 2,32 €)', kmAmt]);
-      convTotal = r2(UPH.forfait + kmAmt);
-      conv.push(['Résultat conventionnel', convTotal, 'sub']);
-      sections.push({ title: 'Mission SAMU (T.UPH)', rows: conv });
-    } else {
-      var base = FORFAIT[zone];
-      var kmF = Math.max(0, km - 3);
-      var kmAmt2 = r2(kmF * KM);
-      var v = vtc(km);
-      var baseM = r2(base + v.amt);
-      var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
-      var baseMajore = r2(baseM * coef);
-      convTotal = r2(baseMajore + kmAmt2);
-      conv.push(['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]);
-      if (v.amt > 0) conv.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + v.amt.toFixed(2) + ' €', v.amt, 'vtc']);
-      if (coef > 1) {
-        conv.push(['Sous-total forfait + VTC avant majoration', baseM, 'sub']);
-        var lab = period === 'nuit' ? 'Majoration nuit (+75 %) sur forfait + VTC' : 'Majoration samedi apm / dimanche / férié (+50 %) sur forfait + VTC';
-        conv.push([lab, r2(baseMajore - baseM)]);
-        conv.push(['Forfait + VTC majorés', baseMajore, 'sub']);
-      }
-      if (kmF > 0) conv.push(['Km facturés non majorés (' + fkm(kmF) + ' x 2,44 €)', kmAmt2]);
-      conv.push(['Résultat conventionnel' + (coef > 1 ? '' : ' (sans majoration)'), convTotal, 'sub']);
-      sections.push({ title: 'Calcul conventionnel', rows: conv });
-    }
-
-    var peage = r2(state.tickets.reduce(function (a, b) { return a + b; }, 0));
-    var peRows = [];
-    state.tickets.forEach(function (amt, i) { peRows.push(['Péage ' + (i + 1), amt]); });
-    sections.push({ title: 'Péages', rows: peRows });
-
-    var remb = [];
-    if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
-    if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-    sections.push({ title: 'Suppléments remboursables (non cumulables)', rows: remb });
-
-    var non = [];
-    if (state.wait > 0) non.push(['Attente > 15 min (' + state.wait + ' x 30 min)', r2(state.wait * WAIT)]);
-    if ($('pVide').checked) non.push(['Déplacement / Portage', 90]);
-    if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
-    var renfort = num($('renfort').value);
-    if (renfort > 0) non.push(['Ambulancier en renfort', r2(renfort)]);
-    sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
-
-    var total = 0;
-    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub') total += r[1]; }); });
-    return { sections: sections, total: r2(total), km: km, c15: c15, zone: zone, period: period };
-  }
-
-  function tableHtml(d) {
-    var h = '';
-    d.sections.forEach(function (s) {
-      if (!s.rows.length) return;
-      h += '<tr class="head"><td colspan="2">' + s.title + '</td></tr>';
-      s.rows.forEach(function (r) {
-        var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
-        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
-      });
-    });
-    return h;
-  }
-
-  function textHtml(d) {
-    var t = 'FACTURE TRANSPORT AMBULANCE - VAR (83)\n';
-    t += 'Date : ' + new Date().toLocaleString('fr-FR') + '\n';
-    t += 'Tarif : Majoré SEFI 2025\n';
-    t += 'Zone : ' + (d.zone === 'dep' ? 'Départemental' : 'Agglo Grand Toulon') + '\n';
-    t += 'Mode : ' + (d.c15 ? 'Mission SAMU (T.UPH)' : 'Conventionnel') + '\n';
-    t += 'Kilométrage total : ' + d.km + ' km\n';
-    d.sections.forEach(function (s) {
-      if (!s.rows.length) return;
-      t += '\n' + s.title.toUpperCase() + '\n';
-      s.rows.forEach(function (r) { t += r[2] === 'vtc' ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
-    });
-    t += '\nTOTAL : ' + fmt(d.total) + '\n';
-    return t;
-  }
-
-  function renderTickets() {
-    var ul = $('ticketList');
-    ul.innerHTML = '';
-    state.tickets.forEach(function (amt, i) {
-      var li = document.createElement('li');
-      li.innerHTML = '<span>Péage ' + (i + 1) + '</span><span>' + fmt(amt) + ' <button class="btn ghost small" type="button" data-act="del" data-i="' + i + '">Supprimer</button></span>';
-      ul.appendChild(li);
-    });
-    $('peageTotal').textContent = fmt(state.tickets.reduce(function (a, b) { return a + b; }, 0));
-  }
-
-  function render() {
-    var c15 = $('c15').checked;
-    document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    $('periodNote').textContent = c15 ? 'Désactivé en mode Mission SAMU : aucune majoration horaire ou calendaire.' : '';
-    $('forfaitInfo').textContent = 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
-    $('waitN').textContent = state.wait;
-    $('bagsN').textContent = state.bags;
-    var d = compute();
-    $('detail').innerHTML = tableHtml(d);
-    $('grand').textContent = fmt(d.total);
-    renderTickets();
-  }
-
-  function resetAll() {
-    if (!confirm('Réinitialiser le calcul ?')) return;
-    state = { tickets: [], wait: 0, bags: 0 };
-    $('km').value = '';
-    $('c15').checked = false;
-    document.querySelector('input[name=zone][value=dep]').checked = true;
-    document.querySelector('input[name=period][value=normal]').checked = true;
-    ['sPort', 'sPrem', 'pVide'].forEach(function (id) { $(id).checked = false; });
-    $('renfort').value = ''; $('peageIn').value = '';
-    render();
-  }
-
-  function addTicket() {
-    var v = num($('peageIn').value);
-    if (v > 0) { state.tickets.push(r2(v)); $('peageIn').value = ''; render(); }
-  }
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var act = b.getAttribute('data-act');
-    if (act === 'wait') state.wait = Math.max(0, state.wait + parseInt(b.getAttribute('data-d'), 10));
-    if (act === 'bags') state.bags = Math.max(0, state.bags + parseInt(b.getAttribute('data-d'), 10));
-    if (act === 'del') state.tickets.splice(parseInt(b.getAttribute('data-i'), 10), 1);
-    render();
-  });
-
-  document.addEventListener('input', render);
-  document.addEventListener('change', render);
-  $('addTicket').addEventListener('click', addTicket);
-  $('peageIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTicket(); } });
-  $('resetBtn').addEventListener('click', resetAll);
-  $('resetBtn2').addEventListener('click', resetAll);
-
-  $('copyBtn').addEventListener('click', function () {
-    var text = textHtml(compute());
-    var done = function () { var t = $('toast'); t.style.display = 'block'; setTimeout(function () { t.style.display = 'none'; }, 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (err) { alert(text); }
-      document.body.removeChild(ta);
-    }
-  });
-
-  render();
-})();
-</script>
-<script src="referentiel-data.js"></script>
-<script>
-/* Départ / arrivée : forfait et km automatiques, toujours modifiables à la main */
-(function () {
-  var R = window.REF;
-  if (!R) return;
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var dep = $('dep'), arr = $('arr'), km = $('km'), hint = $('kmHint');
-  var kmAuto = false; // true = la valeur de km vient du référentiel et n'a pas été retouchée
-
-  $('placesDl').innerHTML = R.suggestions().map(function (p) {
-    return '<option value="' + esc(p) + '"></option>';
-  }).join('');
-
-  function setAuto(on) {
-    kmAuto = on;
-    km.classList.toggle('autoKm', on);
-  }
-
-  // Saisie utilisateur dans km : on reprend la main, la valeur devient manuelle
-  km.addEventListener('input', function (e) { if (e.isTrusted) setAuto(false); });
-
-  // Règle métier : kilomètre entamé = kilomètre dû. Le champ ne garde qu'un entier arrondi au supérieur.
-  function normalizeKm() {
-    var raw = String(km.value).trim().replace(',', '.');
-    if (raw === '') return;
-    var v = parseFloat(raw);
-    if (!isFinite(v) || v < 0) { km.value = ''; return; }
-    var up = String(Math.ceil(v));
-    if (km.value !== up) {
-      km.value = up;
-      km.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  }
-  km.addEventListener('change', normalizeKm);
-  km.addEventListener('blur', normalizeKm);
-
-  function setZone(v) {
-    var r = document.querySelector('input[name=zone][value="' + v + '"]');
-    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
-  }
-
-  // Efface le km seulement s'il provient du référentiel (un km saisi à la main est conservé)
-  function clearAutoKm() {
-    if (kmAuto) km.value = '';
-    setAuto(false);
-  }
-
-  function notifyCalc() {
-    km.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-
-  function update() {
-    var a = dep.value.trim(), b = arr.value.trim();
-
-    // Un des deux champs est vide : pas de trajet, on retire le km automatique
-    if (!a || !b) {
-      clearAutoKm();
-      hint.textContent = '';
-      notifyCalc();
-      return;
-    }
-
-    var f = R.forfaitFor(a, b);
-    var label = f === 'toulon' ? 'Agglo Grand Toulon' : 'Départemental';
-    if (f) setZone(f);
-
-    // Même commune au départ et à l'arrivée : trajet intramuros, pas de distance référentiel
-    if (R.norm(a) === R.norm(b)) {
-      clearAutoKm();
-      hint.textContent = 'Même commune au départ et à l\'arrivée : saisissez le kilométrage manuellement.';
-      notifyCalc();
-      return;
-    }
-
-    var d = R.distance(a, b);
-    if (d !== null) {
-      if (km.value === '' || kmAuto) {
-        km.value = String(d);
-        setAuto(true);
-        hint.innerHTML = '<span class="kmAutoNote">Kilométrage pré-rempli automatiquement depuis le référentiel.</span><br>Forfait ' + label + ' suggéré.';
-      } else {
-        setAuto(false);
-        hint.textContent = 'Distance référentiel ' + d + ' km (' + a + ' → ' + b + ') non appliquée : kilométrage déjà saisi à la main. Forfait ' + label + ' suggéré.';
-      }
-    } else {
-      // Trajet absent du référentiel : on vide l'ancien km automatique pour éviter une erreur
-      clearAutoKm();
-      hint.textContent = 'Trajet absent du référentiel : saisissez les km. Forfait ' + label + ' suggéré (modifiable).';
-    }
-    notifyCalc();
-  }
-
-  dep.addEventListener('input', update);
-  dep.addEventListener('change', update);
-  arr.addEventListener('input', update);
-  arr.addEventListener('change', update);
-
-  // Réinitialisation : on vide départ/arrivée si le calcul a bien été remis à zéro
-  function afterReset() {
-    setTimeout(function () {
-      if (km.value === '') { dep.value = ''; arr.value = ''; hint.textContent = ''; setAuto(false); }
-    }, 0);
-  }
-  $('resetBtn').addEventListener('click', afterReset);
-  $('resetBtn2').addEventListener('click', afterReset);
-})();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js").catch(function () {});
-  });
-}
-</script>
-<script>
-(function () {
-  var dlg = document.getElementById('refDialog');
-  document.getElementById('refOpen').addEventListener('click', function () {
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-  });
-  document.getElementById('refClose').addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (e) {
-    if (e.target === dlg) dlg.close();
-  });
-})();
-</script>
+<script src="ambulance-app/referentiel-data.js"></script>
+<script src="ambulance-app/hopitaux-data.js"></script>
+<script src="ambulance-app/app-core.js"></script>
+<script src="ambulance-app/app-hopitaux.js"></script>
+<script src="ambulance-app/tarifs.js"></script>
+<script src="ambulance-app/app-vsl.js"></script>
 </body>
 </html>
