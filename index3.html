@@ -155,79 +155,93 @@
     <button class="btn ghost small" id="vslReset" type="button">Réinitialiser</button>
   </div>
   <div class="wrap">
-    <div>
-      <section class="card">
-        <h2>Trajet du patient facturé</h2>
-        <div class="field" style="margin-top:0">
-          <label for="vslDep">Commune / Lieu de départ</label>
-          <input type="text" id="vslDep" list="vslPlaces" autocomplete="off" placeholder="ex : Toulon" style="font-size:17px">
-        </div>
-        <div class="field">
-          <label for="vslArr">Commune / Lieu d'arrivée</label>
-          <input type="text" id="vslArr" list="vslPlaces" autocomplete="off" placeholder="ex : Hyères" style="font-size:17px">
-        </div>
-        <datalist id="vslPlaces"></datalist>
-        <div class="field">
-          <label for="vslKm">Kilomètres parcourus (km entamé = km dû)</label>
-          <input type="number" id="vslKm" min="0" step="1" inputmode="numeric" placeholder="0" style="font-size:17px">
-        </div>
-        <div class="locked" id="vslKmHint"></div>
-        <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
-        <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
-        <p class="kmRuleMain">Les kilomètres ne sont jamais majorés.</p>
-      </section>
+  <div>
+    <section class="card">
+      <h2>Forfait</h2>
+      <div class="seg">
+        <label><input type="radio" name="vslZone" value="dep" checked>Départemental</label>
+        <label><input type="radio" name="vslZone" value="toulon">Agglo Grand Toulon</label>
+      </div>
+      <div class="locked">Forfait de base : 15,75 € (Majoré SEFI, suggéré selon le trajet, modifiable)</div>
+      <div class="locked">Forfait majorable (nuit, samedi après-midi, dimanche, férié)</div>
+    </section>
 
-      <section class="card" style="margin-top:14px">
-        <h2>Forfait</h2>
-        <div class="seg">
-          <label><input type="radio" name="vslZone" value="dep" checked>Départemental</label>
-          <label><input type="radio" name="vslZone" value="toulon">Agglomération</label>
-        </div>
-        <div class="locked">Forfait de base : 15,75 € (suggéré selon le trajet, modifiable)</div>
-      </section>
+    <section class="card" style="margin-top:14px">
+      <h2>Kilométrage</h2>
+      <div class="field" style="margin-top:0">
+        <label for="vslDep">Commune / Lieu de départ</label>
+        <input type="text" id="vslDep" list="vslPlaces" autocomplete="off" placeholder="ex : Toulon" style="font-size:17px">
+      </div>
+      <div class="field">
+        <label for="vslArr">Commune / Lieu d'arrivée</label>
+        <input type="text" id="vslArr" list="vslPlaces" autocomplete="off" placeholder="ex : Hyères" style="font-size:17px">
+      </div>
+      <datalist id="vslPlaces"></datalist>
+      <div class="field">
+        <label for="vslKm">Kilomètres parcourus (km entamé = km dû)</label>
+        <input type="number" id="vslKm" min="0" step="1" inputmode="numeric" placeholder="0" style="font-size:17px">
+      </div>
+      <div class="locked" id="vslKmHint"></div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
+      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+    </section>
 
-      <section class="card" style="margin-top:14px">
-        <h2>Période</h2>
-        <div class="seg three">
-          <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal</label>
-          <label><input type="radio" name="vslPeriod" value="we">Samedi après-midi / Dimanche / Férié<br><small>+25 %</small></label>
-          <label><input type="radio" name="vslPeriod" value="nuit">Nuit (20h - 08h)<br><small>+50 %</small></label>
-        </div>
-        <div class="note">Majorations appliquées au forfait et à la valorisation trajet court. Les kilomètres ne sont jamais majorés.</div>
-      </section>
-    </div>
+    <section class="card" style="margin-top:14px">
+      <h2>MAJORATIONS</h2>
+      <div class="seg three">
+        <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal</label>
+        <label><input type="radio" name="vslPeriod" value="nuit">Majo. Nuit<br><small>(20h - 8h) +50 %</small></label>
+        <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié) +25 %</small></label>
+      </div>
+      <p class="majNote">Majorations : appliquées au forfait et à la valorisation trajet court uniquement.</p>
+      <p class="kmRuleMain">Les kilomètres ne sont jamais majorés.</p>
+    </section>
 
-    <div>
-      <section class="card">
-        <h2>Transport simultané (dans le véhicule)</h2>
-        <div class="seg three">
-          <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>solo</small></label>
-          <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
-          <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
+    <section class="card" style="margin-top:14px">
+      <h2>Péages autoroutiers</h2>
+      <div class="field" style="margin-top:0">
+        <label for="vslPeageIn">Montant d'un péage (€, décimales possibles)</label>
+        <div class="row">
+          <input type="number" id="vslPeageIn" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
+          <button class="btn" id="vslAddToll" type="button">Ajouter un péage</button>
         </div>
-        <div class="note">L'abattement ne s'applique qu'à la facture du patient sélectionné, sur son propre trajet et son propre forfait.</div>
-      </section>
-
-      <section class="card" style="margin-top:14px">
-        <h2>Péages et suppléments de ce patient</h2>
-        <div class="field" style="margin-top:0">
-          <label for="vslPeage">Péages de ce trajet (€, hors abattement)</label>
-          <input type="number" id="vslPeage" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
-        </div>
-        <div class="field">
-          <label for="vslSupp">Suppléments de ce patient (€, hors abattement)</label>
-          <input type="number" id="vslSupp" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
-        </div>
-      </section>
-
-      <section class="card" style="margin-top:14px">
-        <h2>Résultat pour ce patient</h2>
-        <table id="vslDetail"></table>
-        <div class="total"><span id="vslTotalLbl">Net à facturer / régler pour ce patient</span><span id="vslTotal">0,00 €</span></div>
-        <div class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</div>
-      </section>
-    </div>
+      </div>
+      <ul class="tickets" id="vslTicketList"></ul>
+      <div class="rowline" style="border:0;padding-top:8px"><span>Total péages (hors abattement)</span><strong id="vslPeageTotal">0,00 €</strong></div>
+      <div class="note" style="margin-top:0">Ajouté au total quel que soit le mode, au prix coûtant. Non soumis à l'abattement.</div>
+    </section>
   </div>
+
+  <div>
+    <section class="card">
+      <h2>Transport partagé (dans le véhicule)</h2>
+      <div class="seg three">
+        <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>solo, 0 %</small></label>
+        <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
+        <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
+      </div>
+      <div class="note">L'abattement s'applique à la facture de ce patient (trajet et suppléments), sauf péages. Chaque patient a sa propre facture.</div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Suppléments remboursables (non cumulables)</h2>
+      <label class="check"><input type="checkbox" class="vslSupp" id="vslSPort"> Prise en charge port / gare / aéroport <span class="p">19,07 €</span></label>
+      <label class="check"><input type="checkbox" class="vslSupp" id="vslSFauteuil"> Patient sur son fauteuil roulant (par trajet) <span class="p">30,00 €</span></label>
+      <div class="note">Soumis à l'abattement transport partagé. Un seul supplément à la fois.</div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Résumé du calcul (ce patient)</h2>
+      <table id="vslDetail"></table>
+      <div class="total"><span>Net à facturer / régler pour ce patient</span><span id="vslTotal">0,00 €</span></div>
+      <div class="actions">
+        <button class="btn ok" id="vslCopy" type="button">Copier le devis / la facture</button>
+        <button class="btn ghost" id="vslReset2" type="button">Réinitialiser</button>
+      </div>
+      <div class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</div>
+    </section>
+  </div>
+</div>
 </section>
 
 <!-- ============ VUE 3 : REFERENTIEL KM ============ -->
