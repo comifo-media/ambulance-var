@@ -157,21 +157,24 @@
   <div class="wrap">
     <div>
       <section class="card">
-        <h2>Trajet</h2>
+        <h2>Trajet du patient facturé</h2>
         <div class="field" style="margin-top:0">
-          <label for="vslDep">Origine (commune)</label>
+          <label for="vslDep">Commune / Lieu de départ</label>
           <input type="text" id="vslDep" list="vslPlaces" autocomplete="off" placeholder="ex : Toulon" style="font-size:17px">
         </div>
         <div class="field">
-          <label for="vslArr">Destination (commune)</label>
+          <label for="vslArr">Commune / Lieu d'arrivée</label>
           <input type="text" id="vslArr" list="vslPlaces" autocomplete="off" placeholder="ex : Hyères" style="font-size:17px">
         </div>
         <datalist id="vslPlaces"></datalist>
         <div class="field">
-          <label for="vslKm">Kilomètres (saisie directe possible, km entamé = km dû)</label>
+          <label for="vslKm">Kilomètres parcourus (km entamé = km dû)</label>
           <input type="number" id="vslKm" min="0" step="1" inputmode="numeric" placeholder="0" style="font-size:17px">
         </div>
         <div class="locked" id="vslKmHint"></div>
+        <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
+        <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+        <p class="kmRuleMain">Les kilomètres ne sont jamais majorés.</p>
       </section>
 
       <section class="card" style="margin-top:14px">
@@ -186,7 +189,7 @@
       <section class="card" style="margin-top:14px">
         <h2>Période</h2>
         <div class="seg three">
-          <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal<br><small>0 %</small></label>
+          <label><input type="radio" name="vslPeriod" value="normal" checked>Jour normal</label>
           <label><input type="radio" name="vslPeriod" value="we">Samedi après-midi / Dimanche / Férié<br><small>+25 %</small></label>
           <label><input type="radio" name="vslPeriod" value="nuit">Nuit (20h - 08h)<br><small>+50 %</small></label>
         </div>
@@ -196,33 +199,31 @@
 
     <div>
       <section class="card">
-        <h2>Transport simultané</h2>
+        <h2>Transport simultané (dans le véhicule)</h2>
         <div class="seg three">
-          <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>individuel</small></label>
+          <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>solo</small></label>
           <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
           <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
         </div>
-        <div class="note">L'abattement s'applique à la facture de chaque patient (hors péages et suppléments).</div>
+        <div class="note">L'abattement ne s'applique qu'à la facture du patient sélectionné, sur son propre trajet et son propre forfait.</div>
       </section>
 
       <section class="card" style="margin-top:14px">
-        <h2>Péages et suppléments</h2>
+        <h2>Péages et suppléments de ce patient</h2>
         <div class="field" style="margin-top:0">
-          <label for="vslPeage">Péages éventuels (€, total véhicule, hors abattement)</label>
+          <label for="vslPeage">Péages de ce trajet (€, hors abattement)</label>
           <input type="number" id="vslPeage" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
         </div>
         <div class="field">
-          <label for="vslSupp">Suppléments éventuels (€ par patient, hors abattement)</label>
+          <label for="vslSupp">Suppléments de ce patient (€, hors abattement)</label>
           <input type="number" id="vslSupp" min="0" step="0.01" inputmode="decimal" placeholder="0,00" style="font-size:17px">
         </div>
       </section>
 
       <section class="card" style="margin-top:14px">
-        <h2>Résultat</h2>
+        <h2>Résultat pour ce patient</h2>
         <table id="vslDetail"></table>
-        <div class="rowline" style="border:0;padding-top:10px"><span>Prix par patient (net à facturer par bon de transport)</span><strong id="vslPerPatient">0,00 €</strong></div>
-        <div class="total" id="vslVehicleBox" style="display:none"><span id="vslVehicleLbl"></span><span id="vslVehicle">0,00 €</span></div>
-        <div class="total"><span id="vslTotalLbl">Total à facturer</span><span id="vslTotal">0,00 €</span></div>
+        <div class="total"><span id="vslTotalLbl">Net à facturer / régler pour ce patient</span><span id="vslTotal">0,00 €</span></div>
         <div class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</div>
       </section>
     </div>
