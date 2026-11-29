@@ -1,7 +1,7 @@
 /* ---- Services Hôpitaux : Sainte-Anne / Sainte-Musse, filtre type, recherche instantanée ---- */
 (function () {
   var DATA = window.HOSPITAL_DATA;
-  var ETAB = { sa: 'Sainte-Anne (HIA, Étab. 2)', sm: 'Sainte-Musse (Étab. 1)' };
+  var ETAB = { sa: 'Sainte-Anne (HIA)', sm: 'Sainte-Musse' };
   var TYPE = { hosp: 'Hospitalisation', cons: 'Consultation', dial: 'Dialyse', autre: 'Accueil / logistique / urgences' };
   var URG = [
     ['Urgences Hyères', '04.94.00.24.51'],
