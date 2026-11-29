@@ -15,7 +15,7 @@ header small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
 .seg small{color:var(--muted);font-size:.75rem}
 .seg label:has(input:checked) small{color:#fff}
 .seg input{display:none}
-.seg label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.seg label:has(input:checked){background:#1759ED;border-color:#1759ED;color:#fff;font-weight:600}
 .seg label:has(input:disabled){opacity:.4;cursor:not-allowed}
 .locked{margin-top:8px;font-size:.8rem;color:var(--muted)}
 .check{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
@@ -52,7 +52,7 @@ td.n{width:34%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-
 tr.head td{font-weight:700;color:var(--acc);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding-top:14px;border-bottom:0}
 tr.vtc td{color:var(--acc);font-weight:700;border-top:1px dashed var(--acc);border-bottom:1px dashed var(--acc)}
 tr.sub td{font-weight:600;border-top:2px solid var(--line)}
-.total{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:14px;padding:16px;border-radius:12px;background:var(--acc);color:#fff;font-size:1.35rem;font-weight:800}
+.total{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:14px;padding:16px;border-radius:12px;background:#1e293b;border:1px solid #1759ED;color:#f8fafc;font-size:1.35rem;font-weight:800}
 .actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
 @media(max-width:420px){.actions{grid-template-columns:1fr}}
 .actions .btn{padding:14px}
@@ -98,7 +98,7 @@ dialog.ref::backdrop{background:rgba(10,14,22,.55)}
 .search{margin-bottom:12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{flex:1;min-width:120px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-weight:600;cursor:pointer;font-family:inherit}
-.tabs button.on{background:var(--acc);color:#0f172a;border-color:var(--acc)}
+.tabs button.on{background:#1759ED;color:#fff;border-color:#1759ED}
 .listItem{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:.93rem}
 .listItem span.m{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{color:var(--muted);padding:14px 0;font-size:.9rem}
@@ -156,7 +156,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .btn.ok{background:#2a9d5c;color:#fff}
 .seg label:has(input:checked){color:#0f172a}
 .seg label:has(input:checked) small{color:#0f172a}
-.total{color:#0f172a}
+.total{color:#f8fafc}
 .refBody{max-height:none;overflow:visible}
 .refLink{font-family:inherit}
 .autoKm{background:#e6a100 !important;color:#0f172a !important;border-color:#e6a100 !important}
@@ -211,3 +211,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .btn, .btn.small, .subbar .btn { background: #1759ED !important; color: #fff !important; }
 .btn.ok { background: #2a9d5c !important; color: #fff !important; }
 .btn.ghost { background: transparent !important; color: #e6edf7 !important; }
+
+/* ---- Anti-jaune : boutons actifs en bleu, total en carte sombre ---- */
+.seg label:has(input:checked),.seg label:has(input:checked) small{background:#1759ED !important;border-color:#1759ED !important;color:#fff !important}
+.total{background:#1e293b !important;border:1px solid #1759ED !important;color:#f8fafc !important}
