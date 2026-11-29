@@ -15,8 +15,8 @@
   var VTC_0_7 = 8.54;       // valorisation trajet court, 0 à 7 km
   var VTC = { 8: 7.68, 9: 7.03, 10: 6.35, 11: 5.22, 12: 4.62, 13: 4.01, 14: 3.41, 15: 2.80, 16: 2.07, 17: 1.50, 18: 0.91 };
   var COEF = { normal: 0, we: 0.25, nuit: 0.5 };   // majorations : forfait + valorisation trajet court uniquement
-  var ABAT = { 1: 0, 2: 0.15, 3: 0.33 };          // abattement transport partagé, sur toute la facture du patient sauf péages
-  var SUPP = { port: 19.07, fauteuil: 30 };        // suppléments remboursables VSL, non cumulables
+  var ABAT = { 1: 0, 2: 0.15, 3: 0.33 };          // abattement sur transport simultané, sur toute la facture du patient sauf péages
+  var SUPP = { port: 19.07, fauteuil: 30 };        // suppléments remboursables VSL, non cumulables, non soumis à majoration
 
   var tolls = [];                                   // péages du trajet (hors abattement)
 
@@ -36,7 +36,7 @@
     var kmSup = Math.max(0, km - KM_INCL);
     var kmAmt = r2(kmSup * KM_RATE);                  // non majoré
     var brut = r2(sousTotal + majo + kmAmt);          // total brut du trajet du patient
-    var supp = r2(o.supp || 0);                       // supplément remboursable (non cumulable)
+    var supp = r2(o.supp || 0);                       // supplément remboursable (non majoré, non cumulable)
     var base = r2(brut + supp);                       // montant soumis à l'abattement
     var n = ABAT[o.patients] !== undefined ? o.patients : 1;
     var abatPct = ABAT[n];
@@ -71,10 +71,10 @@
     }
     if (d.kmSup > 0) out.push(['Kilomètres au-delà de ' + KM_INCL + ' km (' + d.kmSup + ' km x 1,10 €, non majorés)', d.kmAmt]);
     out.push(['Total brut (trajet du patient)', d.brut, 'sub']);
-    if (d.supp > 0) out.push(['Supplément remboursable (non cumulable)', d.supp]);
+    if (d.supp > 0) out.push(['Supplément remboursable (non cumulable, non soumis à majoration)', d.supp]);
     if (d.abatPct > 0) {
       out.push(['Montant soumis à l\'abattement', d.base, 'sub']);
-      out.push(['Abattement transport partagé (' + d.n + ' patients dans le véhicule : -' + Math.round(d.abatPct * 100) + ' %)', -d.abat, 'abat']);
+      out.push(['Abattement sur transport simultané (' + d.n + ' patients dans le véhicule : -' + Math.round(d.abatPct * 100) + ' %)', -d.abat, 'abat']);
       out.push(['Net après abattement', d.net, 'sub']);
     }
     if (d.peage > 0) out.push(['Péages (hors abattement)', d.peage]);
