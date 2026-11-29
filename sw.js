@@ -17,6 +17,9 @@ const ASSETS = [
   './ambulance-app/icons/ambu.svg'
 ];
 
+// Hôte des codes d'accès (Gist) : toujours le réseau, jamais le cache
+const BYPASS_HOSTS = ['gist.githubusercontent.com'];
+
 // Install : pré-cache de tous les fichiers de l'application
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -35,11 +38,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch : même origine uniquement
+// Fetch : même origine uniquement, sauf l'hôte Gist géré ci-dessous
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Gist : requête réseau directe, sans passer par le cache ni le repli hors ligne
+  if (BYPASS_HOSTS.includes(url.hostname)) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // Navigation : réseau d'abord, repli sur le cache si hors ligne
