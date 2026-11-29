@@ -521,5 +521,15 @@
     });
   })();
 </script>
+<script>
+  /* Enregistrement du Service Worker (hors ligne) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('Service Worker non enregistré :', err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
