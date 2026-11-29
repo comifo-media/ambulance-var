@@ -184,7 +184,6 @@
     if (!confirm('Vider les codes manuels enregistrés sur cet appareil ? (les codes synchronisés sont conservés)')) return;
     manualData = { items: [], updated: null }; writeKey(KEY_MANUAL, manualData); rebuild(); render(); msg('Codes manuels effacés de cet appareil.');
   });
-  var SYNC_CODE = 'XZj6507ZrX9D2Jn8Ugms0rmlKKTdE5cT3mKV';
   function setSync(t) { $('codeSyncStatus').textContent = t; }
   function parseRemote(d) {
     var arr = Array.isArray(d) ? d : (d && Array.isArray(d.codes_acces) ? d.codes_acces : []);
@@ -198,7 +197,6 @@
     var d = new Date(syncData.updated);
     setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
   }
-  var SYNC_HOSTS = ['https://eapi.pcloud.com', 'https://api.pcloud.com'];
   var GIST_URL = 'https://gist.githubusercontent.com/comifo-media/96be62db444323965ca2fdbf5c5eddea/raw/codes.json';
   $('codeSyncBtn').addEventListener('click', function () {
     setSync('Synchronisation en cours…');
