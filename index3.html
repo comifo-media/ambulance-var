@@ -184,6 +184,7 @@
       <div class="locked" id="vslKmHint"></div>
       <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
       <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <p class="kmRuleMain">Les kilomètres sont toujours en charge et ne sont jamais majorés. Au-delà de 3 km inclus dans le forfait, ils sont facturés 1,10 € par km.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -193,12 +194,12 @@
         <label><input type="radio" name="vslPeriod" value="nuit">Majo. Nuit<br><small>(20h - 8h) +50 %</small></label>
         <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié) +25 %</small></label>
       </div>
-      <p class="majNote">Majorations : appliquées au forfait et à la valorisation trajet court uniquement.</p>
-      <p class="kmRuleMain">Les kilomètres ne sont jamais majorés.</p>
+      <p class="majNote">Majorables : le forfait et la valorisation trajet court uniquement.</p>
+      <p class="kmRuleMain">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>Péages autoroutiers</h2>
+      <h2>Péages autoroutiers (hors abattement)</h2>
       <div class="field" style="margin-top:0">
         <label for="vslPeageIn">Montant d'un péage (€, décimales possibles)</label>
         <div class="row">
@@ -214,20 +215,20 @@
 
   <div>
     <section class="card">
-      <h2>Transport partagé (dans le véhicule)</h2>
+      <h2>Abattement sur transport simultané</h2>
       <div class="seg three">
-        <label><input type="radio" name="vslPatients" value="1" checked>1 patient<br><small>solo, 0 %</small></label>
+        <label><input type="radio" name="vslPatients" value="1" checked>Sans</label>
         <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
         <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
       </div>
-      <div class="note">L'abattement s'applique à la facture de ce patient (trajet et suppléments), sauf péages. Chaque patient a sa propre facture.</div>
+      <div class="note">L'abattement s'applique à la facture de ce patient (trajet, majorations et suppléments), sauf péages. Chaque patient a sa propre facture.</div>
     </section>
 
     <section class="card" style="margin-top:14px">
-      <h2>Suppléments remboursables (non cumulables)</h2>
+      <h2>Suppléments remboursables (non cumulables, non soumis à majoration)</h2>
       <label class="check"><input type="checkbox" class="vslSupp" id="vslSPort"> Prise en charge port / gare / aéroport <span class="p">19,07 €</span></label>
       <label class="check"><input type="checkbox" class="vslSupp" id="vslSFauteuil"> Patient sur son fauteuil roulant (par trajet) <span class="p">30,00 €</span></label>
-      <div class="note">Soumis à l'abattement transport partagé. Un seul supplément à la fois.</div>
+      <div class="note">Montants fixes : ils ne sont pas majorés la nuit ni le week-end. Un seul supplément à la fois. Soumis à l'abattement transport simultané.</div>
     </section>
 
     <section class="card" style="margin-top:14px">
