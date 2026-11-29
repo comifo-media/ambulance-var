@@ -4,6 +4,8 @@ const CACHE = 'ambulance-var-v' + VERSION;
 const ASSETS = [
   './',
   './index.html',
+  './manifest.json',
+  './icons/icon.svg',
   './ambulance-app/app-core.js',
   './ambulance-app/app-hopitaux.js',
   './ambulance-app/app-vsl.js',
