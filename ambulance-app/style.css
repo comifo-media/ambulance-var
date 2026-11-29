@@ -215,3 +215,6 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 /* ---- Anti-jaune : boutons actifs en bleu, total en carte sombre ---- */
 .seg label:has(input:checked),.seg label:has(input:checked) small{background:#1759ED !important;border-color:#1759ED !important;color:#fff !important}
 .total{background:#1e293b !important;border:1px solid #1759ED !important;color:#f8fafc !important}
+
+/* ---- Bouton ← Menu : fond slate contrasté + bordure (visibilité) ---- */
+.subbar .btn[data-back]{background:#334155 !important;border:1px solid #475569 !important;color:#f8fafc !important}
