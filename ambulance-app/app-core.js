@@ -51,21 +51,40 @@
 /* ---- Codes d'accès : recherche, cartes, copie, mise à jour hors connexion (localStorage) ---- */
 (function () {
   'use strict';
-  var KEY = 'ambulance-var-codes-v2';
-  var SEED = []; /* aucun code en dur : chargement via Synchroniser ou import */
+  /* Deux clés séparées :
+     - ambulance-var-codes-sync   : écrite uniquement par Synchroniser (Gist)
+     - ambulance-var-codes-manual : écrite uniquement par l'import / le collage manuel
+     La liste affichée (allCodes) = codes synchronisés + codes manuels ; à nom égal, le manuel prend le dessus. */
+  var KEY_SYNC = 'ambulance-var-codes-sync';
+  var KEY_MANUAL = 'ambulance-var-codes-manual';
+  var KEY_LEGACY = 'ambulance-var-codes-v2';
   var $ = function (id) { return document.getElementById(id); };
   function norm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
-  function fresh() { return { items: SEED.slice(), updated: null }; }
-  function load() {
+  function readKey(key) {
     try {
-      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d && Array.isArray(d.items) && d.items.length) return d;
-    } catch (e) { /* stockage indisponible : liste d'origine */ }
-    return fresh();
+      var d = JSON.parse(localStorage.getItem(key) || 'null');
+      if (d && Array.isArray(d.items)) return d;
+    } catch (e) { }
+    return null;
   }
-  function store(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { msg('Enregistrement local impossible sur cet appareil.'); } }
-  var data = load();
+  function writeKey(key, d) {
+    try { localStorage.setItem(key, JSON.stringify(d)); return true; }
+    catch (e) { msg('Enregistrement local impossible sur cet appareil.'); return false; }
+  }
+  var syncData = readKey(KEY_SYNC) || { items: [], updated: null };
+  var manualData = readKey(KEY_MANUAL);
+  if (!manualData) {
+    manualData = readKey(KEY_LEGACY) || { items: [], updated: null };
+    writeKey(KEY_MANUAL, manualData);
+  }
+  var allCodes = [];
+  function rebuild() {
+    var manualNames = {};
+    manualData.items.forEach(function (x) { manualNames[norm(x.n)] = true; });
+    var syncOnly = syncData.items.filter(function (x) { return !manualNames[norm(x.n)]; });
+    allCodes = syncOnly.concat(manualData.items);
+  }
   function split(name) {
     var m = /^(.*?)\s*\((.*)\)\s*$/.exec(name);
     return m ? { place: m[1].trim(), detail: m[2].trim() } : { place: name, detail: '' };
@@ -94,15 +113,15 @@
   }
   function render() {
     var q = norm($('codeSearch').value);
-    var items = data.items.filter(function (x) {
+    var items = allCodes.filter(function (x) {
       return !q || norm(x.n).indexOf(q) > -1 || norm(classify(x.n)).indexOf(q) > -1;
     });
-    $('codeCount').textContent = items.length + ' résultat' + (items.length > 1 ? 's' : '') + ' sur ' + data.items.length;
+    $('codeCount').textContent = items.length + ' résultat' + (items.length > 1 ? 's' : '') + ' sur ' + allCodes.length;
     $('codeList').innerHTML = items.length
       ? '<div class="codeGrid">' + items.map(card).join('') + '</div>'
-      : (data.items.length ? '<div class="codeEmpty">Aucun accès ne correspond à cette recherche.</div>' : '<div class="codeEmpty">Aucun code en mémoire locale. Cliquez sur Synchroniser pour charger les codes.</div>');
-    $('codeSync').textContent = data.updated
-      ? 'Mise à jour : ' + new Date(data.updated).toLocaleDateString('fr-FR') + ' ' + new Date(data.updated).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : (allCodes.length ? '<div class="codeEmpty">Aucun accès ne correspond à cette recherche.</div>' : '<div class="codeEmpty">Aucun code en mémoire locale. Cliquez sur Synchroniser pour charger les codes.</div>');
+    $('codeSync').textContent = syncData.updated
+      ? 'Synchronisation : ' + new Date(syncData.updated).toLocaleDateString('fr-FR') + ' ' + new Date(syncData.updated).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
       : 'Aucune synchronisation · disponible hors connexion';
   }
   function copyText(t, btn) {
@@ -126,13 +145,13 @@
       return { n: (p[0] || '').trim(), c: (p.slice(1).join(';') || '').trim() };
     }).filter(function (x) { return x.n && x.c; });
   }
-  function mergeItems(items) {
+  function mergeManual(items) {
     items.forEach(function (it) {
-      var hit = data.items.filter(function (x) { return norm(x.n) === norm(it.n); })[0];
-      if (hit) hit.c = it.c; else data.items.push(it);
+      var hit = manualData.items.filter(function (x) { return norm(x.n) === norm(it.n); })[0];
+      if (hit) hit.c = it.c; else manualData.items.push(it);
     });
-    data.updated = new Date().toISOString();
-    store(data); render();
+    manualData.updated = new Date().toISOString();
+    writeKey(KEY_MANUAL, manualData); rebuild(); render();
     msg(items.length + ' code(s) mis à jour.');
   }
   $('codeSearch').addEventListener('input', render);
@@ -143,7 +162,7 @@
   $('codeImport').addEventListener('click', function () {
     var items = parseText($('codeIn').value);
     if (!items.length) { msg('Format non reconnu : utilisez Nom;Code.'); return; }
-    mergeItems(items); $('codeIn').value = '';
+    mergeManual(items); $('codeIn').value = '';
   });
   $('codeFile').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
@@ -155,15 +174,15 @@
         var items = arr.map(function (x) { return { n: String((x && (x.service_ou_lieu || x.nom)) || '').trim(), c: String((x && x.code) || '').trim() }; })
           .filter(function (x) { return x.n && x.c; });
         if (!items.length) { msg('Fichier JSON vide ou invalide.'); return; }
-        data = { items: items, updated: new Date().toISOString() };
-        store(data); render(); msg(items.length + ' code(s) importé(s), liste remplacée.');
+        manualData = { items: items, updated: new Date().toISOString() };
+        writeKey(KEY_MANUAL, manualData); rebuild(); render(); msg(items.length + ' code(s) importé(s), liste manuelle remplacée.');
       } catch (err) { msg('Fichier JSON invalide.'); }
     };
     r.readAsText(f);
   });
   $('codeReset').addEventListener('click', function () {
-    if (!confirm('Vider tous les codes enregistrés sur cet appareil ?')) return;
-    data = fresh(); store(data); render(); msg('Codes effacés de cet appareil.');
+    if (!confirm('Vider les codes manuels enregistrés sur cet appareil ? (les codes synchronisés sont conservés)')) return;
+    manualData = { items: [], updated: null }; writeKey(KEY_MANUAL, manualData); rebuild(); render(); msg('Codes manuels effacés de cet appareil.');
   });
   var SYNC_CODE = 'XZj6507ZrX9D2Jn8Ugms0rmlKKTdE5cT3mKV';
   function setSync(t) { $('codeSyncStatus').textContent = t; }
@@ -174,9 +193,9 @@
   }
   function applyRemote(items) {
     if (!items.length) throw new Error('vide');
-    data = { items: items, updated: new Date().toISOString() };
-    store(data); render();
-    var d = new Date(data.updated);
+    syncData = { items: items, updated: new Date().toISOString() };
+    writeKey(KEY_SYNC, syncData); rebuild(); render();
+    var d = new Date(syncData.updated);
     setSync('Synchronisé le ' + d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · ' + items.length + ' codes chargés');
   }
   var SYNC_HOSTS = ['https://eapi.pcloud.com', 'https://api.pcloud.com'];
@@ -196,5 +215,6 @@
         $('codeMaint').open = true;
       });
   });
+  rebuild();
   render();
 })();
