@@ -222,10 +222,11 @@
   <div>
     <section class="card">
       <h2>Abattement sur transport simultané</h2>
-      <div class="seg three">
+      <button type="button" id="vslOnePatientBtn" class="btn ghost" style="width:100%;margin-bottom:10px">1 patient</button>
+      <div class="seg three" id="vslAbatSeg">
         <label><input type="radio" name="vslPatients" value="1" checked>Sans</label>
-        <label><input type="radio" name="vslPatients" value="2">2 patients<br><small>-15 %</small></label>
-        <label><input type="radio" name="vslPatients" value="3">3 patients<br><small>-33 %</small></label>
+        <label><input type="radio" name="vslPatients" value="2">15 %</label>
+        <label><input type="radio" name="vslPatients" value="3">33 %</label>
       </div>
       <p class="kmRuleMain">L'abattement s'applique à la totalité de la facture, hors péages</p>
     </section>
@@ -509,5 +510,16 @@
 <script src="ambulance-app/app-hopitaux.js"></script>
 <script src="ambulance-app/tarifs.js"></script>
 <script src="ambulance-app/app-vsl.js"></script>
+<script>
+  /* Bouton "1 patient" : remet l'abattement sur Sans (1 patient) */
+  (function () {
+    var btn = document.getElementById('vslOnePatientBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var r = document.querySelector('input[name="vslPatients"][value="1"]');
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  })();
+</script>
 </body>
 </html>
