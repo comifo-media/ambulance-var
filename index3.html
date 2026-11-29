@@ -10,6 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="Aide Facturation">
 <title>Aide à la Facturation &amp; Logistique</title>
   <link rel="stylesheet" href="ambulance-app/style.css">
+  <style>
+    /* Centrage robuste des boutons du Référentiel Tarifs */
+    .tarifs-picker{width:100%!important;display:flex !important;flex-direction:row;flex-wrap:wrap;justify-content:center !important;align-items:center !important;gap:10px;margin:0 !important;padding:0 !important;float:none !important;text-align:center}
+    .tarifs-picker > .tarif-btn{float:none !important;display:flex !important;flex:0 0 220px !important;max-width:100% !important;margin:0 !important;align-items:center;justify-content:center;flex-direction:column;background:#1759ED !important;border:2px solid #60a5fa !important;color:#ffffff !important;box-shadow:0 4px 14px rgba(23,89,237,.45) !important}
+  </style>
 </head>
 <body>
 <header class="app-head" id="appHead">
@@ -270,9 +275,9 @@
   </div>
   <div class="pad">
     <p class="note-soft" style="margin:0 0 12px">Choisissez le référentiel. Les deux tarifs sont séparés : les taux de nuit, de week-end et de valorisation trajet court ne sont pas les mêmes.</p>
-    <div style="display:flex;width:100%;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:14px;margin:0;padding:0">
-      <button class="menu-btn" type="button" data-go="tarifs-vsl" style="flex:0 0 220px;max-width:100%;background:#1759ED;border:2px solid #60a5fa;color:#ffffff;box-shadow:0 4px 14px rgba(23,89,237,.45)"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif VSL<small style="color:#dbeafe">Véhicule sanitaire léger</small></button>
-      <button class="menu-btn" type="button" data-go="tarifs-amb" style="flex:0 0 220px;max-width:100%;background:#1759ED;border:2px solid #60a5fa;color:#ffffff;box-shadow:0 4px 14px rgba(23,89,237,.45)"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif Ambulance<small style="color:#dbeafe">Transport assis / couché</small></button>
+    <div class="tarifs-picker">
+      <button class="menu-btn tarif-btn" type="button" data-go="tarifs-vsl"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif VSL<small style="color:#dbeafe">Véhicule sanitaire léger</small></button>
+      <button class="menu-btn tarif-btn" type="button" data-go="tarifs-amb"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Tarif Ambulance<small style="color:#dbeafe">Transport assis / couché</small></button>
     </div>
   </div>
 </section>
