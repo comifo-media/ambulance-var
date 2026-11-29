@@ -164,6 +164,7 @@
       </div>
       <div class="locked">Forfait de base : 15,75 € (Majoré SEFI, suggéré selon le trajet, modifiable)</div>
       <div class="locked">Forfait majorable (nuit, samedi après-midi, dimanche, férié)</div>
+      <button class="btn ghost small refLinkBtn" type="button" data-go="tarifs">Consulter le référentiel tarifs (VSL et Ambulances)</button>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -268,6 +269,78 @@
   </div>
   <div class="pad">
     <div class="card refBody">
+    <h2 style="font-size:1.05rem;color:#f8fafc;margin:0 0 4px">VSL · Véhicule sanitaire léger (SEFI 2025)</h2>
+    <p class="small" style="margin:0 0 6px">Tarifs du document VSL transmis. Valeurs indicatives, à vérifier avant facturation.</p>
+
+    <h3>1. Forfaits (3 km inclus)</h3>
+    <table>
+      <tr><td>Forfait départemental (Majoré SEFI, utilisé dans le calculateur)</td><td class="n">15,75 €</td></tr>
+      <tr><td>Forfait agglomération Grand Toulon (Majoré SEFI)</td><td class="n">15,75 €</td></tr>
+    </table>
+    <p class="small">Le document mentionne aussi un forfait Socle à 12,11 € (non utilisé dans le calculateur).</p>
+
+    <h3>2. Kilométrage</h3>
+    <table>
+      <tr><td>Taux kilométrique au-delà des 3 km inclus (Majoré SEFI)</td><td class="n">1,10 € / km</td></tr>
+    </table>
+    <p class="small">Taux Socle indiqué dans le document : 0,93 € / km (non utilisé dans le calculateur).</p>
+    <p class="kmRule">Les kilomètres ne sont jamais majorés.</p>
+
+    <h3>3. Valorisation trajet court (0 à 18 km)</h3>
+    <table>
+      <tr><td>0 à 7 km</td><td class="n">8,54 €</td></tr>
+      <tr><td>8 km</td><td class="n">7,68 €</td></tr>
+      <tr><td>9 km</td><td class="n">7,03 €</td></tr>
+      <tr><td>10 km</td><td class="n">6,35 €</td></tr>
+      <tr><td>11 km</td><td class="n">5,22 €</td></tr>
+      <tr><td>12 km</td><td class="n">4,62 €</td></tr>
+      <tr><td>13 km</td><td class="n">4,01 €</td></tr>
+      <tr><td>14 km</td><td class="n">3,41 €</td></tr>
+      <tr><td>15 km</td><td class="n">2,80 €</td></tr>
+      <tr><td>16 km</td><td class="n">2,07 €</td></tr>
+      <tr><td>17 km</td><td class="n">1,50 €</td></tr>
+      <tr><td>18 km</td><td class="n">0,91 €</td></tr>
+    </table>
+    <p class="small">Au-delà de 18 km, pas de valorisation trajet court. Un km entamé est un km dû.</p>
+
+    <h3>4. Majorations (forfait et valorisation trajet court uniquement)</h3>
+    <table>
+      <tr><td>Jour normal</td><td class="n">0 %</td></tr>
+      <tr><td>Nuit (20 h à 8 h)</td><td class="n">+50 %</td></tr>
+      <tr><td>Samedi après 12 h, dimanche et jours fériés</td><td class="n">+25 %</td></tr>
+    </table>
+
+    <h3>5. Suppléments remboursables (montants fixes)</h3>
+    <table>
+      <tr><td>Prise en charge port / gare / aéroport</td><td class="n">19,07 €</td></tr>
+      <tr><td>Patient sur son fauteuil roulant (par trajet)</td><td class="n">30,00 €</td></tr>
+    </table>
+    <p class="small">Non cumulables. Non soumis à majoration. Soumis à l'abattement transport simultané.</p>
+
+    <h3>6. Abattement transport simultané (sur toute la facture, sauf péages)</h3>
+    <table>
+      <tr><td>1 patient (sans abattement)</td><td class="n">0 %</td></tr>
+      <tr><td>2 patients</td><td class="n">-15 %</td></tr>
+      <tr><td>3 patients</td><td class="n">-33 %</td></tr>
+    </table>
+
+    <h3>7. Péages</h3>
+    <p class="small">Tarif en vigueur, au prix coûtant. Hors majoration et hors abattement.</p>
+
+    <h3>8. Règles clés VSL</h3>
+    <ul>
+      <li><strong>Kilomètres</strong> : jamais majorés.</li>
+      <li><strong>Majorations</strong> : uniquement sur le forfait et la valorisation trajet court.</li>
+      <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
+      <li><strong>Abattement</strong> : appliqué sur toute la facture du patient, sauf péages.</li>
+      <li><strong>Péages</strong> : hors abattement, ajoutés après réduction.</li>
+    </ul>
+
+    <hr style="border:0;border-top:2px solid #334155;margin:22px 0 4px">
+
+    <h2 style="font-size:1.05rem;color:#f8fafc;margin:0 0 4px">Ambulances · Facturation SEFI 2025 / CPAM</h2>
+    <p class="small" style="margin:0 0 6px">Référence du simulateur Ambulances.</p>
+
     <h3>Forfaits conventionnels SEFI Var 2025</h3>
     <table>
       <tr><td>Forfait agglomération Grand Toulon (3 km inclus)</td><td class="n">64,08 €</td></tr>
@@ -325,8 +398,6 @@
       <li><a href="https://www.federationnationaleambulanciersprives.fr/index.php/assurance-maladie/1078-les-revalorisations-tarifaires-applicables-depuis-le-7-novembre-2023" target="_blank" rel="noopener">FNAP : revalorisations applicables depuis le 7 novembre 2023</a></li>
     </ul>
     <p class="small">Valeurs indicatives. Vérifier sur les sources officielles avant facturation.</p>
-    
-  
     </div>
   </div>
 </section>
