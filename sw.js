@@ -1,5 +1,5 @@
-// Service Worker v0.82.0 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
-const VERSION = '0.82.0';
+// Service Worker v0.83.0 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
+const VERSION = '0.83.0';
 const CACHE = 'ambulance-var-v' + VERSION;
 const ASSETS = [
   './',
@@ -21,6 +21,11 @@ const ASSETS = [
 // Hôte des codes d'accès (Gist) : toujours le réseau, jamais le cache
 const BYPASS_HOSTS = ['gist.githubusercontent.com'];
 
+// Types traités en réseau d'abord (repli cache hors ligne)
+const NETWORK_FIRST_EXT = /\.(html?|js|css)$/i;
+// Types traités en cache d'abord (images, icônes, polices)
+const CACHE_FIRST_EXT = /\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)$/i;
+
 // Install : pré-cache de tous les fichiers de l'application
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -39,6 +44,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Réseau d'abord : tente le réseau, met à jour le cache, sinon sert le cache
+function networkFirst(req, cacheKey) {
+  return fetch(req)
+    .then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(cacheKey || req, copy));
+      }
+      return res;
+    })
+    .catch(() => caches.match(cacheKey || req).then((r) => r || caches.match(req)));
+}
+
+// Cache d'abord : sert le cache, sinon le réseau (et mise en cache si succès)
+function cacheFirst(req) {
+  return caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+    }
+    return res;
+  }));
+}
+
 // Fetch : même origine uniquement, sauf l'hôte Gist géré ci-dessous
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -53,30 +82,24 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Navigation : réseau d'abord, repli sur le cache si hors ligne
+  // Navigation : réseau d'abord, repli sur index.html en cache si hors ligne
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put('./index.html', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html') || caches.match('./')))
-    );
+    event.respondWith(networkFirst(req, './index.html').catch(() => caches.match('./index.html') || caches.match('./')));
     return;
   }
 
-  // Autres ressources : cache d'abord, puis réseau (et mise en cache si succès)
-  event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
-      }
-      return res;
-    }))
-  );
+  // HTML, JS, CSS : réseau d'abord
+  if (NETWORK_FIRST_EXT.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  // Images, icônes, polices : cache d'abord
+  if (CACHE_FIRST_EXT.test(url.pathname)) {
+    event.respondWith(cacheFirst(req));
+    return;
+  }
+
+  // Autres ressources de même origine : cache d'abord
+  event.respondWith(cacheFirst(req));
 });
