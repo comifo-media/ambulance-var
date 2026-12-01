@@ -1,11 +1,8 @@
-/* Verrou d'accès Codes d'accès (index2.html). Affiche le mot de passe ou les codes, jamais les deux. */
+/* Verrou d'accès Codes d'accès. Affiche le mot de passe ou les codes, jamais les deux. */
 (function () {
   'use strict';
   var LOCK_KEY = 'ambulance-var-codes-unlocked';
   var PASS_HASH = '2eb5f140bc33d79a63c764e7b74e83af5164b6344ad2321b646db0f8386deec5';
-  /* Clés de stockage des codes (voir app-core.js) */
-  var KEY_SYNC = 'ambulance-var-codes-sync';
-  var KEY_MANUAL = 'ambulance-var-codes-manual';
 
   function isUnlocked() {
     try { return localStorage.getItem(LOCK_KEY) === 'true'; } catch (e) { return false; }
@@ -36,8 +33,7 @@
     '#view-codes-lock .lockBtn:disabled{opacity:.6;cursor:default}',
     '#view-codes-lock .lockBack{box-sizing:border-box;width:100%;height:52px;margin-top:10px;font-size:17px;color:#cbd5e1;background:transparent;border:1px solid #334155;border-radius:12px;cursor:pointer}',
     '#view-codes-lock .lockErr{display:none;margin-top:14px;font-size:17px;color:#ff5b6b;font-weight:600}',
-    '#codesLockBtn{box-sizing:border-box;min-height:52px;padding:0 16px;font-size:17px;color:#cbd5e1;background:transparent;border:1px solid #334155;border-radius:12px;cursor:pointer;white-space:nowrap}',
-    '#codesResetBtn{box-sizing:border-box;min-height:52px;padding:0 12px;font-size:14px;font-weight:600;color:#ff5b6b;background:transparent;border:1px dashed #ff5b6b;border-radius:12px;cursor:pointer;white-space:nowrap;margin-left:8px}'
+    '#codesLockBtn{box-sizing:border-box;min-height:52px;padding:0 16px;font-size:17px;color:#cbd5e1;background:transparent;border:1px solid #334155;border-radius:12px;cursor:pointer;white-space:nowrap}'
   ].join('\n');
   var st = document.createElement('style');
   st.textContent = css;
@@ -62,22 +58,15 @@
     '</div>';
   document.body.appendChild(lock);
 
-  /* Boutons dans l'en-t\u00eate de la vue Codes : Reverrouiller + Tout r\u00e9initialiser (temporaire) */
+  /* Bouton Reverrouiller dans l'en-t\u00eate de la vue Codes */
   var codesView = document.getElementById('view-codes');
   var relock = document.createElement('button');
   relock.type = 'button';
   relock.id = 'codesLockBtn';
   relock.textContent = 'Reverrouiller';
-  var resetAll = document.createElement('button');
-  resetAll.type = 'button';
-  resetAll.id = 'codesResetBtn';
-  resetAll.textContent = 'Tout r\u00e9initialiser';
   if (codesView) {
     var bar = codesView.querySelector('.subbar');
-    if (bar) {
-      bar.appendChild(relock);
-      bar.appendChild(resetAll);
-    }
+    if (bar) bar.appendChild(relock);
   }
 
   /* Affiche uniquement la section demand\u00e9e. Ne touche pas au hash. */
@@ -132,7 +121,7 @@
   var submit = document.getElementById('codesLockSubmit');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    /* Normalisation : espaces retirés au début et à la fin, majuscules (ex. "va1974 " == "VA1974") */
+    /* Normalisation : espaces retir\u00e9s au d\u00e9but et \u00e0 la fin, majuscules (ex. "va1974 " == "VA1974") */
     var pwd = input.value.trim().toUpperCase();
     if (!pwd) return;
     if (!(window.crypto && crypto.subtle)) {
@@ -164,18 +153,6 @@
   relock.addEventListener('click', function () {
     setUnlocked(false);
     goMenu();
-  });
-
-  /* TEMPORAIRE : remise à zéro complète (codes synchronisés, codes manuels, verrou), puis rechargement */
-  resetAll.addEventListener('click', function () {
-    if (!confirm('Tout r\u00e9initialiser ? Les codes synchronis\u00e9s, les codes manuels et le verrou seront effac\u00e9s sur cet appareil.')) return;
-    try {
-      localStorage.removeItem(KEY_SYNC);
-      localStorage.removeItem(KEY_MANUAL);
-      localStorage.removeItem(LOCK_KEY);
-    } catch (e) { }
-    location.hash = '';
-    location.reload();
   });
 
   /* Enregistr\u00e9 apr\u00e8s app-core.js : sur hashchange, ce gestionnaire a le dernier mot pour les codes */
