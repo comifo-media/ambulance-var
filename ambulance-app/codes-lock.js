@@ -132,7 +132,8 @@
   var submit = document.getElementById('codesLockSubmit');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var pwd = input.value;
+    /* Normalisation : espaces retirés au début et à la fin, majuscules (ex. "va1974 " == "VA1974") */
+    var pwd = input.value.trim().toUpperCase();
     if (!pwd) return;
     if (!(window.crypto && crypto.subtle)) {
       showErr('V\u00e9rification impossible : connexion s\u00e9curis\u00e9e (HTTPS) requise.');
