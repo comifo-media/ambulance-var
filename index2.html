@@ -11,25 +11,72 @@
 <body>
 <p id="loadMsg" style="padding:20px;color:#94a3b8">Chargement…</p>
 <script>
-/* Page de test (sans Service Worker) : charge le contenu de index.html,
-   retire le bloc d'enregistrement du Service Worker et ajoute codes-lock.js
-   juste après app-core.js. index.html reste la source unique de l'interface. */
+/* Page de test (sans Service Worker).
+   Charge index.html, neutralise l'enregistrement du Service Worker,
+   ajoute codes-lock.js juste après app-core.js.
+   Pas de document.open / document.write : le DOM de cette page est conservé,
+   et les scripts sont recréés un par un, dans l'ordre d'origine. */
 (function () {
+  function fail(msg) {
+    var m = document.getElementById('loadMsg');
+    if (m) m.textContent = 'Chargement impossible : ' + msg;
+  }
+
+  function runScripts(scripts, done) {
+    var i = 0;
+    (function next() {
+      if (i >= scripts.length) { done(); return; }
+      var old = scripts[i++];
+      var s = document.createElement('script');
+      for (var a = 0; a < old.attributes.length; a++) {
+        s.setAttribute(old.attributes[a].name, old.attributes[a].value);
+      }
+      if (old.src) {
+        s.async = false;
+        s.onload = next;
+        s.onerror = function () { fail('script ' + old.getAttribute('src') + ' introuvable'); };
+        s.src = old.src;
+        document.body.appendChild(s);
+      } else {
+        s.textContent = old.textContent;
+        document.body.appendChild(s);
+        next();
+      }
+    })();
+  }
+
   fetch('./index.html', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
     .then(function (html) {
+      /* 1. Enregistrement du Service Worker neutralisé (le rejet est silencieux) */
       html = html.replace(/<script>\s*\/\*\s*Enregistrement du Service Worker[\s\S]*?<\/script>/, '');
-      if (html.indexOf('serviceWorker.register') !== -1) throw new Error('bloc Service Worker non retiré');
+      html = html.replace(/navigator\.serviceWorker\.register\(/g, 'Promise.reject((');
+      /* 2. codes-lock.js juste après app-core.js */
       var anchor = '<script src="ambulance-app/app-core.js"></script>';
       if (html.indexOf(anchor) === -1) throw new Error('ancre app-core.js introuvable');
       html = html.replace(anchor, anchor + '\n<script src="ambulance-app/codes-lock.js"></script>');
-      document.open();
-      document.write(html);
-      document.close();
+
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+
+      /* Styles et métadonnées de la tête */
+      Array.prototype.forEach.call(doc.head.children, function (el) {
+        if (el.tagName === 'SCRIPT') return;
+        if (el.tagName === 'TITLE') { document.title = el.textContent; return; }
+        if (el.tagName === 'META' && el.getAttribute('charset')) return;
+        document.head.appendChild(document.importNode(el, true));
+      });
+
+      /* Corps : copie du HTML, puis scripts recréés */
+      var scripts = Array.prototype.slice.call(doc.body.querySelectorAll('script'));
+      scripts.forEach(function (s) { s.parentNode.removeChild(s); });
+      document.body.innerHTML = doc.body.innerHTML;
+
+      runScripts(scripts.map(function (s) { return s; }), function () {
+        var m = document.getElementById('loadMsg');
+        if (m) m.remove();
+      });
     })
-    .catch(function (e) {
-      document.getElementById('loadMsg').textContent = 'Chargement impossible : ' + e.message;
-    });
+    .catch(function (e) { fail(e.message); });
 })();
 </script>
 </body>
