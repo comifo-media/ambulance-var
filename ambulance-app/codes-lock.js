@@ -23,7 +23,10 @@
     });
   }
 
+  /* Styles : une seule vue visible à la fois ; écran de verrouillage propre */
   var css = [
+    '.view:not(.active){display:none !important}',
+    '#view-codes-lock.active{display:block}',
     '#view-codes-lock .lockWrap{max-width:420px;margin:32px auto 0;padding:0 16px;text-align:center}',
     '#view-codes-lock .lockIco{font-size:44px;margin:8px 0 12px}',
     '#view-codes-lock .lockTitle{font-size:20px;font-weight:700;color:#f8fafc;margin:0 0 6px}',
@@ -40,6 +43,7 @@
   st.textContent = css;
   document.head.appendChild(st);
 
+  /* Écran intermédiaire : section ajoutée au DOM (classe view, cachée par défaut) */
   var lock = document.createElement('section');
   lock.className = 'view';
   lock.id = 'view-codes-lock';
@@ -58,6 +62,7 @@
     '</div>';
   document.body.appendChild(lock);
 
+  /* Bouton Reverrouiller dans l'en-tête de la vue Codes */
   var codesView = document.getElementById('view-codes');
   var relock = document.createElement('button');
   relock.type = 'button';
@@ -69,22 +74,42 @@
     else codesView.insertBefore(relock, codesView.firstChild);
   }
 
-  function goTo(name) { location.hash = '#' + name; }
+  /* Affiche UNIQUEMENT la vue demandée (toutes les autres sections .view, y compris view-codes, sont masquées).
+     Lit le DOM à chaque appel : app-core.js ne connaît pas view-codes-lock. */
+  function showOnly(name) {
+    var all = document.querySelectorAll('.view');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.toggle('active', all[i].id === 'view-' + name);
+    }
+    window.scrollTo(0, 0);
+  }
+  function setHash(h) {
+    history.replaceState(null, '', h);
+  }
+  function goCodes() {
+    if (isUnlocked()) { setHash('#codes'); showOnly('codes'); }
+    else { setHash('#codes-lock'); showOnly('codes-lock'); }
+  }
+  function goMenu() {
+    setHash(location.pathname + location.search);
+    showOnly('menu');
+  }
   function showErr(t) {
     var e = document.getElementById('codesLockErr');
     e.textContent = t; e.style.display = 'block';
   }
 
+  /* Clic sur Codes d'accès : intercepté en phase de capture pour empêcher que la vue Codes s'affiche */
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-go="codes"]');
-    if (!b || isUnlocked()) return;
+    if (!b) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    goTo('codes-lock');
+    goCodes();
   }, true);
 
   document.querySelectorAll('[data-lock-back]').forEach(function (b) {
-    b.addEventListener('click', function () { goTo('menu'); });
+    b.addEventListener('click', goMenu);
   });
 
   var form = document.getElementById('codesLockForm');
@@ -105,7 +130,7 @@
         setUnlocked(true);
         input.value = '';
         document.getElementById('codesLockErr').style.display = 'none';
-        goTo('codes');
+        goCodes();
       } else {
         showErr('Mot de passe incorrect.');
         input.select();
@@ -121,13 +146,16 @@
 
   relock.addEventListener('click', function () {
     setUnlocked(false);
-    goTo('menu');
+    goMenu();
   });
 
+  /* Routage : après chaque changement de hash, si la cible est #codes ou #codes-lock, on affiche la bonne vue seule.
+     Les autres hash sont laissés à app-core.js. Ce gestionnaire est enregistré après app-core.js, donc il a le dernier mot. */
   function route() {
     var h = (location.hash || '').slice(1);
-    if (h === 'codes' && !isUnlocked()) goTo('codes-lock');
-    else if (h === 'codes-lock' && isUnlocked()) goTo('codes');
+    if (h !== 'codes' && h !== 'codes-lock') return;
+    if (isUnlocked()) { setHash('#codes'); showOnly('codes'); }
+    else { setHash('#codes-lock'); showOnly('codes-lock'); }
   }
   window.addEventListener('hashchange', route);
   route();
