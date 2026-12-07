@@ -89,9 +89,7 @@
       var remb = [];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
       if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-      // Ligne de précision juste sous le titre, en jaune (classe .kmYellow)
       if (remb.length) {
-        remb.unshift(['Non cumulable, non majorable', 0, 'note']);
         sections.push({ title: 'Suppléments remboursables', rows: remb });
       }
 
