@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Calculateur VSL</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;border:0;color:#fff;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#059669,#10b981)}
+.btn.ghost{background:#1e293b;border:1px solid #334155}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.1rem;margin:0 0 10px;color:#f8fafc}
+label{display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;cursor:pointer}
+input[type=number]{width:100%;box-sizing:border-box;min-height:52px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:17px}
+.field{margin-bottom:12px}
+.field label{display:block;min-height:auto;margin-bottom:6px;color:#cbd5e1}
+.seg{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:600px){.seg{grid-template-columns:1fr 1fr 1fr}}
+.seg label{border:1px solid #334155;border-radius:10px;padding:10px;background:#0f172a}
+.seg label:has(input:checked){border-color:#10b981;background:#064e3b}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:0 0 22px}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #334155}
+.total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:800;margin-top:12px;color:#6ee7b7}
+.note{color:#94a3b8;font-size:15px;margin-top:8px}
+ul{padding-left:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn ghost" href="index2.html">&larr; Menu</a>
+    <h1>VSL</h1>
+  </div>
+
+  <section class="card">
+    <h2>Forfait</h2>
+    <div class="field">
+      <label>Forfait de base : 15,75 € (3 km inclus)</label>
+    </div>
+    <div class="seg">
+      <label><input type="radio" name="period" value="normal" checked>Jour (8 h - 20 h)</label>
+      <label><input type="radio" name="period" value="nuit">Nuit +50 % (20 h - 8 h)</label>
+      <label><input type="radio" name="period" value="we">Dimanche / férié +25 %</label>
+    </div>
+    <p class="note">La majoration s'applique au forfait/base ET aux kilomètres réels.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kilométrage</h2>
+    <div class="field">
+      <label for="km">Kilomètres parcourus (un km entamé est un km dû)</label>
+      <input type="number" id="km" min="0" step="0.1" inputmode="decimal" placeholder="0">
+    </div>
+    <p class="note">Tarif : 1,10 € / km au-delà des 3 km inclus. Les km arrondis au km supérieur.</p>
+  </section>
+
+  <section class="card">
+    <h2>Valorisation trajet court (0 à 18 km)</h2>
+    <ul>
+      <li>0 à 7 km : 8,54 €</li>
+      <li>8 km : 7,68 €</li>
+      <li>9 km : 7,03 €</li>
+      <li>10 km : 6,35 €</li>
+      <li>11 km : 5,22 €</li>
+      <li>12 km : 4,62 €</li>
+      <li>13 km : 4,01 €</li>
+      <li>14 km : 3,41 €</li>
+      <li>15 km : 2,80 €</li>
+      <li>16 km : 2,07 €</li>
+      <li>17 km : 1,50 €</li>
+      <li>18 km : 0,91 €</li>
+    </ul>
+    <p class="note">Au-delà de 18 km, pas de valorisation trajet court.</p>
+  </section>
+
+  <section class="card">
+    <h2>Transport partagé</h2>
+    <div class="seg">
+      <label><input type="radio" name="pax" value="1" checked>1 patient</label>
+      <label><input type="radio" name="pax" value="2">2 patients (-15 %)</label>
+      <label><input type="radio" name="pax" value="3">3 patients (-33 %)</label>
+    </div>
+    <p class="note">La réduction s'applique à la facture hors péages.</p>
+  </section>
+
+  <section class="card">
+    <h2>Péages (non majorés, hors réduction)</h2>
+    <div class="row">
+      <input type="number" id="peage" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+      <button class="btn" id="addPeage" type="button">Ajouter</button>
+    </div>
+    <ul id="peageList"></ul>
+    <div class="line"><span>Total péages</span><strong id="peageTotal">0,00 €</strong></div>
+  </section>
+
+  <section class="card">
+    <h2>Suppléments remboursables (non majorés, non cumulables)</h2>
+    <label><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport (19,07 €)</label>
+    <label><input type="checkbox" id="sFaut"> Patient sur son fauteuil roulant (30,00 €)</label>
+  </section>
+
+  <section class="card">
+    <h2>Résumé</h2>
+    <div class="line"><span>Forfait de base majoré</span><span id="rForfait">0,00 €</span></div>
+    <div class="line"><span id="rKmLabel">Kilomètres au-delà de 3 km</span><span id="rKm">0,00 €</span></div>
+    <div class="line"><span>Majoration appliquée</span><span id="rMaj">aucune</span></div>
+    <div class="line"><span>Sous-total</span><span id="rSub">0,00 €</span></div>
+    <div class="line"><span>Abattement transport partagé</span><span id="rAbat">0,00 €</span></div>
+    <div class="line"><span>Péages (hors abattement)</span><span id="rPeage">0,00 €</span></div>
+    <div class="line"><span>Suppléments (hors abattement, hors majoration)</span><span id="rSupp">0,00 €</span></div>
+    <div class="total"><span>TOTAL</span><span id="rTotal">0,00 €</span></div>
+    <p class="note">Estimation indicative. À vérifier avant facturation.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="copyBtn" type="button">Copier le résumé</button>
+      <button class="btn ghost" id="resetBtn" type="button">Réinitialiser</button>
+    </div>
+  </section>
+
+  <p><a class="btn ghost" href="tarifs.html" style="width:100%;box-sizing:border-box">Référentiel Tarifs</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var FORFAIT = 15.75;
+  var FRANCHISE_KM = 3;
+  var TARIF_KM = 1.10;
+  var MAJ = { normal: 0, nuit: 0.5, we: 0.25 };
+  var ABAT = { '1': 0, '2': 0.15, '3': 0.33 };
+  var VTC = [8.54,8.54,8.54,8.54,8.54,8.54,8.54,8.54,7.68,7.03,6.35,5.22,4.62,4.01,3.41,2.80,2.07,1.50,0.91];
+  var SUPP = { sPort: 19.07, sFaut: 30.00 };
+  var peages = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  var radio = function (name) { return document.querySelector('input[name="' + name + '"]:checked').value; };
+
+  function calc() {
+    var period = radio('period');
+    var pax = radio('pax');
+    var kmRaw = parseFloat($('km').value);
+    var km = isNaN(kmRaw) || kmRaw < 0 ? 0 : Math.ceil(kmRaw);
+    var kmDu = Math.max(0, km - FRANCHISE_KM);
+    var m = MAJ[period];
+    var fMaj = FORFAIT * m;
+    var kmMontant = kmDu * TARIF_KM;
+    var kmMaj = kmMontant * m;
+    var sub = FORFAIT + fMaj + kmMontant + kmMaj;
+    var abat = sub * ABAT[pax];
+    var net = sub - abat;
+    var peageTotal = peages.reduce(function (a, b) { return a + b; }, 0);
+    var supp = 0;
+    Object.keys(SUPP).forEach(function (k) { if ($(k).checked) supp += SUPP[k]; });
+    var total = net + peageTotal + supp;
+
+    $('rForfait').textContent = eur(FORFAIT + fMaj);
+    $('rKmLabel').textContent = 'Kilomètres dus : ' + kmDu + ' km x 1,10 €';
+    $('rKm').textContent = eur(kmMontant + kmMaj);
+    $('rMaj').textContent = m ? ('+' + Math.round(m * 100) + ' % sur forfait et km') : 'aucune';
+    $('rSub').textContent = eur(sub);
+    $('rAbat').textContent = '-' + eur(abat);
+    $('rPeage').textContent = eur(peageTotal);
+    $('rSupp').textContent = eur(supp);
+    $('rTotal').textContent = eur(total);
+    $('peageTotal').textContent = eur(peageTotal);
+    return { total: total, text: 'VSL - ' + km + ' km (' + kmDu + ' km dus), majoration ' + Math.round(m * 100) + ' %, ' + pax + ' patient(s), total ' + eur(total) };
+  }
+
+  function renderPeages() {
+    var ul = $('peageList');
+    ul.innerHTML = '';
+    peages.forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.textContent = eur(p) + ' ';
+      var b = document.createElement('button');
+      b.className = 'btn ghost';
+      b.textContent = 'Supprimer';
+      b.onclick = function () { peages.splice(i, 1); renderPeages(); };
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    calc();
+  }
+
+  $('addPeage').onclick = function () {
+    var v = parseFloat($('peage').value);
+    if (!isNaN(v) && v >= 0) { peages.push(Math.round(v * 100) / 100); $('peage').value = ''; renderPeages(); }
+  };
+  $('copyBtn').onclick = function () {
+    var r = calc();
+    if (navigator.clipboard) navigator.clipboard.writeText(r.text);
+  };
+  $('resetBtn').onclick = function () {
+    $('km').value = ''; peages = []; ['sPort', 'sFaut'].forEach(function (k) { $(k).checked = false; });
+    document.querySelector('input[name="period"][value="normal"]').checked = true;
+    document.querySelector('input[name="pax"][value="1"]').checked = true;
+    renderPeages();
+  };
+  document.querySelectorAll('input').forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
