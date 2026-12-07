@@ -70,12 +70,15 @@
     if (d.kmSup > 0) out.push(['Km facturés (' + fkm(d.kmSup) + ' x ' + KM_RATE.toFixed(2) + ' €)', d.kmAmt]);
     // 3. VTC (avant majoration)
     if (d.vtc > 0) out.push(['Valorisation trajet court, ' + d.km + ' km', d.vtc]);
+    // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
+    out.push(['Sous-total FORFAIT + KM + VTC', d.sousTotal, 'block']);
     // 4. Majoration sur [Forfait + KM + VTC]
-    out.push(['Sous-total forfait + KM + VTC avant majoration', d.sousTotal, 'sub']);
     if (d.coef > 0) {
       var lab = o.period === 'nuit' ? 'Majoration nuit 20h - 8h (+50 %)' : 'Majoration samedi après-midi / dimanche / férié (+25 %)';
       out.push([lab, d.majo]);
     }
+    // Bloc 2 : forfait + KM + VTC après majoration (bloc de synthèse, inséré après la ligne Majoration)
+    out.push(['Forfait + KM + VTC après majoration', d.brut, 'block']);
     out.push(['Total brut (trajet du patient)', d.brut, 'sub']);
     // 5. Suppléments (après majoration, non majorés)
     if (d.supp > 0) out.push(['Supplément remboursable (non cumulable, non soumis à majoration)', d.supp]);
@@ -90,6 +93,9 @@
 
   function tableHtml(list) {
     return list.map(function (r) {
+      if (r[2] === 'block') {
+        return '<tr class="blockrow"><td colspan="2"><div class="subtotal-block"><span>' + esc(r[0]) + '</span> <span>' + fmt(r[1]) + '</span></div></td></tr>';
+      }
       var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'abat' ? 'vtc' : '');
       return '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
     }).join('');
@@ -190,6 +196,7 @@
     var lines = [];
     document.querySelectorAll('#vslDetail tr').forEach(function (tr) {
       var t = tr.querySelectorAll('td');
+      if (t.length < 2) { lines.push(tr.textContent.trim()); return; }
       lines.push(t[0].textContent + ' : ' + t[1].textContent);
     });
     lines.push('Net à facturer / régler pour ce patient : ' + $('vslTotal').textContent);
