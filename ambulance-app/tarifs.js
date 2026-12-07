@@ -59,7 +59,7 @@
 
       // 2. Kilomètres facturés (avant majoration) : libellé fixe, montant total affiché à droite
       var kmRows = [];
-      if (kmF > 0) kmRows.push(['Km facturés (Total - 3) : ' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
+      if (kmF > 0) kmRows.push(['Km facturés (Total - 3)\n' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
       // 3. Valorisation Trajet Court (avant majoration) : libellé de tranche, montant à droite
@@ -74,7 +74,7 @@
       var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
       if (coef > 1) {
         var pct = Math.round((coef - 1) * 100);
-        var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration week-end (+' + pct + ' %)';
+        var majLabel = period === 'nuit' ? 'Majoration nuit\n(+' + pct + ' %)' : 'Majoration week-end\n(+' + pct + ' %)';
         majRows.push([majLabel, majo]);
       } else {
         majRows.push(['Aucune majoration (tarif normal)', 0]);
@@ -128,8 +128,10 @@
           return;
         }
         var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
+        // Libellés multi-lignes : le saut de ligne est rendu par <br> pour éviter la coupure au milieu du taux sur mobile
+        var label = String(r[0]).replace('\n', '<br>');
         // Toutes les lignes ont leur montant aligné à droite (colonne de résultat)
-        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
+        h += '<tr class="' + cls + '"><td>' + label + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
       });
     });
     return h;
@@ -145,7 +147,7 @@
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
-      s.rows.forEach(function (r) { t += (r[2] === 'note') ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
+      s.rows.forEach(function (r) { t += (r[2] === 'note') ? '- ' + r[0] + '\n' : '- ' + String(r[0]).replace('\n', ' ') + ' : ' + fmt(r[1]) + '\n'; });
     });
     t += '\nTOTAL : ' + fmt(d.total) + '\n';
     return t;
