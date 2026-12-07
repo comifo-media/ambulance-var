@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Calculateur Ambulance</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;border:0;color:#fff;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#1d4ed8,#0e7490)}
+.btn.ghost{background:#1e293b;border:1px solid #334155}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.1rem;margin:0 0 10px;color:#f8fafc}
+label{display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;cursor:pointer}
+input[type=number],input[type=text]{width:100%;box-sizing:border-box;min-height:52px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:17px}
+.field{margin-bottom:12px}
+.field label{display:block;min-height:auto;margin-bottom:6px;color:#cbd5e1}
+.seg{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:600px){.seg{grid-template-columns:1fr 1fr 1fr}}
+.seg label{border:1px solid #334155;border-radius:10px;padding:10px;background:#0f172a}
+.seg label:has(input:checked){border-color:#1d4ed8;background:#1e3a8a}
+label input[type=radio],label input[type=checkbox]{width:22px;height:22px;flex:0 0 22px}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #334155}
+.total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:800;margin-top:12px;color:#7dd3fc}
+.note{color:#94a3b8;font-size:15px;margin-top:8px}
+ul{padding-left:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn ghost" href="index2.html">&larr; Menu</a>
+    <h1>Ambulance</h1>
+  </div>
+
+  <section class="card">
+    <h2>Forfait</h2>
+    <div class="seg">
+      <label><input type="radio" name="zone" value="dep" checked>Départemental (57,39 €)</label>
+      <label><input type="radio" name="zone" value="toulon">Agglo Grand Toulon (64,08 €)</label>
+    </div>
+    <p class="note">Forfait incluant 3 km.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kilométrage</h2>
+    <div class="field">
+      <label for="km">Kilomètres parcourus (un km entamé est un km dû)</label>
+      <input type="number" id="km" min="0" step="0.1" inputmode="decimal" placeholder="0">
+    </div>
+    <p class="note">Tarif : 2,44 € / km au-delà des 3 km inclus. Les km arrondis au km supérieur.</p>
+  </section>
+
+  <section class="card">
+    <h2>Majorations</h2>
+    <div class="seg">
+      <label><input type="radio" name="period" value="normal" checked>Jour (8 h - 20 h)</label>
+      <label><input type="radio" name="period" value="nuit">Nuit +75 % (20 h - 8 h)</label>
+      <label><input type="radio" name="period" value="we">Dimanche / férié +50 %</label>
+    </div>
+    <p class="note">La majoration s'applique au forfait ET aux kilomètres au-delà des 3 km.</p>
+  </section>
+
+  <section class="card">
+    <h2>Péages (non majorés)</h2>
+    <div class="row">
+      <input type="number" id="peage" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+      <button class="btn" id="addPeage" type="button">Ajouter</button>
+    </div>
+    <ul id="peageList"></ul>
+    <div class="line"><span>Total péages</span><strong id="peageTotal">0,00 €</strong></div>
+  </section>
+
+  <section class="card">
+    <h2>Suppléments remboursables (non majorés, non cumulables)</h2>
+    <label><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport (21,67 €)</label>
+    <label><input type="checkbox" id="sPrem"> Transport prématuré (10,83 €)</label>
+  </section>
+
+  <section class="card">
+    <h2>Résumé</h2>
+    <div class="line"><span>Forfait de base</span><span id="rForfait">0,00 €</span></div>
+    <div class="line"><span id="rKmLabel">Kilomètres au-delà de 3 km</span><span id="rKm">0,00 €</span></div>
+    <div class="line"><span>Majoration appliquée</span><span id="rMaj">aucune</span></div>
+    <div class="line"><span>Sous-total forfait + km</span><span id="rSub">0,00 €</span></div>
+    <div class="line"><span>Péages</span><span id="rPeage">0,00 €</span></div>
+    <div class="line"><span>Suppléments</span><span id="rSupp">0,00 €</span></div>
+    <div class="total"><span>TOTAL</span><span id="rTotal">0,00 €</span></div>
+    <p class="note">Estimation indicative. À vérifier avant facturation.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="copyBtn" type="button">Copier le résumé</button>
+      <button class="btn ghost" id="resetBtn" type="button">Réinitialiser</button>
+    </div>
+  </section>
+
+  <p><a class="btn ghost" href="tarifs.html" style="width:100%;box-sizing:border-box">Référentiel Tarifs</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var FORFAIT = { dep: 57.39, toulon: 64.08 };
+  var FRANCHISE_KM = 3;
+  var TARIF_KM = 2.44;
+  var MAJ = { normal: 0, nuit: 0.75, we: 0.5 };
+  var SUPP = { sPort: 21.67, sPrem: 10.83 };
+  var peages = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  var radio = function (name) { return document.querySelector('input[name="' + name + '"]:checked').value; };
+
+  function calc() {
+    var zone = radio('zone');
+    var period = radio('period');
+    var kmRaw = parseFloat($('km').value);
+    var km = isNaN(kmRaw) || kmRaw < 0 ? 0 : Math.ceil(kmRaw);
+    var kmDu = Math.max(0, km - FRANCHISE_KM);
+    var forfait = FORFAIT[zone];
+    var kmMontant = kmDu * TARIF_KM;
+    var m = MAJ[period];
+    var fMaj = forfait * m;
+    var kmMaj = kmMontant * m;
+    var sub = forfait + fMaj + kmMontant + kmMaj;
+    var peageTotal = peages.reduce(function (a, b) { return a + b; }, 0);
+    var supp = 0;
+    Object.keys(SUPP).forEach(function (k) { if ($(k).checked) supp += SUPP[k]; });
+    var total = sub + peageTotal + supp;
+
+    $('rForfait').textContent = eur(forfait + fMaj);
+    $('rKmLabel').textContent = 'Kilomètres dus : ' + kmDu + ' km x 2,44 €';
+    $('rKm').textContent = eur(kmMontant + kmMaj);
+    $('rMaj').textContent = m ? ('+' + Math.round(m * 100) + ' % sur forfait et km') : 'aucune';
+    $('rSub').textContent = eur(sub);
+    $('rPeage').textContent = eur(peageTotal);
+    $('rSupp').textContent = eur(supp);
+    $('rTotal').textContent = eur(total);
+    $('peageTotal').textContent = eur(peageTotal);
+    return { total: total, text: 'Ambulance - ' + (zone === 'toulon' ? 'Agglo Grand Toulon' : 'Départemental') + ', ' + km + ' km (' + kmDu + ' km dus), majoration ' + Math.round(m * 100) + ' %, total ' + eur(total) };
+  }
+
+  function renderPeages() {
+    var ul = $('peageList');
+    ul.innerHTML = '';
+    peages.forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.textContent = eur(p) + ' ';
+      var b = document.createElement('button');
+      b.className = 'btn ghost';
+      b.textContent = 'Supprimer';
+      b.onclick = function () { peages.splice(i, 1); renderPeages(); calc(); };
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    calc();
+  }
+
+  $('addPeage').onclick = function () {
+    var v = parseFloat($('peage').value);
+    if (!isNaN(v) && v >= 0) { peages.push(Math.round(v * 100) / 100); $('peage').value = ''; renderPeages(); }
+  };
+  $('copyBtn').onclick = function () {
+    var r = calc();
+    if (navigator.clipboard) navigator.clipboard.writeText(r.text);
+  };
+  $('resetBtn').onclick = function () {
+    $('km').value = ''; peages = []; ['sPort', 'sPrem'].forEach(function (k) { $(k).checked = false; });
+    document.querySelector('input[name="zone"][value="dep"]').checked = true;
+    document.querySelector('input[name="period"][value="normal"]').checked = true;
+    renderPeages();
+  };
+  document.querySelectorAll('input').forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
