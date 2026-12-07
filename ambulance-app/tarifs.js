@@ -57,14 +57,14 @@
         ['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]
       ] });
 
-      // 2. Kilomètres facturés (avant majoration)
+      // 2. Kilomètres facturés (avant majoration) : libellé fixe, montant total affiché à droite
       var kmRows = [];
-      if (kmF > 0) kmRows.push(['Km facturés (Total - 3) : ' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' € = ' + fmtNum(kmAmt2) + ' €', kmAmt2, 'km']);
+      if (kmF > 0) kmRows.push(['Km facturés (Total - 3) : ' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
-      // 3. Valorisation Trajet Court (avant majoration) : titre de ligne, puis sous-ligne VTC avec prix affiché une seule fois
+      // 3. Valorisation Trajet Court (avant majoration) : libellé de tranche, montant à droite
       var vtcRows = [];
-      if (v.amt > 0) vtcRows.push(['VTC (Tranche ' + v.label + ') : ' + fmtNum(v.amt) + ' €', v.amt, 'vtc']);
+      if (v.amt > 0) vtcRows.push(['VTC (Tranche ' + v.label + ')', v.amt, 'vtc']);
       sections.push({ title: 'Valorisation Trajet Court', rows: vtcRows });
 
       // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
@@ -73,8 +73,7 @@
       // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
       var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
       if (coef > 1) {
-        var lab = period === 'nuit' ? 'Majoration nuit (+75 %) sur forfait + KM + VTC' : 'Majoration samedi apm / dimanche / férié (+50 %) sur forfait + KM + VTC';
-        majRows.push([lab, majo]);
+        majRows.push(['Majoration', majo]);
       } else {
         majRows.push(['Aucune majoration (tarif normal)', 0]);
       }
@@ -83,11 +82,12 @@
       majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'block']);
       sections.push({ title: 'Majoration', rows: majRows });
 
-      // 5. Suppléments remboursables (non majorés, ajoutés après majoration)
-      var remb = [];
+      // 5. Suppléments remboursables (non majorés, ajoutés après majoration) : sélection exclusive (boutons radio)
+      // Ligne de précision juste sous le titre, en jaune (classe .kmYellow)
+      var remb = [['Non cumulable, non majorable', 0, 'note']];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
       if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-      sections.push({ title: 'Suppléments remboursables (non cumulables)', rows: remb });
+      sections.push({ title: 'Suppléments remboursables', rows: remb });
 
       // 6. Prestations complémentaires non remboursables (non majorées)
       var non = [];
@@ -105,7 +105,7 @@
     sections.push({ title: 'Péages', rows: peRows });
 
     var total = 0;
-    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub' && r[2] !== 'block') total += r[1]; }); });
+    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub' && r[2] !== 'block' && r[2] !== 'note') total += r[1]; }); });
     return { sections: sections, total: r2(total), km: km, c15: c15, zone: zone, period: period };
   }
 
@@ -119,10 +119,13 @@
           h += '<tr class="blockrow"><td colspan="2"><div class="subtotal-block"><span>' + r[0] + '</span> <span>' + fmt(r[1]) + '</span></div></td></tr>';
           return;
         }
+        if (r[2] === 'note') {
+          h += '<tr class="noterow"><td colspan="2"><span class="kmYellow">' + r[0] + '</span></td></tr>';
+          return;
+        }
         var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
-        // Lignes KM et VTC : le prix figure déjà dans le libellé, la colonne montant reste vide (pas de doublon)
-        var price = (r[2] === 'km' || r[2] === 'vtc') ? '' : fmt(r[1]);
-        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + price + '</td></tr>';
+        // Toutes les lignes ont leur montant aligné à droite (colonne de résultat)
+        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
       });
     });
     return h;
@@ -138,7 +141,7 @@
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
-      s.rows.forEach(function (r) { t += (r[2] === 'vtc' || r[2] === 'km') ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
+      s.rows.forEach(function (r) { t += (r[2] === 'note') ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
     });
     t += '\nTOTAL : ' + fmt(d.total) + '\n';
     return t;
@@ -214,6 +217,12 @@
       try { document.execCommand('copy'); done(); } catch (err) { alert(text); }
       document.body.removeChild(ta);
     }
+  });
+
+  // Suppléments remboursables : sélection mutuellement exclusive (boutons radio, un seul groupe)
+  ['sPort', 'sPrem'].forEach(function (id) {
+    var el = $(id);
+    if (el) { el.type = 'radio'; el.name = 'suppRemb'; }
   });
 
   render();
