@@ -129,7 +129,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .hopCard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .hopCard.hosp{border-left-color:#ea580c}
 .hopCard.cons{border-left-color:#7c3aed}
-.hopCard.dial{border-left-color:#0d9488}
+.hopCard.dial{border-left-color:#990000}
 .hopCard.autre{border-left-color:#475569}
 .hopCard .nm{font-size:1rem;font-weight:700;color:var(--txt);line-height:1.3}
 .hopCard .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
@@ -138,7 +138,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .hopCard .tag.t{color:#fff;background:#475569}
 .hopCard.hosp .tag.t{background:#ea580c}
 .hopCard.cons .tag.t{background:#7c3aed}
-.hopCard.dial .tag.t{background:#0d9488}
+.hopCard.dial .tag.t{background:#990000}
 .hopCard.autre .tag.t{background:#475569}
 .hopCard .tag.sec{font-weight:700;border:0;color:#fff}
 .hopCard .tag.sec.sec-jaune{background:#eab308;color:#1e293b}
@@ -155,7 +155,7 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 .btn.ok{background:#2a9d5c;color:#fff}
 .seg label:has(input:checked){color:#0f172a}
 .seg label:has(input:checked) small{color:#0f172a}
-.total{color:#0f172a}
+.total{color:#f8fafc}
 .refBody{max-height:none;overflow:visible}
 .refLink{font-family:inherit}
 .autoKm{background:#e6a100 !important;color:#0f172a !important;border-color:#e6a100 !important}
