@@ -11,6 +11,12 @@
 <title>Aide à la Facturation &amp; Logistique</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="ambulance-app/style.css">
+<style>
+.alert-card{max-width:560px;margin:28px auto;padding:30px 24px;text-align:center;border-top:3px solid var(--acc)}
+.alert-card .alert-title{font-size:1.15rem;font-weight:700;color:var(--acc);margin:0 0 18px;line-height:1.4}
+.alert-card p{color:var(--txt);font-size:1rem;line-height:1.6;margin:0 0 14px}
+.alert-card .alert-sign{margin:22px 0 0;font-style:italic;color:var(--muted)}
+</style>
 </head>
 <body>
 <header class="app-head" id="appHead">
@@ -18,17 +24,17 @@
   <p>Transport sanitaire Ambulances · VASP - ASSU</p>
 </header>
 
-<section class="view active" id="view-menu">
-  <nav class="menu-grid" aria-label="Menu principal">
-    <a class="menu-btn" href="ambu.html" data-go="ambulance"><span class="ico">🚑</span>Ambulances<small>Simulateur / Calculateur ASSU</small></a>
-    <a class="menu-btn" href="vsl.html" data-go="vsl"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M6 41v-7c0-3 3-5 5-5l7-3 6-8c1-2 4-3 7-3h12c3 0 5 2 7 4l6 7 5 3c3 1 4 3 4 5v7c0 2-2 3-3 3h-5a7 7 0 0 0-14 0h-8a7 7 0 0 0-14 0H8c-2 0-2-2-2-3z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M25 18h13l6 8H21z" fill="#334155" opacity=".9"/><path d="M32 26v15" stroke="#94a3b8" stroke-width="1"/><g stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"><line x1="39" y1="31" x2="39" y2="39"/><line x1="35.5" y1="33" x2="42.5" y2="37"/><line x1="35.5" y1="37" x2="42.5" y2="33"/></g><circle cx="16" cy="44" r="6.5" fill="#1e293b"/><circle cx="16" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="48" cy="44" r="6.5" fill="#1e293b"/><circle cx="48" cy="44" r="2.5" fill="#e2e8f0"/><circle cx="58" cy="33" r="1.5" fill="#facc15"/><rect x="6" y="32" width="1.5" height="4" rx="0.5" fill="#ef4444"/></svg></span>VSL<small>Simulateur / Calculateur VSL</small></a>
-    <a class="menu-btn" href="referentiel.html" data-go="km"><span class="ico"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" style="vertical-align:middle;display:inline-block;"><path d="M10 56 L26 8 H38 L54 56 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/><path d="M32 10 V16 M32 24 V32 M32 40 V48" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 8 H38" stroke="#334155" stroke-width="1.5"/></svg></span>Référentiel KM<small>Distances conventionnelles</small></a>
-    <a class="menu-btn" href="tarifs.html" data-go="tarifs"><span class="ico">💶</span>Référentiel Tarifs<small>Grille SEFI 2025 / CPAM</small></a>
-    <a class="menu-btn" href="codes.html" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Portes, barrières, ascenseurs</small></a>
-    <a class="menu-btn" href="hopitaux.html" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></a>
-  </nav>
+<section class="view active" id="view-alert">
+  <div class="pad">
+    <div class="card alert-card" role="alert">
+      <p class="alert-title">Aide à la facturation suspendue pour une durée indéterminée.</p>
+      <p>Suite à des sollicitations de corrections auprès de l'encadrement, restées sans réponse.</p>
+      <p>Je ne peux pas prendre la responsabilité d'un projet non abouti.</p>
+      <p class="alert-sign">David</p>
+    </div>
+  </div>
 </section>
 
-<footer style="text-align:center;padding:14px 12px 22px;font-size:0.75rem;color:#64748b;letter-spacing:0.02em">Application créée par David et Alix (assistante IA Poke)</footer>
+<footer class="app-footer" style="text-align:center;padding:14px 12px 22px;font-size:0.75rem;color:#64748b;letter-spacing:0.02em">Application créée par David et Alix (assistante IA Poke)<br>version 0.85.2</footer>
 </body>
 </html>
