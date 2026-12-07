@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Référentiel Tarifs</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;border:0;color:#fff;font-size:17px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#6d28d9,#4f46e5)}
+.btn.ghost{background:#1e293b;border:1px solid #334155}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.2rem;margin:0 0 10px;color:#f8fafc}
+.card h3{font-size:1.05rem;margin:16px 0 6px;color:#c4b5fd}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid #334155;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.note{color:#94a3b8;font-size:15px}
+ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn ghost" href="index2.html">&larr; Menu</a>
+    <h1>Référentiel Tarifs</h1>
+  </div>
+
+  <section class="card">
+    <h2>Ambulance (forfaits 2025, 3 km inclus)</h2>
+    <table>
+      <tr><td>Forfait agglomération Grand Toulon</td><td class="n">64,08 €</td></tr>
+      <tr><td>Forfait départemental</td><td class="n">57,39 €</td></tr>
+      <tr><td>Tarif kilométrique jour, au-delà des 3 km</td><td class="n">2,44 € / km</td></tr>
+    </table>
+    <h3>Majorations (appliquées au forfait ET aux km réels au-delà des 3 km)</h3>
+    <table>
+      <tr><td>Nuit (20 h à 8 h)</td><td class="n">+75 %</td></tr>
+      <tr><td>Dimanche et jours fériés</td><td class="n">+50 %</td></tr>
+    </table>
+    <h3>Valorisation trajet court (19 km ou moins)</h3>
+    <table>
+      <tr><td>Jusqu'à 5 km</td><td class="n">9,75 €</td></tr>
+      <tr><td>De 6 à 10 km</td><td class="n">7,53 €</td></tr>
+      <tr><td>De 11 à 15 km</td><td class="n">5,47 €</td></tr>
+      <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td></tr>
+    </table>
+    <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
+    <ul>
+      <li>Forfait 150,00 € pour les 20 premiers km, puis 2,32 € par km au-delà.</li>
+      <li>Sans majoration ni valorisation trajet court.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>VSL (forfaits, 3 km inclus)</h2>
+    <table>
+      <tr><td>Forfait de base</td><td class="n">15,75 €</td></tr>
+      <tr><td>Tarif kilométrique jour, au-delà des 3 km</td><td class="n">1,10 € / km</td></tr>
+    </table>
+    <h3>Majorations (appliquées au forfait/base ET aux km réels)</h3>
+    <table>
+      <tr><td>Nuit (20 h à 8 h)</td><td class="n">+50 %</td></tr>
+      <tr><td>Dimanche et jours fériés</td><td class="n">+25 %</td></tr>
+    </table>
+    <h3>Valorisation trajet court (0 à 18 km)</h3>
+    <table>
+      <tr><td>0 à 7 km</td><td class="n">8,54 €</td></tr>
+      <tr><td>8 km</td><td class="n">7,68 €</td></tr>
+      <tr><td>9 km</td><td class="n">7,03 €</td></tr>
+      <tr><td>10 km</td><td class="n">6,35 €</td></tr>
+      <tr><td>11 km</td><td class="n">5,22 €</td></tr>
+      <tr><td>12 km</td><td class="n">4,62 €</td></tr>
+      <tr><td>13 km</td><td class="n">4,01 €</td></tr>
+      <tr><td>14 km</td><td class="n">3,41 €</td></tr>
+      <tr><td>15 km</td><td class="n">2,80 €</td></tr>
+      <tr><td>16 km</td><td class="n">2,07 €</td></tr>
+      <tr><td>17 km</td><td class="n">1,50 €</td></tr>
+      <tr><td>18 km</td><td class="n">0,91 €</td></tr>
+    </table>
+    <h3>Transport partagé</h3>
+    <table>
+      <tr><td>2 patients</td><td class="n">-15 %</td></tr>
+      <tr><td>3 patients</td><td class="n">-33 %</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Règles communes</h2>
+    <ul>
+      <li>Un kilomètre entamé est un kilomètre dû (arrondi au km supérieur).</li>
+      <li>Suppléments et péages : non majorés.</li>
+    </ul>
+    <p class="note">Valeurs indicatives à vérifier avant facturation.</p>
+  </section>
+</div>
+</body>
+</html>
