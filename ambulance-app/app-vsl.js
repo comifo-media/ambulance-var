@@ -8,6 +8,7 @@
   var num = function (x) { var v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fkm = function (x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); };
+  var fmtNum = function (x) { return r2(x).toFixed(2).replace('.', ','); };
 
   // Tarifs VSL SEFI 2025 (Majoré SEFI).
   var FORFAIT = 15.75;      // forfait de base, départemental et agglomération
@@ -66,10 +67,13 @@
     var out = [];
     // 1. Forfait
     out.push(['Forfait de base ' + zoneLbl, FORFAIT]);
-    // 2. Km facturés (avant majoration)
-    if (d.kmSup > 0) out.push(['Km facturés (' + fkm(d.kmSup) + ' x ' + KM_RATE.toFixed(2) + ' €)', d.kmAmt]);
-    // 3. VTC (avant majoration)
-    if (d.vtc > 0) out.push(['Valorisation trajet court, ' + d.km + ' km', d.vtc]);
+    // 2. Km facturés (avant majoration) : Total - 3, prix dans le libellé, colonne montant vide
+    if (d.kmSup > 0) out.push(['Km facturés (Total - ' + KM_INCL + ') : ' + fkm(d.kmSup) + ' km × ' + fmtNum(KM_RATE) + ' € = ' + fmtNum(d.kmAmt) + ' €', d.kmAmt, 'km']);
+    // 3. VTC (avant majoration) : tranche dans le libellé, prix dans le libellé, colonne montant vide
+    if (d.vtc > 0) {
+      var lo = d.km <= 7 ? 0 : d.km;
+      out.push(['Valorisation trajet court (tranche ' + lo + '-' + d.km + ' km) : ' + fmtNum(d.vtc) + ' €', d.vtc, 'vtc']);
+    }
     // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
     out.push(['Sous-total FORFAIT + KM + VTC', d.sousTotal, 'block']);
     // 4. Majoration sur [Forfait + KM + VTC]
@@ -97,7 +101,9 @@
         return '<tr class="blockrow"><td colspan="2"><div class="subtotal-block"><span>' + esc(r[0]) + '</span> <span>' + fmt(r[1]) + '</span></div></td></tr>';
       }
       var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'abat' ? 'vtc' : '');
-      return '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
+      // Lignes KM et VTC : le prix figure déjà dans le libellé, la colonne montant reste vide (pas de doublon)
+      var price = (r[2] === 'km' || r[2] === 'vtc') ? '' : fmt(r[1]);
+      return '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td class="n">' + price + '</td></tr>';
     }).join('');
   }
 
@@ -197,6 +203,7 @@
     document.querySelectorAll('#vslDetail tr').forEach(function (tr) {
       var t = tr.querySelectorAll('td');
       if (t.length < 2) { lines.push(tr.textContent.trim()); return; }
+      if (t[1].textContent.trim() === '') { lines.push(t[0].textContent); return; }
       lines.push(t[0].textContent + ' : ' + t[1].textContent);
     });
     lines.push('Net à facturer / régler pour ce patient : ' + $('vslTotal').textContent);
