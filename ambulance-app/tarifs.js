@@ -73,7 +73,9 @@
       // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
       var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
       if (coef > 1) {
-        majRows.push(['Majoration', majo]);
+        var pct = Math.round((coef - 1) * 100);
+        var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration dimanche / férié (+' + pct + ' %)';
+        majRows.push([majLabel, majo]);
       } else {
         majRows.push(['Aucune majoration (tarif normal)', 0]);
       }
@@ -179,6 +181,7 @@
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
     ['sPort', 'sPrem', 'pVide'].forEach(function (id) { $(id).checked = false; });
+    $('sAucun').checked = true;
     $('renfort').value = ''; $('peageIn').value = '';
     render();
   }
@@ -219,11 +222,6 @@
     }
   });
 
-  // Suppléments remboursables : sélection mutuellement exclusive (boutons radio, un seul groupe)
-  ['sPort', 'sPrem'].forEach(function (id) {
-    var el = $(id);
-    if (el) { el.type = 'radio'; el.name = 'suppRemb'; }
-  });
 
   render();
 })();
