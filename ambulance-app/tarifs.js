@@ -1,5 +1,3 @@
-
-
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var r2 = function (x) { return Math.round((x + Number.EPSILON) * 100) / 100; };
@@ -49,10 +47,10 @@
     } else {
       var base = FORFAIT[zone];
       var kmF = Math.max(0, km - 3);
-      var kmAmt2 = r2(kmF * KM);
+      var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
+      var kmAmt2 = r2(kmF * KM * coef);
       var v = vtc(km);
       var baseM = r2(base + v.amt);
-      var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
       var baseMajore = r2(baseM * coef);
       convTotal = r2(baseMajore + kmAmt2);
       conv.push(['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]);
@@ -63,7 +61,7 @@
         conv.push([lab, r2(baseMajore - baseM)]);
         conv.push(['Forfait + VTC majorés', baseMajore, 'sub']);
       }
-      if (kmF > 0) conv.push(['Km facturés non majorés (' + fkm(kmF) + ' x 2,44 €)', kmAmt2]);
+      if (kmF > 0) conv.push(['Km facturés (' + fkm(kmF) + ' x ' + (KM * coef).toFixed(2) + ' €)', kmAmt2]);
       conv.push(['Résultat conventionnel' + (coef > 1 ? '' : ' (sans majoration)'), convTotal, 'sub']);
       sections.push({ title: 'Calcul conventionnel', rows: conv });
     }
