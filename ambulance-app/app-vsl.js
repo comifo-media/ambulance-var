@@ -69,10 +69,11 @@
     out.push(['Forfait de base ' + zoneLbl, FORFAIT]);
     // 2. Km facturés (avant majoration) : Total - 3, prix dans le libellé, colonne montant vide
     if (d.kmSup > 0) out.push(['Km facturés (Total - ' + KM_INCL + ') : ' + fkm(d.kmSup) + ' km × ' + fmtNum(KM_RATE) + ' € = ' + fmtNum(d.kmAmt) + ' €', d.kmAmt, 'km']);
-    // 3. VTC (avant majoration) : tranche dans le libellé, prix dans le libellé, colonne montant vide
+    // 3. Valorisation Trajet Court (avant majoration) : titre de ligne, puis sous-ligne VTC avec prix affiché une seule fois
     if (d.vtc > 0) {
       var lo = d.km <= 7 ? 0 : d.km;
-      out.push(['Valorisation trajet court (tranche ' + lo + '-' + d.km + ' km) : ' + fmtNum(d.vtc) + ' €', d.vtc, 'vtc']);
+      out.push(['Valorisation Trajet Court', 0, 'head']);
+      out.push(['VTC (Tranche ' + lo + '-' + d.km + ' km) : ' + fmtNum(d.vtc) + ' €', d.vtc, 'vtc']);
     }
     // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
     out.push(['Sous-total FORFAIT + KM + VTC', d.sousTotal, 'block']);
@@ -99,6 +100,9 @@
     return list.map(function (r) {
       if (r[2] === 'block') {
         return '<tr class="blockrow"><td colspan="2"><div class="subtotal-block"><span>' + esc(r[0]) + '</span> <span>' + fmt(r[1]) + '</span></div></td></tr>';
+      }
+      if (r[2] === 'head') {
+        return '<tr class="head"><td colspan="2">' + esc(r[0]) + '</td></tr>';
       }
       var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'abat' ? 'vtc' : '');
       // Lignes KM et VTC : le prix figure déjà dans le libellé, la colonne montant reste vide (pas de doublon)
