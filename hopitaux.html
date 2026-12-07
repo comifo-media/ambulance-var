@@ -11,7 +11,7 @@
 <body>
 <section class="view active" id="view-hopitaux">
   <div class="subbar">
-    <a class="btn ghost small" href="index2.html" data-back>← Menu</a>
+    <a class="btn ghost small" href="index2.html">← Menu</a>
     <h2>Services Hôpitaux</h2>
   </div>
   <div class="pad">
@@ -33,12 +33,5 @@
 </section>
 <script src="ambulance-app/hopitaux-data.js"></script>
 <script src="ambulance-app/app-hopitaux.js"></script>
-<script>
-  /* Retour au menu : les liens data-back ouvrent le hub */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-back]');
-    if (b && b.tagName === 'A') return;
-  });
-</script>
 </body>
 </html>
