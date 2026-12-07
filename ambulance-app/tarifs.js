@@ -85,11 +85,15 @@
       sections.push({ title: 'Majoration', rows: majRows });
 
       // 5. Suppléments remboursables (non majorés, ajoutés après majoration) : sélection exclusive (boutons radio)
-      // Ligne de précision juste sous le titre, en jaune (classe .kmYellow)
-      var remb = [['Non cumulable, non majorable', 0, 'note']];
+      // La section n'apparaît que si au moins un supplément est sélectionné
+      var remb = [];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
       if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-      sections.push({ title: 'Suppléments remboursables', rows: remb });
+      // Ligne de précision juste sous le titre, en jaune (classe .kmYellow)
+      if (remb.length) {
+        remb.unshift(['Non cumulable, non majorable', 0, 'note']);
+        sections.push({ title: 'Suppléments remboursables', rows: remb });
+      }
 
       // 6. Prestations complémentaires non remboursables (non majorées)
       var non = [];
