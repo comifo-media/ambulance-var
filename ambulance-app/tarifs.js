@@ -84,8 +84,8 @@
       majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'block']);
       sections.push({ title: 'Majoration', rows: majRows });
 
-      // 5. Suppléments remboursables (non majorés, ajoutés après majoration) : sélection exclusive (boutons radio)
-      // La section n'apparaît que si au moins un supplément est sélectionné
+      // 5. Suppléments remboursables (non majorés, ajoutés après majoration) : cases à cocher indépendantes
+      // La section n'apparaît que si au moins un supplément est coché
       var remb = [];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
       if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
@@ -185,7 +185,6 @@
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
     ['sPort', 'sPrem', 'pVide'].forEach(function (id) { $(id).checked = false; });
-    $('sAucun').checked = true;
     $('renfort').value = ''; $('peageIn').value = '';
     render();
   }
