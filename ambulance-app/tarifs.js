@@ -62,10 +62,10 @@
       if (kmF > 0) kmRows.push(['Km facturés (Total - 3) : ' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' € = ' + fmtNum(kmAmt2) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
-      // 3. VTC (avant majoration)
+      // 3. Valorisation Trajet Court (avant majoration) : titre de ligne, puis sous-ligne VTC avec prix affiché une seule fois
       var vtcRows = [];
-      if (v.amt > 0) vtcRows.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + fmtNum(v.amt) + ' €', v.amt, 'vtc']);
-      sections.push({ title: 'VTC', rows: vtcRows });
+      if (v.amt > 0) vtcRows.push(['VTC (Tranche ' + v.label + ') : ' + fmtNum(v.amt) + ' €', v.amt, 'vtc']);
+      sections.push({ title: 'Valorisation Trajet Court', rows: vtcRows });
 
       // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
       var baseSum = r2(base + kmAmt2 + v.amt);
