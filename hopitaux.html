@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Services Hôpitaux</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="ambulance-app/style.css">
+</head>
+<body>
+<section class="view active" id="view-hopitaux">
+  <div class="subbar">
+    <a class="btn ghost small" href="index2.html">← Menu</a>
+    <h2>Services Hôpitaux</h2>
+  </div>
+  <div class="pad">
+    <div class="tabs" role="tablist" id="hopEtab">
+      <button type="button" role="tab" data-etab="sm" class="on" aria-selected="true">Sainte-Musse</button>
+      <button type="button" role="tab" data-etab="sa" aria-selected="false">Sainte-Anne</button>
+    </div>
+    <div class="tabs" role="tablist" id="hopType">
+      <button type="button" role="tab" data-type="cons" class="on" aria-selected="true">Consultation</button>
+      <button type="button" role="tab" data-type="hosp" aria-selected="false">Hospitalisation</button>
+      <button type="button" role="tab" data-type="all" aria-selected="false">Tous</button>
+    </div>
+    <input type="search" id="hopSearch" class="search" placeholder="Rechercher un service, un étage, un secteur" autocomplete="off" aria-label="Rechercher un service">
+    <div class="card hopUrg" id="hopUrg"></div>
+    <div class="hopCount" id="hopCount"></div>
+    <div id="hopList"></div>
+    <p class="note-soft">Source : Fiches Alix, dernière modification du 22/11/2026. Vérifier sur place en cas de doute.</p>
+  </div>
+</section>
+<script src="ambulance-app/hopitaux-data.js"></script>
+<script src="ambulance-app/app-hopitaux.js"></script>
+</body>
+</html>

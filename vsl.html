@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Calculateur VSL</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;border:0;color:#fff;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#059669,#10b981)}
+.btn.ghost{background:#1e293b;border:1px solid #334155}
+.btn.small{min-height:40px;padding:6px 12px;font-size:15px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.1rem;margin:0 0 10px;color:#f8fafc}
+label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;cursor:pointer}
+input[type=number],input[type=text]{width:100%;box-sizing:border-box;min-height:52px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:17px}
+.autoKm{background:#713f12 !important;border-color:#eab308 !important;color:#fef08a !important}
+.field{margin-bottom:12px}
+.field label{display:block;min-height:auto;margin-bottom:6px;color:#cbd5e1}
+.seg{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:600px){.seg{grid-template-columns:1fr 1fr 1fr}}
+.seg label{border:1px solid #334155;border-radius:10px;padding:10px;background:#0f172a}
+.seg label:has(input:checked){border-color:#10b981;background:#064e3b}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:0 0 22px}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #334155}
+.sub{font-weight:700;color:#f8fafc}
+.abat{color:#86efac}
+.total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:800;margin-top:12px;color:#6ee7b7}
+.note{color:#94a3b8;font-size:15px;margin-top:8px}
+ul{padding-left:18px;margin:6px 0}
+.toast{display:none;color:#86efac;font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn ghost" href="index2.html">&larr; Menu</a>
+    <h1>VSL</h1>
+    <button class="btn ghost small" id="resetBtn" type="button">Réinitialiser</button>
+  </div>
+
+  <section class="card">
+    <h2>Forfait</h2>
+    <div class="seg">
+      <label><input type="radio" name="zone" value="dep" checked>Départemental</label>
+      <label><input type="radio" name="zone" value="toulon">Agglo Grand Toulon</label>
+    </div>
+    <p class="note">Forfait de base : 15,75 € (3 km inclus). Forfait suggéré automatiquement selon le trajet, modifiable.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kilométrage</h2>
+    <div class="field">
+      <label for="dep">Commune / lieu de départ</label>
+      <input type="text" id="dep" list="placesDl" autocomplete="off" placeholder="ex : Toulon">
+    </div>
+    <div class="field">
+      <label for="arr">Commune / lieu d'arrivée</label>
+      <input type="text" id="arr" list="placesDl" autocomplete="off" placeholder="ex : Hyères">
+    </div>
+    <datalist id="placesDl"></datalist>
+    <div class="field">
+      <label for="km">Kilomètres parcourus (un km entamé est un km dû)</label>
+      <input type="number" id="km" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+    <div class="note" id="kmHint"></div>
+    <p class="note">Si le trajet figure dans le référentiel kilométrique, le kilométrage se remplit automatiquement (en jaune). Sinon, saisissez les km à la main. Tout reste modifiable.</p>
+  </section>
+
+  <section class="card">
+    <h2>Majorations</h2>
+    <div class="seg">
+      <label><input type="radio" name="period" value="normal" checked>Jour (8 h - 20 h)</label>
+      <label><input type="radio" name="period" value="nuit">Nuit +50 % (20 h - 8 h)</label>
+      <label><input type="radio" name="period" value="we">Dimanche / férié +25 %</label>
+    </div>
+    <p class="note">La majoration s'applique à la base (forfait et valorisation trajet court) ET aux kilomètres réels au-delà des 3 km inclus. Les suppléments et les péages ne sont pas majorés.</p>
+  </section>
+
+  <section class="card">
+    <h2>Transport partagé</h2>
+    <div class="seg">
+      <label><input type="radio" name="pax" value="1" checked>1 patient (sans abattement)</label>
+      <label><input type="radio" name="pax" value="2">2 patients (-15 %)</label>
+      <label><input type="radio" name="pax" value="3">3 patients (-33 %)</label>
+    </div>
+    <p class="note">La réduction s'applique à la facture hors péages.</p>
+  </section>
+
+  <section class="card">
+    <h2>Péages autoroutiers (non majorés, hors réduction)</h2>
+    <div class="row">
+      <input type="number" id="peageIn" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+      <button class="btn" id="addPeage" type="button">Ajouter</button>
+    </div>
+    <ul id="peageList"></ul>
+    <div class="line"><span>Total péages</span><strong id="peageTotal">0,00 €</strong></div>
+  </section>
+
+  <section class="card">
+    <h2>Suppléments remboursables (non majorés, non cumulables)</h2>
+    <label><input type="checkbox" class="supp" id="sPort"> Prise en charge port / gare / aéroport (19,07 €)</label>
+    <label><input type="checkbox" class="supp" id="sFaut"> Patient sur son fauteuil roulant (30,00 €)</label>
+  </section>
+
+  <section class="card">
+    <h2>Résumé (ce patient)</h2>
+    <div id="detail"></div>
+    <div class="total"><span>Net à facturer pour ce patient</span><span id="grand">0,00 €</span></div>
+    <p class="note">Estimation indicative selon la grille SEFI 2025. À vérifier avant facturation.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="copyBtn" type="button">Copier le devis / la facture</button>
+      <button class="btn ghost" id="resetBtn2" type="button">Réinitialiser</button>
+    </div>
+    <div class="toast" id="toast">Copié</div>
+  </section>
+
+  <p><a class="btn ghost" href="tarifs.html" style="width:100%;box-sizing:border-box">Référentiel Tarifs</a></p>
+  <p><a class="btn ghost" href="referentiel.html" style="width:100%;box-sizing:border-box">Référentiel kilométrique</a></p>
+</div>
+
+<script src="ambulance-app/referentiel-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var FORFAIT = 15.75, KM_INCL = 3, KM_RATE = 1.10;
+  var VTC = { 8: 7.68, 9: 7.03, 10: 6.35, 11: 5.22, 12: 4.62, 13: 4.01, 14: 3.41, 15: 2.80, 16: 2.07, 17: 1.50, 18: 0.91 };
+  var MAJ = { normal: 0, nuit: 0.5, we: 0.25 };
+  var ABAT = { '1': 0, '2': 0.15, '3': 0.33 };
+  var SUPP = { sPort: 19.07, sFaut: 30.00 };
+  var peages = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var r2 = function (x) { return Math.round((x + Number.EPSILON) * 100) / 100; };
+  var eur = function (n) { return r2(n).toFixed(2).replace('.', ',') + ' €'; };
+  var fkm = function (x) { return String(x); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var radio = function (name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; };
+
+  function vtc(km) {
+    if (km <= 0 || km > 18) return 0;
+    if (km <= 7) return 8.54;
+    return VTC[km];
+  }
+
+  function compute() {
+    var zone = radio('zone') || 'dep';
+    var period = radio('period') || 'normal';
+    var pax = radio('pax') || '1';
+    var km = Math.ceil(parseFloat(String($('km').value).replace(',', '.')) || 0);
+    if (km < 0) km = 0;
+    var kmDu = Math.max(0, km - KM_INCL);
+    var coef = MAJ[period];
+    var v = vtc(km);
+    var baseHT = r2(FORFAIT + v);
+    var baseMaj = r2(baseHT * (1 + coef));
+    var kmAmt = r2(kmDu * KM_RATE);
+    var kmMaj = r2(kmAmt * (1 + coef));
+    var sub = r2(baseMaj + kmMaj);
+    var abat = r2(sub * ABAT[pax]);
+    var net = r2(sub - abat);
+    var peageTotal = r2(peages.reduce(function (a, b) { return a + b; }, 0));
+    var supp = 0;
+    Object.keys(SUPP).forEach(function (k) { if ($(k).checked) supp += SUPP[k]; });
+    supp = r2(supp);
+    var total = r2(net + peageTotal + supp);
+
+    var rows = [];
+    rows.push(['Forfait de base ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', FORFAIT]);
+    if (v > 0) rows.push(['Valorisation trajet court (' + km + ' km)', v]);
+    if (coef > 0) {
+      rows.push(['Sous-total base avant majoration', baseHT, 'sub']);
+      rows.push([(period === 'nuit' ? 'Majoration nuit (+50 %)' : 'Majoration dimanche / férié (+25 %)') + ' sur la base', r2(baseMaj - baseHT)]);
+    }
+    if (kmDu > 0) rows.push(['Km dus au-delà de 3 km (' + fkm(kmDu) + ' x 1,10 €)', kmAmt]);
+    if (coef > 0 && kmDu > 0) rows.push(['Majoration ' + (period === 'nuit' ? 'nuit (+50 %)' : 'dimanche / férié (+25 %)') + ' sur les km', r2(kmMaj - kmAmt)]);
+    rows.push(['Total trajet (base + km' + (coef > 0 ? ', majorés' : '') + ')', sub, 'sub']);
+    if (Number(pax) > 1) {
+      rows.push(['Abattement transport partagé (' + pax + ' patients, -' + Math.round(ABAT[pax] * 100) + ' %)', -abat, 'abat']);
+      rows.push(['Net après abattement', net, 'sub']);
+    }
+    peages.forEach(function (p, i) { rows.push(['Péage ' + (i + 1) + ' (hors abattement)', p]); });
+    if (supp > 0) rows.push(['Suppléments remboursables (hors abattement)', supp]);
+    return { rows: rows, total: total, km: km, kmDu: kmDu, zone: zone, period: period, pax: pax, coef: coef };
+  }
+
+  function render() {
+    var d = compute();
+    $('detail').innerHTML = d.rows.map(function (r) {
+      var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'abat' ? 'abat' : '');
+      return '<div class="line ' + cls + '"><span>' + esc(r[0]) + '</span><span>' + eur(r[1]) + '</span></div>';
+    }).join('');
+    $('grand').textContent = eur(d.total);
+    var ul = $('peageList');
+    ul.innerHTML = '';
+    peages.forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.textContent = eur(p) + ' ';
+      var b = document.createElement('button');
+      b.className = 'btn ghost small';
+      b.type = 'button';
+      b.textContent = 'Supprimer';
+      b.setAttribute('data-del', String(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    $('peageTotal').textContent = eur(peages.reduce(function (a, b) { return a + b; }, 0));
+  }
+
+  /* Référentiel kilométrique : km automatiques en jaune, toujours modifiables */
+  var R = window.REF;
+  var km = $('km'), hint = $('kmHint');
+  var kmAuto = false;
+  function setAuto(on) { kmAuto = on; km.classList.toggle('autoKm', on); }
+  function setZone(z) { var r = document.querySelector('input[name="zone"][value="' + z + '"]'); if (r) r.checked = true; }
+  function clearAuto() { if (kmAuto) km.value = ''; setAuto(false); }
+  function onRoute() {
+    if (!R) return;
+    var a = $('dep').value.trim(), b = $('arr').value.trim();
+    if (!a || !b) { clearAuto(); hint.textContent = ''; return; }
+    if (R.norm(a) === R.norm(b)) { clearAuto(); hint.textContent = 'Même commune au départ et à l\'arrivée : saisissez le kilométrage.'; return; }
+    var f = R.forfaitFor(a, b);
+    var label = f === 'toulon' ? 'Agglo Grand Toulon' : 'Départemental';
+    if (f) setZone(f);
+    var d = R.distance(a, b);
+    if (d !== null) {
+      if (km.value === '' || kmAuto) {
+        km.value = String(d); setAuto(true);
+        hint.innerHTML = '<span class="autoKm">Kilométrage pré-rempli depuis le référentiel.</span> Forfait ' + esc(label) + ' suggéré.';
+      } else {
+        setAuto(false);
+        hint.textContent = 'Distance référentiel ' + d + ' km non appliquée : kilométrage déjà saisi à la main. Forfait ' + label + ' suggéré.';
+      }
+    } else {
+      clearAuto();
+      hint.textContent = 'Trajet absent du référentiel : saisissez les km à la main. Forfait ' + label + ' suggéré (modifiable).';
+    }
+  }
+  if (R) $('placesDl').innerHTML = R.suggestions().map(function (p) { return '<option value="' + esc(p) + '"></option>'; }).join('');
+
+  $('dep').addEventListener('input', function () { onRoute(); render(); });
+  $('arr').addEventListener('input', function () { onRoute(); render(); });
+  km.addEventListener('input', function () { setAuto(false); render(); });
+  km.addEventListener('change', function () {
+    var raw = String(km.value).trim().replace(',', '.');
+    if (raw !== '' && isFinite(parseFloat(raw))) km.value = String(Math.ceil(parseFloat(raw)));
+    render();
+  });
+
+  document.querySelectorAll('input[name="zone"], input[name="period"], input[name="pax"], .supp').forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest('[data-del]');
+    if (del) { peages.splice(parseInt(del.getAttribute('data-del'), 10), 1); render(); }
+  });
+
+  $('addPeage').addEventListener('click', function () {
+    var v = parseFloat(String($('peageIn').value).replace(',', '.'));
+    if (!isNaN(v) && v > 0) { peages.push(r2(v)); $('peageIn').value = ''; render(); }
+  });
+  $('peageIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('addPeage').click(); } });
+
+  function copy() {
+    var d = compute();
+    var lines = ['VSL - ' + (d.zone === 'dep' ? 'Départemental' : 'Agglo Grand Toulon') + ', ' + d.km + ' km (' + d.kmDu + ' km dus), ' + d.pax + ' patient(s)'];
+    d.rows.forEach(function (r) { lines.push('- ' + r[0] + ' : ' + eur(r[1])); });
+    lines.push('TOTAL : ' + eur(d.total));
+    var text = lines.join('\n');
+    var t = $('toast');
+    var done = function () { t.style.display = 'block'; setTimeout(function () { t.style.display = 'none'; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copier :', text); });
+    else window.prompt('Copier :', text);
+  }
+  $('copyBtn').addEventListener('click', copy);
+
+  function resetAll() {
+    if (!confirm('Réinitialiser le calcul VSL ?')) return;
+    peages = []; km.value = ''; setAuto(false); hint.textContent = '';
+    $('dep').value = ''; $('arr').value = '';
+    setZone('dep');
+    document.querySelector('input[name="period"][value="normal"]').checked = true;
+    document.querySelector('input[name="pax"][value="1"]').checked = true;
+    ['sPort', 'sFaut'].forEach(function (id) { $(id).checked = false; });
+    render();
+  }
+  $('resetBtn').addEventListener('click', resetAll);
+  $('resetBtn2').addEventListener('click', resetAll);
+
+  render();
+})();
+</script>
+</body>
+</html>

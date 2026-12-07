@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Codes d'accès</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="ambulance-app/style.css">
+<style>
+#gate{max-width:420px;margin:32px auto 0;padding:0 16px;text-align:center}
+#gate .lockIco{font-size:44px;margin:8px 0 12px}
+#gate .lockTitle{font-size:20px;font-weight:700;color:#f8fafc;margin:0 0 6px}
+#gate .lockSub{font-size:17px;color:#94a3b8;margin:0 0 22px}
+#gatePwd{box-sizing:border-box;width:100%;height:52px;padding:0 14px;font-size:17px;color:#f8fafc;background:#1e293b;border:1px solid #334155;border-radius:12px;outline:none;text-align:center;letter-spacing:2px}
+#gateBtn{box-sizing:border-box;width:100%;height:52px;margin-top:12px;font-size:17px;font-weight:600;color:#fff;background:#1759ED;border:2px solid #60a5fa;border-radius:12px;cursor:pointer}
+#gateBtn:disabled{opacity:.6;cursor:default}
+#gateErr{display:none;margin-top:14px;font-size:17px;color:#ff5b6b;font-weight:600}
+#codesContent{display:none}
+</style>
+</head>
+<body>
+<section class="view active" id="view-codes-gate">
+  <div class="subbar">
+    <a class="btn ghost small" href="index2.html">← Menu</a>
+    <h2>Codes d'accès</h2>
+  </div>
+  <div id="gate">
+    <div class="lockIco">🔐</div>
+    <p class="lockTitle">Accès protégé</p>
+    <p class="lockSub">Saisissez le mot de passe pour afficher les codes.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gatePwd" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mot de passe" required>
+      <button id="gateBtn" type="submit">Valider</button>
+    </form>
+    <a class="btn ghost" href="index2.html" style="width:100%;box-sizing:border-box;margin-top:10px">Retour au menu</a>
+    <div id="gateErr"></div>
+  </div>
+</section>
+
+<section class="view" id="view-codes" style="display:none"></section>
+
+<div id="codesContent">
+<section class="view active" id="view-codes-inner">
+  <div class="subbar">
+    <a class="btn ghost small" href="index2.html">← Menu</a>
+    <h2>Codes d'accès</h2>
+    <button class="btn ghost small" id="codesLockBtn" type="button">Reverrouiller</button>
+  </div>
+  <div class="pad">
+    <div class="card" style="margin-bottom:12px">
+      <h2>Synchronisation à distance</h2>
+      <div class="status"><strong>Statut :</strong> <span id="codeSyncStatus">aucune synchronisation effectuée sur cet appareil</span></div>
+      <button class="btn" id="codeSyncBtn" type="button">Synchroniser</button>
+      <p class="note-soft">Télécharge la liste des codes depuis le lien distant (sécurité Gist) et l'enregistre sur cet appareil.</p>
+    </div>
+    <input type="search" id="codeSearch" class="codeSearch" placeholder="Rechercher un lieu, une ville, un accès (ex : Sainte-Anne, Hyères, Cerruti)" autocomplete="off" aria-label="Rechercher un code d'accès">
+    <div class="codeMeta"><span id="codeCount"></span><span id="codeSync"></span></div>
+    <div id="codeList"></div>
+    <details class="codeMaint" id="codeMaint">
+      <summary>Mise à jour manuelle des codes</summary>
+      <p class="note-soft" style="margin-top:0">Les codes sont enregistrés sur cet appareil et restent consultables hors connexion. Importez le fichier JSON des codes, ou une liste « Nom;Code » par ligne (un nom existant est mis à jour).</p>
+      <input type="file" id="codeFile" accept=".json,application/json" style="color:var(--muted)">
+      <textarea id="codeIn" placeholder="Ex : Porte Hyères;ABC123"></textarea>
+      <button class="btn ok" id="codeImport" type="button">Importer les codes</button>
+      <button class="btn ghost" id="codeReset" type="button">Vider les codes enregistrés</button>
+      <div class="status" id="codeMsg" style="display:none"></div>
+    </details>
+  </div>
+</section>
+</div>
+
+<script src="ambulance-app/app-core.js"></script>
+<script>
+/* Verrou : SHA-256 du mot de passe, comparé au hash. Clé partagée avec codes-lock.js. */
+(function () {
+  'use strict';
+  var LOCK_KEY = 'ambulance-var-codes-unlocked';
+  var PASS_HASH = '2eb5f140bc33d79a63c764e7b74e83af5164b6344ad2321b646db0f8386deec5';
+  var gate = document.getElementById('gate'), content = document.getElementById('codesContent');
+  var form = document.getElementById('gateForm'), input = document.getElementById('gatePwd');
+  var btn = document.getElementById('gateBtn'), err = document.getElementById('gateErr');
+  function isUnlocked() { try { return localStorage.getItem(LOCK_KEY) === 'true'; } catch (e) { return false; } }
+  function setUnlocked(v) { try { if (v) localStorage.setItem(LOCK_KEY, 'true'); else localStorage.removeItem(LOCK_KEY); } catch (e) { } }
+  function show(unlocked) {
+    gate.style.display = unlocked ? 'none' : 'block';
+    content.style.display = unlocked ? 'block' : 'none';
+  }
+  function sha256Hex(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pwd = input.value.trim().toUpperCase();
+    if (!pwd) return;
+    if (!(window.crypto && crypto.subtle)) { err.textContent = 'Vérification impossible : connexion sécurisée (HTTPS) requise.'; err.style.display = 'block'; return; }
+    btn.disabled = true;
+    sha256Hex(pwd).then(function (h) {
+      btn.disabled = false;
+      if (h === PASS_HASH) { setUnlocked(true); input.value = ''; err.style.display = 'none'; show(true); }
+      else { err.textContent = 'Mot de passe incorrect.'; err.style.display = 'block'; input.select(); }
+    }, function () {
+      btn.disabled = false; err.textContent = 'Vérification impossible sur cet appareil.'; err.style.display = 'block';
+    });
+  });
+  input.addEventListener('input', function () { err.style.display = 'none'; });
+  document.getElementById('codesLockBtn').addEventListener('click', function () { setUnlocked(false); show(false); });
+  show(isUnlocked());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Référentiel Tarifs</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;border:0;color:#fff;font-size:17px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#6d28d9,#4f46e5)}
+.btn.ghost{background:#1e293b;border:1px solid #334155}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.2rem;margin:0 0 10px;color:#f8fafc}
+.card h3{font-size:1.05rem;margin:16px 0 6px;color:#c4b5fd}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:8px 6px;border-bottom:1px solid #334155;vertical-align:top;text-align:left}
+th{color:#cbd5e1;font-size:15px}
+td.n,th.n{text-align:right;white-space:nowrap;font-weight:700}
+.note{color:#94a3b8;font-size:15px}
+ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="btn ghost" href="index2.html">&larr; Menu</a>
+    <h1>Référentiel Tarifs</h1>
+  </div>
+
+  <section class="card">
+    <h2>Ambulance (SEFI 2025, 3 km inclus)</h2>
+    <div class="scroll"><table>
+      <tr><th>Élément</th><th class="n">Jour</th><th class="n">Nuit 20 h - 8 h (+75 %)</th><th class="n">Dimanche / férié (+50 %)</th></tr>
+      <tr><td>Forfait agglomération Grand Toulon</td><td class="n">64,08 €</td><td class="n">112,14 €</td><td class="n">96,12 €</td></tr>
+      <tr><td>Forfait départemental</td><td class="n">57,39 €</td><td class="n">100,43 €</td><td class="n">86,09 €</td></tr>
+      <tr><td>Kilomètre au-delà des 3 km inclus</td><td class="n">2,44 €</td><td class="n">4,27 €</td><td class="n">3,66 €</td></tr>
+    </table></div>
+    <p class="note">Les majorations s'appliquent au forfait ET aux kilomètres réels au-delà des 3 km. Un kilomètre entamé est un kilomètre dû.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ambulance : valorisation trajet court (19 km ou moins)</h2>
+    <div class="scroll"><table>
+      <tr><th>Tranche</th><th class="n">Jour</th><th class="n">Nuit (+75 %)</th><th class="n">Dimanche / férié (+50 %)</th></tr>
+      <tr><td>Jusqu'à 5 km</td><td class="n">9,75 €</td><td class="n">17,06 €</td><td class="n">14,63 €</td></tr>
+      <tr><td>De 6 à 10 km</td><td class="n">7,53 €</td><td class="n">13,18 €</td><td class="n">11,30 €</td></tr>
+      <tr><td>De 11 à 15 km</td><td class="n">5,47 €</td><td class="n">9,57 €</td><td class="n">8,21 €</td></tr>
+      <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td><td class="n">5,99 €</td><td class="n">5,13 €</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Ambulance : Mission Centre 15 (SAMU, T.UPH)</h2>
+    <ul>
+      <li>Forfait 150,00 € pour les 20 premiers km (sans majoration, sans valorisation trajet court).</li>
+      <li>2,32 € par km au-delà de 20 km.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>VSL (SEFI 2025, 3 km inclus)</h2>
+    <div class="scroll"><table>
+      <tr><th>Élément</th><th class="n">Jour</th><th class="n">Nuit 20 h - 8 h (+50 %)</th><th class="n">Dimanche / férié (+25 %)</th></tr>
+      <tr><td>Forfait de base (15,75 €)</td><td class="n">15,75 €</td><td class="n">23,63 €</td><td class="n">19,69 €</td></tr>
+      <tr><td>Kilomètre au-delà des 3 km inclus (1,10 €)</td><td class="n">1,10 €</td><td class="n">1,65 €</td><td class="n">1,38 €</td></tr>
+    </table></div>
+    <p class="note">Les majorations s'appliquent à la base ET aux kilomètres réels. Suppléments et péages non majorés.</p>
+  </section>
+
+  <section class="card">
+    <h2>VSL : valorisation trajet court (0 à 18 km)</h2>
+    <div class="scroll"><table>
+      <tr><th>Distance</th><th class="n">Jour</th><th class="n">Nuit (+50 %)</th><th class="n">Dimanche / férié (+25 %)</th></tr>
+      <tr><td>0 à 7 km</td><td class="n">8,54 €</td><td class="n">12,81 €</td><td class="n">10,68 €</td></tr>
+      <tr><td>8 km</td><td class="n">7,68 €</td><td class="n">11,52 €</td><td class="n">9,60 €</td></tr>
+      <tr><td>9 km</td><td class="n">7,03 €</td><td class="n">10,55 €</td><td class="n">8,79 €</td></tr>
+      <tr><td>10 km</td><td class="n">6,35 €</td><td class="n">9,52 €</td><td class="n">7,94 €</td></tr>
+      <tr><td>11 km</td><td class="n">5,22 €</td><td class="n">7,83 €</td><td class="n">6,53 €</td></tr>
+      <tr><td>12 km</td><td class="n">4,62 €</td><td class="n">6,93 €</td><td class="n">5,78 €</td></tr>
+      <tr><td>13 km</td><td class="n">4,01 €</td><td class="n">6,02 €</td><td class="n">5,01 €</td></tr>
+      <tr><td>14 km</td><td class="n">3,41 €</td><td class="n">5,12 €</td><td class="n">4,26 €</td></tr>
+      <tr><td>15 km</td><td class="n">2,80 €</td><td class="n">4,20 €</td><td class="n">3,50 €</td></tr>
+      <tr><td>16 km</td><td class="n">2,07 €</td><td class="n">3,10 €</td><td class="n">2,59 €</td></tr>
+      <tr><td>17 km</td><td class="n">1,50 €</td><td class="n">2,25 €</td><td class="n">1,88 €</td></tr>
+      <tr><td>18 km</td><td class="n">0,91 €</td><td class="n">1,37 €</td><td class="n">1,14 €</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>VSL : transport partagé</h2>
+    <ul>
+      <li>2 patients : -15 % sur la facture hors péages.</li>
+      <li>3 patients : -33 % sur la facture hors péages.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Suppléments et prestations</h2>
+    <ul>
+      <li>Prise en charge port / gare / aéroport : 21,67 € (ambulance), 19,07 € (VSL). Non majorés, non cumulables.</li>
+      <li>Transport prématuré (ambulance) : 10,83 €. Non majoré.</li>
+      <li>Patient sur fauteuil roulant (VSL) : 30,00 €. Non majoré.</li>
+      <li>Attente au-delà de 15 min : 45,00 € par tranche de 30 min.</li>
+      <li>Déplacement / portage : 90,00 € (soumis à majoration).</li>
+      <li>Transmission de données : 15,00 €.</li>
+      <li>Bagages au-delà de 2 : 2,00 € par bagage.</li>
+      <li>Ambulancier en renfort : sur devis.</li>
+      <li>Péages : non majorés.</li>
+    </ul>
+  </section>
+
+  <p class="note">Valeurs indicatives à vérifier sur les sources officielles avant facturation.</p>
+</div>
+</body>
+</html>
