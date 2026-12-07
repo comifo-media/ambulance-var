@@ -59,12 +59,12 @@
 
       // 2. Kilomètres facturés (avant majoration)
       var kmRows = [];
-      if (kmF > 0) kmRows.push(['Km facturés (' + fkm(kmF) + ' x ' + KM.toFixed(2) + ' €)', kmAmt2]);
+      if (kmF > 0) kmRows.push(['Km facturés (Total - 3) : ' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' € = ' + fmtNum(kmAmt2) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
       // 3. VTC (avant majoration)
       var vtcRows = [];
-      if (v.amt > 0) vtcRows.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + v.amt.toFixed(2) + ' €', v.amt, 'vtc']);
+      if (v.amt > 0) vtcRows.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + fmtNum(v.amt) + ' €', v.amt, 'vtc']);
       sections.push({ title: 'VTC', rows: vtcRows });
 
       // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
@@ -120,7 +120,9 @@
           return;
         }
         var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
-        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
+        // Lignes KM et VTC : le prix figure déjà dans le libellé, la colonne montant reste vide (pas de doublon)
+        var price = (r[2] === 'km' || r[2] === 'vtc') ? '' : fmt(r[1]);
+        h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + price + '</td></tr>';
       });
     });
     return h;
@@ -136,7 +138,7 @@
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
-      s.rows.forEach(function (r) { t += r[2] === 'vtc' ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
+      s.rows.forEach(function (r) { t += (r[2] === 'vtc' || r[2] === 'km') ? '- ' + r[0] + '\n' : '- ' + r[0] + ' : ' + fmt(r[1]) + '\n'; });
     });
     t += '\nTOTAL : ' + fmt(d.total) + '\n';
     return t;
