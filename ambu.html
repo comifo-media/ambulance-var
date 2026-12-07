@@ -209,6 +209,7 @@ ul{padding-left:18px;margin:6px 0}
 
     var peRows = [], peTotal = 0;
     peages.forEach(function (p, i) { peRows.push(['Péage ' + (i + 1), p]); peTotal += p; });
+    peTotal = r2(peTotal);
     if (peRows.length) sections.push({ title: 'Péages (non majorés)', rows: peRows });
 
     var remb = [];
@@ -225,9 +226,13 @@ ul{padding-left:18px;margin:6px 0}
     if (renfort > 0) non.push(['Ambulancier en renfort', r2(renfort)]);
     if (non.length) sections.push({ title: 'Prestations complémentaires', rows: non });
 
-    var total = conv + peTotal;
-    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub') total += (s.title.indexOf('Calcul') === 0 ? 0 : r[1]); }); });
-    total = r2(total);
+    /* Total : le conventionnel est compté une seule fois ; péages, suppléments et prestations s'ajoutent sans doublon */
+    var extras = 0;
+    sections.forEach(function (s) {
+      if (s.title.indexOf('Calcul') === 0 || s.title.indexOf('Mission') === 0) return;
+      s.rows.forEach(function (r) { if (r[2] !== 'sub') extras += r[1]; });
+    });
+    var total = r2(conv + extras);
     return { sections: sections, total: total, km: km, c15: c15, zone: zone, period: period, coef: coef };
   }
 
