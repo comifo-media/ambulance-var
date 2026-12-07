@@ -53,19 +53,19 @@
       var v = vtc(km);
 
       // 1. Forfait
-      sections.push({ title: '1. Forfait', rows: [
+      sections.push({ title: 'Forfait', rows: [
         ['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]
       ] });
 
       // 2. Kilomètres facturés (avant majoration)
       var kmRows = [];
       if (kmF > 0) kmRows.push(['Km facturés (' + fkm(kmF) + ' x ' + KM.toFixed(2) + ' €)', kmAmt2]);
-      sections.push({ title: '2. Kilomètres facturés', rows: kmRows });
+      sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
       // 3. VTC (avant majoration)
       var vtcRows = [];
       if (v.amt > 0) vtcRows.push(['Valorisation trajet court (tranche ' + v.label + ') : ' + v.amt.toFixed(2) + ' €', v.amt, 'vtc']);
-      sections.push({ title: '3. VTC', rows: vtcRows });
+      sections.push({ title: 'VTC', rows: vtcRows });
 
       // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
       var baseSum = r2(base + kmAmt2 + v.amt);
@@ -79,13 +79,13 @@
       }
       convTotal = r2(baseSum + majo);
       majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'sub']);
-      sections.push({ title: '4. Majoration', rows: majRows });
+      sections.push({ title: 'Majoration', rows: majRows });
 
       // 5. Suppléments remboursables (non majorés, ajoutés après majoration)
       var remb = [];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
       if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-      sections.push({ title: '5. Suppléments remboursables (non cumulables)', rows: remb });
+      sections.push({ title: 'Suppléments remboursables (non cumulables)', rows: remb });
 
       // 6. Prestations complémentaires non remboursables (non majorées)
       var non = [];
@@ -94,7 +94,7 @@
       if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
       var renfort = num($('renfort').value);
       if (renfort > 0) non.push(['Ambulancier en renfort', r2(renfort)]);
-      sections.push({ title: '6. Prestations complémentaires non remboursables', rows: non });
+      sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
 
     var peage = r2(state.tickets.reduce(function (a, b) { return a + b; }, 0));
