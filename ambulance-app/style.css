@@ -22,7 +22,7 @@ header small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
 .check:last-child{border-bottom:0}
 .check input{width:20px;height:20px;accent-color:var(--acc);flex:0 0 auto}
 .check .p{margin-left:auto;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.c15box{border:2px solid var(--red);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.c15box{border:2px solid #1759ED;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .c15box .check input{accent-color:var(--red)}
 .c15box .check{border:0;padding:4px 0}
 .majNote{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.35}
