@@ -14,6 +14,10 @@
   <style>
     /* Centrage robuste des boutons du Référentiel Tarifs */
     .tarifs-picker{width:100%!important;display:flex !important;flex-direction:row;flex-wrap:wrap;justify-content:center !important;align-items:center !important;gap:10px;margin:0 !important;padding:0 !important;float:none !important;text-align:center}
+    /* Couleurs d origine des boutons du menu (redirection vers view-alert conservee) */
+    .menu-btn.menu-amb{--c1:#1d4ed8;--c2:#0e7490}
+    .menu-btn.menu-vsl{--c1:#059669;--c2:#10b981}
+    .menu-btn.menu-tarifs{--c1:#6d28d9;--c2:#4f46e5}
     .tarifs-picker > .tarif-btn{float:none !important;display:flex !important;flex:0 0 220px !important;max-width:100% !important;margin:0 !important;align-items:center;justify-content:center;flex-direction:column;background:#1759ED !important;border:2px solid #60a5fa !important;color:#ffffff !important;box-shadow:0 4px 14px rgba(23,89,237,.45) !important}
    /* ---- Vue d alerte (suspension) ---- */
     .alert-card{max-width:560px;margin:28px auto;padding:30px 24px;text-align:center;border-top:3px solid var(--acc)}
@@ -32,10 +36,10 @@
 <!-- ============ MENU : grille 2 x 3 ============ -->
 <section class="view active" id="view-menu">
   <nav class="menu-grid" aria-label="Menu principal">
-    <button class="menu-btn" type="button" data-go="alert"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Ambulances<small>Simulateur / Calculateur VASP - ASSU</small></button>
-    <button class="menu-btn" type="button" data-go="alert"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>VSL<small>Simulateur / Calculateur VSL</small></button>
+    <button class="menu-btn menu-amb" type="button" data-go="alert"><span class="ico"><img src="ambulance-app/icons/ambu.svg" alt="" style="width:100%;height:100%;display:block"></span>Ambulances<small>Simulateur / Calculateur VASP - ASSU</small></button>
+    <button class="menu-btn menu-vsl" type="button" data-go="alert"><span class="ico"><img src="ambulance-app/icons/vsl.svg" alt="" style="width:100%;height:100%;display:block"></span>VSL<small>Simulateur / Calculateur VSL</small></button>
     <button class="menu-btn" type="button" data-go="km"><span class="ico">🛣️</span>Référentiel KM<small>Distances conventionnelles</small></button>
-    <button class="menu-btn" type="button" data-go="alert"><span class="ico">💶</span>Référentiel Tarifs<small>Ambulances / VSL, séparés</small></button>
+    <button class="menu-btn menu-tarifs" type="button" data-go="alert"><span class="ico">💶</span>Référentiel Tarifs<small>Ambulances / VSL, séparés</small></button>
     <button class="menu-btn" type="button" data-go="codes"><span class="ico">🔐</span>Codes d'accès<small>Portes, barrières, ascenseurs</small></button>
     <button class="menu-btn" type="button" data-go="hopitaux"><span class="ico">🏥</span>Services Hôpitaux<small>Sainte-Anne / Sainte-Musse</small></button>
   </nav>
@@ -455,7 +459,7 @@
   </div>
 </section>
 
-<!-- ============ VUE 5 : CODES D'ACCES ============ -->
+<!-- ============ VUE 5 : CODES D'ACCESS ============ -->
 <section class="view" id="view-codes">
   <div class="subbar">
     <button class="btn ghost small" type="button" data-back>← Menu</button>
