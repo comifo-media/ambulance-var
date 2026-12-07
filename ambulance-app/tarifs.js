@@ -70,7 +70,8 @@
       // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
       var baseSum = r2(base + kmAmt2 + v.amt);
       var majo = r2(baseSum * (coef - 1));
-      var majRows = [['Sous-total forfait + KM + VTC avant majoration', baseSum, 'sub']];
+      // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
+      var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
       if (coef > 1) {
         var lab = period === 'nuit' ? 'Majoration nuit (+75 %) sur forfait + KM + VTC' : 'Majoration samedi apm / dimanche / férié (+50 %) sur forfait + KM + VTC';
         majRows.push([lab, majo]);
@@ -78,7 +79,8 @@
         majRows.push(['Aucune majoration (tarif normal)', 0]);
       }
       convTotal = r2(baseSum + majo);
-      majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'sub']);
+      // Bloc 2 : forfait + KM + VTC après majoration (bloc de synthèse, inséré après la ligne Majoration)
+      majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'block']);
       sections.push({ title: 'Majoration', rows: majRows });
 
       // 5. Suppléments remboursables (non majorés, ajoutés après majoration)
@@ -103,7 +105,7 @@
     sections.push({ title: 'Péages', rows: peRows });
 
     var total = 0;
-    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub') total += r[1]; }); });
+    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub' && r[2] !== 'block') total += r[1]; }); });
     return { sections: sections, total: r2(total), km: km, c15: c15, zone: zone, period: period };
   }
 
@@ -113,6 +115,10 @@
       if (!s.rows.length) return;
       h += '<tr class="head"><td colspan="2">' + s.title + '</td></tr>';
       s.rows.forEach(function (r) {
+        if (r[2] === 'block') {
+          h += '<tr class="blockrow"><td colspan="2"><div class="subtotal-block"><span>' + r[0] + '</span> <span>' + fmt(r[1]) + '</span></div></td></tr>';
+          return;
+        }
         var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
         h += '<tr class="' + cls + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
       });
