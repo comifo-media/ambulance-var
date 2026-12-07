@@ -1,9 +1,15 @@
-// Service Worker v0.85.2 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
-const VERSION = '0.85.2';
+// Service Worker v0.85.3 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
+const VERSION = '0.85.3';
 const CACHE = 'ambulance-var-v' + VERSION;
 const ASSETS = [
   './',
   './index.html',
+  './index2.html',
+  './ambu.html',
+  './vsl.html',
+  './tarifs.html',
+  './hopitaux.html',
+  './codes.html',
   './manifest.json',
   './icons/Factambu192.png',
   './icons/Factambu512.png',
