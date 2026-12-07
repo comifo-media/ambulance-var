@@ -7,14 +7,15 @@
   var fmt = function (x) { return nf.format(r2(x)); };
   var num = function (x) { var v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fkm = function (x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); };
 
   // Tarifs VSL SEFI 2025 (Majoré SEFI).
   var FORFAIT = 15.75;      // forfait de base, départemental et agglomération
   var KM_INCL = 3;          // km inclus dans le forfait (contrôlé : Toulon -> Hyères 20 km = 15,75 + 17 x 1,10 = 34,45)
-  var KM_RATE = 1.10;       // tarif kilométrique au-delà des km inclus (jamais majoré)
+  var KM_RATE = 1.10;       // tarif kilométrique au-delà des km inclus (majoré selon la période, voir kmMajo)
   var VTC_0_7 = 8.54;       // valorisation trajet court, 0 à 7 km
   var VTC = { 8: 7.68, 9: 7.03, 10: 6.35, 11: 5.22, 12: 4.62, 13: 4.01, 14: 3.41, 15: 2.80, 16: 2.07, 17: 1.50, 18: 0.91 };
-  var COEF = { normal: 0, we: 0.25, nuit: 0.5 };   // majorations : forfait + valorisation trajet court uniquement
+  var COEF = { normal: 0, we: 0.25, nuit: 0.5 };   // majorations : forfait + valorisation trajet court
   var ABAT = { 1: 0, 2: 0.15, 3: 0.33 };          // abattement sur transport simultané, sur toute la facture du patient sauf péages
   var SUPP = { port: 19.07, fauteuil: 30 };        // suppléments remboursables VSL, non cumulables, non soumis à majoration
 
@@ -34,7 +35,8 @@
     var coef = COEF[o.period] || 0;
     var majo = r2(sousTotal * coef);
     var kmSup = Math.max(0, km - KM_INCL);
-    var kmAmt = r2(kmSup * KM_RATE);                  // non majoré
+    var kmMajo = (o.period === 'nuit' ? 1.5 : (o.period === 'we' ? 1.25 : 1));
+    var kmAmt = r2(kmSup * KM_RATE * kmMajo);         // km au-delà des km inclus, majorés selon la période
     var brut = r2(sousTotal + majo + kmAmt);          // total brut du trajet du patient
     var supp = r2(o.supp || 0);                       // supplément remboursable (non majoré, non cumulable)
     var base = r2(brut + supp);                       // montant soumis à l'abattement
@@ -45,7 +47,7 @@
     var peage = r2(o.peage || 0);                     // péages : hors abattement
     var total = r2(net + peage);                      // net à facturer / régler pour ce patient
     return {
-      km: km, vtc: v, sousTotal: sousTotal, coef: coef, majo: majo, kmSup: kmSup, kmAmt: kmAmt,
+      km: km, vtc: v, sousTotal: sousTotal, coef: coef, majo: majo, kmSup: kmSup, kmMajo: kmMajo, kmAmt: kmAmt,
       brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage, total: total
     };
   }
@@ -69,7 +71,7 @@
       var lab = o.period === 'nuit' ? 'Majoration nuit 20h - 8h (+50 %)' : 'Majoration samedi après-midi / dimanche / férié (+25 %)';
       out.push([lab, d.majo]);
     }
-    if (d.kmSup > 0) out.push(['Kilomètres au-delà de ' + KM_INCL + ' km (' + d.kmSup + ' km x 1,10 €, non majorés)', d.kmAmt]);
+    if (d.kmSup > 0) out.push(['Km facturés (' + fkm(d.kmSup) + ' x ' + (KM_RATE * d.kmMajo).toFixed(2) + ' €)', d.kmAmt]);
     out.push(['Total brut (trajet du patient)', d.brut, 'sub']);
     if (d.supp > 0) out.push(['Supplément remboursable (non cumulable, non soumis à majoration)', d.supp]);
     if (d.abatPct > 0) {
