@@ -204,7 +204,7 @@
         <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
       <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
-      <p class="kmRuleMain">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
+      <p class="kmRuleMain kmYellow">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -218,7 +218,7 @@
       </div>
       <ul class="tickets" id="vslTicketList"></ul>
       <div class="rowline" style="border:0;padding-top:8px"><span>Total péages</span><strong id="vslPeageTotal">0,00 €</strong></div>
-      <div class="note" style="margin-top:0;color:#ff5b6b;font-weight:600">Ajoutés au prix coûtant, non soumis à l'abattement.</div>
+      <div class="note" style="margin-top:0;color:#FFEEA1;font-weight:600">Ajoutés au prix coûtant, non soumis à l'abattement.</div>
     </section>
   </div>
 
@@ -230,14 +230,14 @@
         <label><input type="radio" name="vslPatients" value="2">2 patients (15 % ab.)</label>
         <label><input type="radio" name="vslPatients" value="3">3 patients (33 % ab.)</label>
       </div>
-      <p class="kmRuleMain">L'abattement s'applique à la totalité de la facture, hors péages</p>
+      <p class="kmRuleMain kmYellow">L'abattement s'applique à la totalité de la facture, hors péages</p>
     </section>
 
     <section class="card" style="margin-top:14px">
       <h2>Suppléments remboursables (non cumulables, non soumis à majoration)</h2>
       <label class="check"><input type="checkbox" class="vslSupp" id="vslSPort"> Prise en charge port / gare / aéroport <span class="p">19,07 €</span></label>
       <label class="check"><input type="checkbox" class="vslSupp" id="vslSFauteuil"> Patient sur son fauteuil roulant (par trajet) <span class="p">30,00 €</span></label>
-      <p class="kmRuleMain">Montants fixes non majorés et non cumulables.</p>
+      <p class="kmRuleMain kmYellow">Montants fixes non majorés et non cumulables.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -309,7 +309,7 @@
       <tr><td>Taux kilométrique au-delà des 3 km inclus (Majoré SEFI)</td><td class="n">1,10 € / km</td></tr>
     </table>
     <p class="small">Taux Socle indiqué dans le document : 0,93 € / km (non utilisé dans le calculateur).</p>
-    <p class="kmRule">Les kilomètres ne sont jamais majorés.</p>
+    <p class="kmRule kmYellow" style="color:#FFEEA1">Les kilomètres ne sont jamais majorés.</p>
 
     <h3>3. Valorisation trajet court (0 à 18 km)</h3>
     <table>
