@@ -74,7 +74,7 @@
       var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
       if (coef > 1) {
         var pct = Math.round((coef - 1) * 100);
-        var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration dimanche / férié (+' + pct + ' %)';
+        var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration week-end (+' + pct + ' %)';
         majRows.push([majLabel, majo]);
       } else {
         majRows.push(['Aucune majoration (tarif normal)', 0]);
