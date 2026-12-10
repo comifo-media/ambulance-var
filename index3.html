@@ -72,16 +72,10 @@
       <div class="locked" id="kmHint"></div>
       <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
       <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
-    <section class="card" style="margin-top:14px">
-      <h2>MISSION CENTRE 15</h2>
-      <div class="c15box">
-        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 € (20 km inclus), 2,32 €/km au-delà de 20 km. Sans majoration, supplément ni péage.</span></span></label>
-      </div>
-    </section>
-
-    <section class="card" style="margin-top:14px">
+        <section class="card" style="margin-top:14px">
       <h2>MAJORATIONS</h2>
       <div class="seg three" id="periodSeg">
         <label><input type="radio" name="period" value="normal" checked>Jour normal<br><small>(8h - 20h)</small></label>
@@ -93,7 +87,6 @@
       <p class="kmRuleMain kmYellow">Week-end / jour férié : appliquer +50 % si plus de la moitié du temps de transport est effectuée sur cette période.</p>
       <p class="kmRuleMain kmYellow">En cas de cumul nuit et week-end / jour férié, seule la majoration de nuit s’applique.</p>
       <div class="note" id="periodNote"></div>
-      <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -113,10 +106,12 @@
 
   <div>
     <section class="card">
-      <h2>Suppléments remboursables</h2>
-      <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
-      <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
-      <p class="kmRuleMain kmYellow">Non cumulables entre eux et jamais majorés.</p>
+      <details>
+        <summary>Suppléments remboursables</summary>
+        <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
+        <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
+        <p class="kmRuleMain kmYellow">Non cumulables entre eux et jamais majorés.</p>
+      </details>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -134,6 +129,13 @@
         </div>
         <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le client <span class="p">10 % du total</span></label>
       </details>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>MISSION CENTRE 15</h2>
+      <div class="c15box">
+        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 € (20 km inclus), 2,32 €/km au-delà de 20 km. Sans majoration, supplément ni péage.</span></span></label>
+      </div>
     </section>
 
     <section class="card" style="margin-top:14px">
