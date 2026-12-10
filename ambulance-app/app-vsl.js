@@ -83,9 +83,8 @@
     if (d.kmSup > 0) out.push(['Km facturés (Total - ' + KM_INCL + ') : ' + fkm(d.kmSup) + ' km × ' + fmtNum(KM_RATE) + ' € = ' + fmtNum(d.kmAmt) + ' €', d.kmAmt, 'km']);
     // 3. Valorisation Trajet Court (avant majoration) : titre de ligne, puis sous-ligne VTC avec prix affiché une seule fois
     if (d.vtc > 0) {
-      var lo = d.km <= 7 ? 0 : d.km;
       out.push(['Valorisation Trajet Court', 0, 'head']);
-      out.push(['VTC (Tranche ' + lo + '-' + d.km + ' km) : ' + fmtNum(d.vtc) + ' €', d.vtc, 'vtc']);
+      out.push(['VTC (distance totale retenue : ' + d.km + ' km) : ' + fmtNum(d.vtc) + ' €', d.vtc, 'vtc']);
     }
     // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
     out.push(['Sous-total FORFAIT + KM + VTC', d.sousTotal, 'block']);
