@@ -202,8 +202,8 @@
         <label><input type="radio" name="vslPeriod" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
         <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
-      <p class="kmRuleMain kmYellow">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
+      <p class="majNote">Selon la formule du simulateur Excel, la majoration s'applique au sous-total forfait + kilomètres facturés + valorisation trajet court.</p>
+      <p class="kmRuleMain kmYellow">Non majorables : les suppléments remboursables et les péages.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -342,7 +342,7 @@
     </table>
     <p class="small">Au-delà de 18 km, pas de valorisation trajet court. Un km entamé est un km dû.</p>
 
-    <h3>4. Majorations (forfait et valorisation trajet court uniquement)</h3>
+    <h3>4. Majorations (formule du simulateur Excel)</h3>
     <table>
       <tr><td>Jour normal</td><td class="n">0 %</td></tr>
       <tr><td>Nuit (20 h à 8 h)</td><td class="n">+50 %</td></tr>
@@ -376,8 +376,8 @@
 
     <h3>9. Règles clés VSL</h3>
     <ul>
-      <li><strong>Kilomètres</strong> : jamais majorés.</li>
-      <li><strong>Majorations</strong> : uniquement sur le forfait et la valorisation trajet court.</li>
+      <li><strong>Kilomètres</strong> : les kilomètres facturés sont inclus dans la base majorée, conformément à la formule du simulateur Excel.</li>
+      <li><strong>Majorations</strong> : appliquées au sous-total forfait + kilomètres facturés + valorisation trajet court.</li>
       <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
       <li><strong>Abattement</strong> : appliqué sur la part conventionnelle remboursable, suppléments remboursables inclus, hors péages et prestations non remboursables.</li>
       <li><strong>Prestations non remboursables</strong> : ajoutées à la charge du patient ; seul le déplacement est majoré selon la période.</li>
