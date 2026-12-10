@@ -55,7 +55,7 @@
       ] });
 
       var kmRows = [];
-      if (kmF > 0) kmRows.push(['Km facturés (Total - 3)\\n' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
+      if (kmF > 0) kmRows.push(['Km facturés (Total - 3)\n' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
       var vtcRows = [];
@@ -93,7 +93,7 @@
           non.push([libelleMajoPortage, montantMajoPortage]);
         }
       }
-      if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
+      if (state.bags > 0) non.push(['Bagages suppl. (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
       if (non.length) sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
 
@@ -114,7 +114,7 @@
     // ASSU demandée par le patient : 10 % du total calculé avant cette prestation.
     if (!c15 && $('assu').checked) {
       var assuAmount = r2(subtotal * 0.10);
-      sections.push({ title: 'Prestation ASSU', rows: [['ASSU demandée par le patient (10 % du total avant ASSU)', assuAmount]] });
+      sections.push({ title: 'Prestation ASSU', rows: [['ASSU demandée par le patient\n(10 % du total)', assuAmount]] });
       subtotal += assuAmount;
     }
 
@@ -137,7 +137,7 @@
         }
         var cls = r[2] === 'sub' ? 'sub' : (r[2] === 'vtc' ? 'vtc' : '');
         // Libellés multi-lignes : le saut de ligne est rendu par <br> pour éviter la coupure au milieu du taux sur mobile
-        var label = String(r[0]).replace('\n', '<br>');
+        var label = String(r[0]).replace(/\n/g, '<br>');
         // Toutes les lignes ont leur montant aligné à droite (colonne de résultat)
         h += '<tr class="' + cls + '"><td>' + label + '</td><td class="n">' + fmt(r[1]) + '</td></tr>';
       });
