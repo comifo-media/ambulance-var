@@ -159,6 +159,10 @@
   function renderTickets() {
     var ul = $('ticketList');
     ul.innerHTML = '';
+    if ($('c15').checked) {
+      $('peageTotal').textContent = fmt(0);
+      return;
+    }
     state.tickets.forEach(function (amt, i) {
       var li = document.createElement('li');
       li.innerHTML = '<span>Péage ' + (i + 1) + '</span><span>' + fmt(amt) + ' <button class="btn ghost small" type="button" data-act="del" data-i="' + i + '">Supprimer</button></span>';
