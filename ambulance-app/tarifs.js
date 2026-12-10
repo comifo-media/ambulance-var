@@ -31,6 +31,7 @@
     var zone = document.querySelector('input[name=zone]:checked').value;
     var period = document.querySelector('input[name=period]:checked').value;
     var km = Math.ceil(num($('km').value));
+    var detourKm = c15 ? 0 : Math.ceil(num($('detourKm').value));
     var sections = [];
     var convTotal = 0;
     var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
@@ -93,7 +94,6 @@
           non.push([libelleMajoPortage, montantMajoPortage]);
         }
       }
-      var detourKm = Math.ceil(num($('detourKm').value));
       if (detourKm > 0) {
         var detourBase = r2(detourKm * KM);
         non.push(['Kilomètres de détour non remboursables (' + fkm(detourKm) + ' km × ' + fmtNum(KM) + ' €)', detourBase]);
@@ -129,7 +129,7 @@
       subtotal += assuAmount;
     }
 
-    return { sections: sections, total: r2(subtotal), km: km, c15: c15, zone: zone, period: period };
+    return { sections: sections, total: r2(subtotal), km: km, detourKm: detourKm, c15: c15, zone: zone, period: period };
   }
 
   function tableHtml(d) {
@@ -163,7 +163,7 @@
     t += 'Zone : ' + (d.zone === 'dep' ? 'Départemental' : 'Agglo Grand Toulon') + '\n';
     t += 'Mode : ' + (d.c15 ? 'Mission SAMU (T.UPH)' : 'Conventionnel') + '\n';
     t += 'Kilométrage conventionnel : ' + d.km + ' km\n';
-    t += 'Kilométrage de détour : ' + Math.ceil(num($('detourKm').value)) + ' km (non remboursable)\n';
+    t += 'Kilométrage de détour : ' + d.detourKm + ' km (non remboursable)\n';
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
