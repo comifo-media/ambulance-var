@@ -84,7 +84,15 @@
       if (remb.length) sections.push({ title: 'Suppléments remboursables', rows: remb });
 
       var non = [];
-      if ($('pVide').checked) non.push(['Déplacement / Portage (majoré selon période)', r2(90 * coef)]);
+      if ($('pVide').checked) {
+        non.push(['Déplacement / Portage', 90]);
+        if (coef > 1) {
+          var pctPortage = Math.round((coef - 1) * 100);
+          var montantMajoPortage = r2(90 * (coef - 1));
+          var libelleMajoPortage = period === 'nuit' ? 'Majoration 75 %' : 'Majoration 50 %';
+          non.push([libelleMajoPortage, montantMajoPortage]);
+        }
+      }
       if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
       if (non.length) sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
@@ -103,10 +111,10 @@
       });
     });
 
-    // ASSU demandée par le client : 10 % du total calculé avant cette prestation.
+    // ASSU demandée par le patient : 10 % du total calculé avant cette prestation.
     if (!c15 && $('assu').checked) {
       var assuAmount = r2(subtotal * 0.10);
-      sections.push({ title: 'Prestation ASSU', rows: [['ASSU demandée par le client (10 % du total avant ASSU)', assuAmount]] });
+      sections.push({ title: 'Prestation ASSU', rows: [['ASSU demandée par le patient (10 % du total avant ASSU)', assuAmount]] });
       subtotal += assuAmount;
     }
 
@@ -175,7 +183,6 @@
     document.querySelectorAll('[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
     document.querySelectorAll('input[name=zone]').forEach(function (r) { r.disabled = c15; });
     $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément ni péage. Le forfait de zone et la période ne s’appliquent pas.' : '';
-    $('forfaitInfo').textContent = c15 ? 'Forfait Centre 15 : ' + fmt(UPH.forfait) + ' (20 km inclus)' : 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
     $('bagsN').textContent = state.bags;
     var d = compute();
     $('detail').innerHTML = tableHtml(d);
