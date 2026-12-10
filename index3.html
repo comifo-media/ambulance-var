@@ -226,7 +226,7 @@
         <label><input type="radio" name="vslPatients" value="2">2 patients (15 % ab.)</label>
         <label><input type="radio" name="vslPatients" value="3">3 patients (33 % ab.)</label>
       </div>
-      <p class="kmRuleMain kmYellow">L'abattement s'applique à la part conventionnelle remboursable, suppléments inclus, hors péages et prestations non remboursables.</p>
+      <p class="kmRuleMain kmYellow">L'abattement porte uniquement sur le forfait, la valorisation trajet court et le tarif kilométrique, majorations éventuelles comprises. Les suppléments remboursables, prestations non remboursables et péages restent hors abattement.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -238,7 +238,7 @@
 
     <section class="card" style="margin-top:14px">
       <h2>Prestations complémentaires non remboursables</h2>
-      <p class="note" style="margin-top:0">Tarifs libres à la charge du patient. L'attente et les bagages ne sont pas majorés ; le déplacement l'est selon la période sélectionnée.</p>
+      <p class="note" style="margin-top:0">Tarifs libres à la charge du patient. L'attente et les bagages ne sont pas majorés ; le déplacement l'est selon la période sélectionnée. Un déplacement à vide ne peut pas être associé à un transport simultané.</p>
       <div class="rowline">
         <span>Attente au-delà de 15 min<br><span class="note" style="margin:0">25,00 € par tranche de 30 min</span></span>
         <div class="counter"><button type="button" data-vsl-act="wait" data-d="-1" aria-label="Retirer une tranche d'attente">−</button><output id="vslWaitN">0</output><button type="button" data-vsl-act="wait" data-d="1" aria-label="Ajouter une tranche d'attente">+</button></div>
@@ -351,7 +351,7 @@
       <tr><td>Prise en charge port / gare / aéroport</td><td class="n">19,07 €</td></tr>
       <tr><td>Patient sur son fauteuil roulant (par trajet)</td><td class="n">30,00 €</td></tr>
     </table>
-    <p class="small">Non cumulables. Non soumis à majoration. Soumis à l'abattement transport simultané.</p>
+    <p class="small">Non cumulables et non soumis à majoration. Hors base d'abattement du transport simultané.</p>
 
     <h3>6. Prestations non remboursables (tarifs libres)</h3>
     <table>
@@ -359,9 +359,9 @@
       <tr><td>Bagage supplémentaire au-delà de 2 (par bagage)</td><td class="n">2,00 €</td></tr>
       <tr><td>Déplacement</td><td class="n">30,00 €</td></tr>
     </table>
-    <p class="small">L'attente et les bagages ne sont pas majorés. Le déplacement est soumis à majoration : +25 % week-end / jours fériés, +50 % nuit.</p>
+    <p class="small">L'attente et les bagages ne sont pas majorés. Le déplacement est soumis à majoration : +25 % week-end / jours fériés, +50 % nuit. Le déplacement correspond à une intervention à vide : il ne peut pas être associé à un transport simultané.</p>
 
-    <h3>7. Abattement transport simultané (part conventionnelle remboursable, hors péages)</h3>
+    <h3>7. Abattement transport simultané (base conventionnelle uniquement)</h3>
     <table>
       <tr><td>1 patient (sans abattement)</td><td class="n">0 %</td></tr>
       <tr><td>2 patients</td><td class="n">-15 %</td></tr>
@@ -375,16 +375,17 @@
     <ul>
       <li><strong>Kilomètres</strong> : les kilomètres facturés sont inclus dans la base majorée, conformément à la formule du simulateur Excel.</li>
       <li><strong>Majorations</strong> : appliquées au forfait + kilomètres facturés + valorisation trajet court.</li>
-      <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
-      <li><strong>Abattement</strong> : appliqué sur la part conventionnelle remboursable, suppléments remboursables inclus, hors péages et prestations non remboursables.</li>
-      <li><strong>Prestations non remboursables</strong> : ajoutées à la charge du patient ; seul le déplacement est majoré selon la période.</li>
-      <li><strong>Péages</strong> : hors abattement, ajoutés après réduction.</li>
+      <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables et hors base d'abattement.</li>
+      <li><strong>Abattement</strong> : 15 % pour 2 patients et 33 % pour 3 patients en transport partagé SEFI avec géolocalisation certifiée. Il porte sur le forfait, la valorisation trajet court et le tarif kilométrique, majorations éventuelles comprises. Les suppléments, prestations non remboursables et péages en sont exclus.</li>
+      <li><strong>Prestations non remboursables</strong> : ajoutées à la charge du patient, hors abattement ; seul le déplacement est majoré selon la période. Le déplacement à vide est incompatible avec un transport simultané.</li>
+      <li><strong>Péages</strong> : facturés en sus sur justificatif pour le parcours en charge, hors abattement.</li>
     </ul>
 
     <div style="margin-top:18px;padding:12px 14px;border:2px solid #e6a100;border-radius:12px;background:rgba(230,161,0,0.15)">
       <h3 style="margin:0 0 6px;color:#ffe680">Sources et références</h3>
       <ul style="color:#f8fafc">
         <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/facturation/tarifs/vsl-tarifs-conventionnels" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Tarifs VSL</a></li>
+        <li><a href="https://www.ameli.fr/sites/default/files/Documents/Avenant%2011%20%C3%A0%20la%20convention%20nationale%20des%20transporteurs%20sanitaires%20priv%C3%A9s.pdf" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Avenant 11 du 6 mai 2023 - article 4.1 (transport partagé VSL)</a></li>
         <li><a href="https://www.ameli.fr/transporteur-sanitaire/textes-reference/convention-nationale/avenants" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Avenants</a></li>
         <li><a href="https://www.ameli.fr/transporteur-sanitaire/exercice-professionnel/vie-entreprise/forfait-aide-equipement" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Ameli Pro - Aides</a></li>
         <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277" target="_blank" rel="noopener noreferrer" style="color:#ffe680">Légifrance - Arrêté 2023</a></li>
