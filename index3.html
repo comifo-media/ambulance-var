@@ -72,25 +72,21 @@
       <div class="locked" id="kmHint"></div>
       <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
       <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
-    <section class="card" style="margin-top:14px">
-      <h2>MISSION CENTRE 15</h2>
-      <div class="c15box">
-        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 € (20 km inclus), 2,32 €/km au-delà de 20 km. Écrase le calcul standard, sans majoration ni Valorisation trajet court.</span></span></label>
-      </div>
-    </section>
-
-    <section class="card" style="margin-top:14px">
+        <section class="card" style="margin-top:14px">
       <h2>MAJORATIONS</h2>
       <div class="seg three" id="periodSeg">
         <label><input type="radio" name="period" value="normal" checked>Jour normal<br><small>(8h - 20h)</small></label>
         <label><input type="radio" name="period" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
         <label><input type="radio" name="period" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
+      <p class="majNote">Majorations : appliquées au forfait, aux kilomètres facturés à 2,44 €/km et à la valorisation trajet court.</p>
+      <p class="kmRuleMain kmYellow">Nuit : appliquer +75 % si plus de la moitié du temps de transport est effectuée de nuit.</p>
+      <p class="kmRuleMain kmYellow">Week-end / jour férié : appliquer +50 % si plus de la moitié du temps de transport est effectuée sur cette période.</p>
+      <p class="kmRuleMain kmYellow">En cas de cumul nuit et week-end / jour férié, seule la majoration de nuit s’applique.</p>
       <div class="note" id="periodNote"></div>
-      <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -110,34 +106,36 @@
 
   <div>
     <section class="card">
-      <h2>Suppléments remboursables</h2>
-      <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
-      <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
-      <p class="kmRuleMain kmYellow">Non cumulable, non majorable</p>
+      <details>
+        <summary>Suppléments remboursables</summary>
+        <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
+        <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
+        <p class="kmRuleMain kmYellow">Non cumulables entre eux et jamais majorés.</p>
+      </details>
     </section>
 
     <section class="card" style="margin-top:14px">
       <details>
         <summary>Prestations complémentaires non remboursables</summary>
-        <div class="rowline">
-          <span>Attente &gt; 15 min (tranches de 30 min)<br><span class="note" style="margin:0">45,00 € par tranche</span></span>
-          <div class="counter"><button type="button" data-act="wait" data-d="-1">-</button><output id="waitN">0</output><button type="button" data-act="wait" data-d="1">+</button></div>
-        </div>
         <label class="check"><input type="checkbox" id="pVide">
           <span style="display:flex; flex-direction:column; flex:1; margin:0 8px;">
             <span>Déplacement / Portage</span>
-            <span class="note" style="margin:0; font-size:0.75rem; color:#888;">(soumis à majoration)</span>
+            <span class="note" style="margin:0; font-size:0.75rem; color:#888;">(majoré selon la période : nuit +75 %, week-end / jour férié +50 %)</span>
           </span>
           <span class="p">90,00 €</span></label>
         <div class="rowline">
           <span>Bagages supplémentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
           <div class="counter"><button type="button" data-act="bags" data-d="-1">-</button><output id="bagsN">0</output><button type="button" data-act="bags" data-d="1">+</button></div>
         </div>
-        <div class="field">
-          <label for="renfort">Ambulancier en renfort (montant libre, facultatif)</label>
-          <input type="number" id="renfort" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
-        </div>
+        <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le client <span class="p">10 % du total</span></label>
       </details>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>MISSION CENTRE 15</h2>
+      <div class="c15box">
+        <label class="check"><input type="checkbox" id="c15"><span><strong>Mission SAMU (T.UPH)</strong><br><span class="note" style="margin:0">Forfait 150,00 € (20 km inclus), 2,32 €/km au-delà de 20 km. Sans majoration, supplément ni péage.</span></span></label>
+      </div>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -202,8 +200,8 @@
         <label><input type="radio" name="vslPeriod" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
         <label><input type="radio" name="vslPeriod" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations (forfaits et trajets courts) : appliquées au forfait et à la valorisation trajet court uniquement.</p>
-      <p class="kmRuleMain kmYellow">Non majorables : les kilomètres, les suppléments remboursables et les péages.</p>
+      <p class="majNote">Selon la formule du simulateur Excel, la majoration s'applique au sous-total forfait + kilomètres facturés + valorisation trajet court.</p>
+      <p class="kmRuleMain kmYellow">Non majorables : les suppléments remboursables et les péages.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -229,7 +227,7 @@
         <label><input type="radio" name="vslPatients" value="2">2 patients (15 % ab.)</label>
         <label><input type="radio" name="vslPatients" value="3">3 patients (33 % ab.)</label>
       </div>
-      <p class="kmRuleMain kmYellow">L'abattement s'applique à la totalité de la facture, hors péages</p>
+      <p class="kmRuleMain kmYellow">L'abattement s'applique à la part conventionnelle remboursable, suppléments inclus, hors péages et prestations non remboursables.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -240,9 +238,24 @@
     </section>
 
     <section class="card" style="margin-top:14px">
+      <h2>Prestations complémentaires non remboursables</h2>
+      <p class="note" style="margin-top:0">Tarifs libres à la charge du patient. L'attente et les bagages ne sont pas majorés ; le déplacement l'est selon la période sélectionnée.</p>
+      <div class="rowline">
+        <span>Attente au-delà de 15 min<br><span class="note" style="margin:0">25,00 € par tranche de 30 min</span></span>
+        <div class="counter"><button type="button" data-vsl-act="wait" data-d="-1" aria-label="Retirer une tranche d'attente">−</button><output id="vslWaitN">0</output><button type="button" data-vsl-act="wait" data-d="1" aria-label="Ajouter une tranche d'attente">+</button></div>
+      </div>
+      <div class="rowline">
+        <span>Bagages supplémentaires au-delà de 2<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
+        <div class="counter"><button type="button" data-vsl-act="bags" data-d="-1" aria-label="Retirer un bagage">−</button><output id="vslBagsN">0</output><button type="button" data-vsl-act="bags" data-d="1" aria-label="Ajouter un bagage">+</button></div>
+      </div>
+      <label class="check"><input type="checkbox" id="vslDeplacement"><span>Déplacement</span><span class="p">30,00 €</span></label>
+      <p class="note">Déplacement soumis à majoration : +25 % le week-end / jour férié, +50 % la nuit.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
       <h2>Résumé du calcul (ce patient)</h2>
       <table id="vslDetail"></table>
-      <div class="total"><span>Net à facturer / régler pour ce patient</span><span id="vslTotal">0,00 €</span></div>
+      <div class="total"><span>Total à régler par le patient</span><span id="vslTotal">0,00 €</span></div>
       <div class="actions">
         <button class="btn ok" id="vslCopy" type="button">Copier le devis / la facture</button>
         <button class="btn ghost" id="vslReset2" type="button">Réinitialiser</button>
@@ -308,7 +321,7 @@
       <tr><td>Taux kilométrique au-delà des 3 km inclus (Majoré SEFI)</td><td class="n">1,10 € / km</td></tr>
     </table>
     <p class="small">Taux Socle indiqué dans le document : 0,93 € / km (non utilisé dans le calculateur).</p>
-    <p class="kmRule kmYellow" style="color:#FFEEA1">Les kilomètres ne sont jamais majorés.</p>
+    <p class="kmRule kmYellow" style="color:#FFEEA1">Un kilomètre entamé est dû.</p>
 
     <h3>3. Valorisation trajet court (0 à 18 km)</h3>
     <table>
@@ -327,7 +340,7 @@
     </table>
     <p class="small">Au-delà de 18 km, pas de valorisation trajet court. Un km entamé est un km dû.</p>
 
-    <h3>4. Majorations (forfait et valorisation trajet court uniquement)</h3>
+    <h3>4. Majorations (formule du simulateur Excel)</h3>
     <table>
       <tr><td>Jour normal</td><td class="n">0 %</td></tr>
       <tr><td>Nuit (20 h à 8 h)</td><td class="n">+50 %</td></tr>
@@ -341,22 +354,31 @@
     </table>
     <p class="small">Non cumulables. Non soumis à majoration. Soumis à l'abattement transport simultané.</p>
 
-    <h3>6. Abattement transport simultané (sur toute la facture, sauf péages)</h3>
+    <h3>6. Prestations non remboursables (tarifs libres)</h3>
+    <table>
+      <tr><td>Attente au-delà de 15 min (par tranche de 30 min)</td><td class="n">25,00 €</td></tr>
+      <tr><td>Bagage supplémentaire au-delà de 2 (par bagage)</td><td class="n">2,00 €</td></tr>
+      <tr><td>Déplacement</td><td class="n">30,00 €</td></tr>
+    </table>
+    <p class="small">L'attente et les bagages ne sont pas majorés. Le déplacement est soumis à majoration : +25 % week-end / jours fériés, +50 % nuit.</p>
+
+    <h3>7. Abattement transport simultané (part conventionnelle remboursable, hors péages)</h3>
     <table>
       <tr><td>1 patient (sans abattement)</td><td class="n">0 %</td></tr>
       <tr><td>2 patients</td><td class="n">-15 %</td></tr>
       <tr><td>3 patients</td><td class="n">-33 %</td></tr>
     </table>
 
-    <h3>7. Péages</h3>
+    <h3>8. Péages</h3>
     <p class="small">Tarif en vigueur, au prix coûtant. Hors majoration et hors abattement.</p>
 
-    <h3>8. Règles clés VSL</h3>
+    <h3>9. Règles clés VSL</h3>
     <ul>
-      <li><strong>Kilomètres</strong> : jamais majorés.</li>
-      <li><strong>Majorations</strong> : uniquement sur le forfait et la valorisation trajet court.</li>
+      <li><strong>Kilomètres</strong> : les kilomètres facturés sont inclus dans la base majorée, conformément à la formule du simulateur Excel.</li>
+      <li><strong>Majorations</strong> : appliquées au forfait + kilomètres facturés + valorisation trajet court.</li>
       <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
-      <li><strong>Abattement</strong> : appliqué sur toute la facture du patient, sauf péages.</li>
+      <li><strong>Abattement</strong> : appliqué sur la part conventionnelle remboursable, suppléments remboursables inclus, hors péages et prestations non remboursables.</li>
+      <li><strong>Prestations non remboursables</strong> : ajoutées à la charge du patient ; seul le déplacement est majoré selon la période.</li>
       <li><strong>Péages</strong> : hors abattement, ajoutés après réduction.</li>
     </ul>
 
@@ -403,12 +425,15 @@
       <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td></tr>
     </table>
 
-    <h3>Majorations (forfait + VTC uniquement)</h3>
+    <h3>Majorations (forfait + kilomètres + VTC)</h3>
     <table>
       <tr><td>Nuit (20 h à 8 h)</td><td class="n">+75 %</td></tr>
       <tr><td>Samedi après-midi, dimanche et jours fériés</td><td class="n">+50 %</td></tr>
     </table>
-    <p class="kmYellow">Un kilomètre entamé est dû.</p>
+    <p class="kmYellow">Les kilomètres à 2,44 € sont majorés comme le forfait et le VTC. Un kilomètre entamé est dû.</p>
+    <p class="kmYellow">Nuit : appliquer +75 % si plus de la moitié du temps de transport est effectuée de nuit.</p>
+    <p class="kmYellow">Week-end / jour férié : appliquer +50 % si plus de la moitié du temps de transport est effectuée sur cette période.</p>
+    <p class="kmYellow">En cas de cumul nuit et week-end / jour férié, seule la majoration de nuit s’applique.</p>
 
     <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
     <ul>
@@ -426,15 +451,13 @@
 
     <h3>Prestations non remboursables (à compter du 07/11/2023)</h3>
     <ul>
-      <li>Transmission de données : 15,00 €</li>
-      <li>Attente au-delà de 15 min (par tranche de 30 min) : 45,00 €</li>
-      <li>Ambulancier en renfort : Sur devis</li>
+      
       <li>Détour demandé par le client (par km) : 2,44 €</li>
       <li>Bagage supplémentaire au-delà de 2 : 2,00 €</li>
-      <li>ASSU demandée par le client (% total facture) : 10 %</li>
+      <li>ASSU demandée par le client : 10 % du total de la facture avant ASSU.</li>
       <li>Déplacement / portage (soumis à majoration WE, JF, Nuit) : 90,00 €</li>
     </ul>
-    <p class="small">Transports hors conventionnement : soumis à devis préalable.</p>
+    <p class="small">La transmission de données et les renforts sont gérés par le service facturation. L’attente n’est pas proposée dans le simulateur roulant. Transports hors conventionnement : soumis à devis préalable.</p>
 
     <div style="margin-top:18px;padding:12px 14px;border:2px solid #e6a100;border-radius:12px;background:rgba(230,161,0,0.15)">
       <h3 style="margin:0 0 6px;color:#ffe680">Sources officielles</h3>

@@ -223,3 +223,102 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
 
 /* ---- Référentiel KM : distances en blanc gras ---- */
 #kmList .listItem span.m{color:#ffffff !important;font-weight:700 !important}
+
+
+/* ---- Responsive : libellés lisibles et montants préservés ---- */
+@media (max-width: 640px) {
+  .subbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .subbar h2 {
+    flex: 1 1 100%;
+    order: 3;
+    text-align: left;
+    min-width: 0;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+  .subbar .btn,
+  .subbar .btn[data-back] {
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 12px;
+    white-space: normal;
+  }
+  .card,
+  .pad {
+    min-width: 0;
+  }
+  .check {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .check > span:not(.p) {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  .check .p {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .row > .btn {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  table {
+    table-layout: auto;
+    font-size: .88rem;
+  }
+  td {
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+  }
+  td:first-child {
+    width: auto;
+    min-width: 0;
+  }
+  td.n {
+    width: 1%;
+    white-space: nowrap;
+    padding-left: 8px;
+  }
+  .total {
+    font-size: 1.12rem;
+    padding: 13px;
+  }
+  .subtotal-block {
+    align-items: flex-start;
+    font-size: .88rem;
+  }
+  .subtotal-block span:first-child {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 380px) {
+  .menu-grid {
+    gap: 9px;
+    padding: 0 10px;
+  }
+  .menu-btn {
+    padding: 12px 8px;
+    font-size: .92rem;
+  }
+  .seg label {
+    padding: 10px 6px;
+    font-size: .86rem;
+  }
+  .actions {
+    grid-template-columns: 1fr;
+  }
+  .rowline {
+    align-items: flex-start;
+  }
+}
