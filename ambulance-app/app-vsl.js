@@ -32,7 +32,7 @@
 
   // Un kilométrage unique : le kilomètre entamé est dû. Il sert aux km facturés
   // (après déduction des 3 km inclus) ET à la tranche de valorisation trajet court.
-  // Les prestations libres restent à la charge du patient et hors abattement conventionnel.
+  // L'abattement porte uniquement sur le tarif conventionnel du trajet (forfait + KM + VTC et majorations). Suppléments, prestations libres et péages restent hors abattement.
   function calc(o) {
     var km = Math.ceil(o.km);
     var v = vtc(km);
@@ -43,7 +43,7 @@
     var majo = r2(sousTotal * coef);
     var brut = r2(sousTotal + majo);
     var supp = r2(o.supp || 0);
-    var base = r2(brut + supp);
+    var base = brut;
     var n = ABAT[o.patients] !== undefined ? o.patients : 1;
     var abatPct = ABAT[n];
     var abat = r2(base * abatPct);
@@ -56,7 +56,7 @@
     var deplacementMajo = r2(deplacementBase * coef);
     var deplacement = r2(deplacementBase + deplacementMajo);
     var prestationsLibres = r2(attente + bagages + deplacement);
-    var total = r2(net + peage + prestationsLibres);
+    var total = r2(net + supp + peage + prestationsLibres);
     return {
       km: km, vtc: v, kmSup: kmSup, kmAmt: kmAmt, sousTotal: sousTotal, coef: coef, majo: majo,
       brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage,
@@ -97,12 +97,12 @@
     out.push(['Forfait + KM + VTC après majoration', d.brut, 'block']);
     out.push(['Total brut (trajet du patient)', d.brut, 'sub']);
     // 5. Suppléments (après majoration, non majorés)
-    if (d.supp > 0) out.push(['Supplément remboursable (non cumulable, non soumis à majoration)', d.supp]);
     if (d.abatPct > 0) {
       out.push(['Montant soumis à l\'abattement', d.base, 'sub']);
       out.push(['Abattement sur transport simultané (' + d.n + ' patients dans le véhicule : -' + Math.round(d.abatPct * 100) + ' %)', -d.abat, 'abat']);
       out.push(['Net après abattement', d.net, 'sub']);
     }
+    if (d.supp > 0) out.push(['Supplément remboursable (hors abattement, non cumulable et non majoré)', d.supp]);
     if (d.peage > 0) out.push(['Péages (hors abattement)', d.peage]);
     if (d.prestationsLibres > 0) {
       out.push(['Prestations non remboursables (à charge du patient)', 0, 'head']);
@@ -277,6 +277,13 @@
   root.addEventListener('change', function (e) {
     if (e.target.id === 'vslDep' || e.target.id === 'vslArr') onRoute();
     onSupp(e);
+    if (e.target.id === 'vslDeplacement' && e.target.checked) {
+      var one = document.querySelector('input[name="vslPatients"][value="1"]');
+      if (one) one.checked = true;
+    }
+    if (e.target.name === 'vslPatients' && e.target.value !== '1' && e.target.checked) {
+      $('vslDeplacement').checked = false;
+    }
     render();
   });
   root.addEventListener('click', function (e) {
