@@ -30,87 +30,90 @@
     var c15 = $('c15').checked;
     var zone = document.querySelector('input[name=zone]:checked').value;
     var period = document.querySelector('input[name=period]:checked').value;
-    // Règle métier : tout km entamé est un km dû, le kilométrage est toujours un entier arrondi au supérieur
     var km = Math.ceil(num($('km').value));
     var sections = [];
     var convTotal = 0;
+    var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
 
     if (c15) {
-      // Mode Mission SAMU prioritaire : neutralise les sections 1 à 6
-      var conv = [];
+      // Centre 15 : régime T.UPH exclusif, sans majoration, supplément ni péage.
       var kmSup = Math.max(0, km - UPH.incl);
       var kmAmt = r2(kmSup * UPH.km);
-      conv.push(['Forfait SAMU / T.UPH (20 km inclus)', UPH.forfait]);
+      var conv = [['Forfait SAMU / T.UPH (20 km inclus)', UPH.forfait]];
       if (kmSup > 0) conv.push(['Km au-delà de 20 km (' + fkm(kmSup) + ' x 2,32 €)', kmAmt]);
       convTotal = r2(UPH.forfait + kmAmt);
       conv.push(['Résultat conventionnel', convTotal, 'sub']);
       sections.push({ title: 'Mission SAMU (T.UPH)', rows: conv });
     } else {
-      var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
       var base = FORFAIT[zone];
       var kmF = Math.max(0, km - 3);
       var kmAmt2 = r2(kmF * KM);
       var v = vtc(km);
 
-      // 1. Forfait
       sections.push({ title: 'Forfait', rows: [
         ['Forfait ' + (zone === 'dep' ? 'départemental' : 'agglomération Grand Toulon') + ' (3 km inclus)', base]
       ] });
 
-      // 2. Kilomètres facturés (avant majoration) : libellé fixe, montant total affiché à droite
       var kmRows = [];
-      if (kmF > 0) kmRows.push(['Km facturés (Total - 3)\n' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
+      if (kmF > 0) kmRows.push(['Km facturés (Total - 3)\\n' + fkm(kmF) + ' km × ' + fmtNum(KM) + ' €', kmAmt2, 'km']);
       sections.push({ title: 'Kilomètres facturés', rows: kmRows });
 
-      // 3. Valorisation Trajet Court (avant majoration) : libellé de tranche, montant à droite
       var vtcRows = [];
       if (v.amt > 0) vtcRows.push(['VTC (Tranche ' + v.label + ')', v.amt, 'vtc']);
       sections.push({ title: 'Valorisation Trajet Court', rows: vtcRows });
 
-      // 4. Majoration appliquée sur la somme [Forfait + KM + VTC]
-      var baseSum = r2(base + kmAmt2 + v.amt);
-      var majo = r2(baseSum * (coef - 1));
-      // Bloc 1 : sous-total avant majoration (bloc de synthèse, inséré avant la ligne Majoration)
-      var majRows = [['Sous-total FORFAIT + KM + VTC', baseSum, 'block']];
+      // La majoration conventionnelle porte uniquement sur le forfait et le VTC, jamais sur les km.
+      var baseMajo = r2(base + v.amt);
+      var majo = r2(baseMajo * (coef - 1));
+      var majRows = [['Sous-total FORFAIT + VTC', baseMajo, 'block']];
       if (coef > 1) {
         var pct = Math.round((coef - 1) * 100);
-        var majLabel = period === 'nuit' ? 'Majoration nuit\n(+' + pct + ' %)' : 'Majoration week-end\n(+' + pct + ' %)';
+        var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration week-end (+' + pct + ' %)';
         majRows.push([majLabel, majo]);
       } else {
         majRows.push(['Aucune majoration (tarif normal)', 0]);
       }
-      convTotal = r2(baseSum + majo);
-      // Bloc 2 : forfait + KM + VTC après majoration (bloc de synthèse, inséré après la ligne Majoration)
-      majRows.push(['Forfait + KM + VTC après majoration', convTotal, 'block']);
+      var baseMajoree = r2(baseMajo + majo);
+      majRows.push(['Forfait + VTC après majoration', baseMajoree, 'block']);
       sections.push({ title: 'Majoration', rows: majRows });
 
-      // 5. Suppléments remboursables (non majorés, ajoutés après majoration) : cases à cocher indépendantes
-      // La section n'apparaît que si au moins un supplément est coché
+      // Les suppléments conventionnels sont fixes, non majorables et non cumulables.
       var remb = [];
       if ($('sPort').checked) remb.push(['Prise en charge port / gare / aéroport', 21.67]);
-      if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
-      if (remb.length) {
-        sections.push({ title: 'Suppléments remboursables', rows: remb });
-      }
+      else if ($('sPrem').checked) remb.push(['Transport prématuré', 10.83]);
+      if (remb.length) sections.push({ title: 'Suppléments remboursables', rows: remb });
 
-      // 6. Prestations complémentaires non remboursables (non majorées)
       var non = [];
       if (state.wait > 0) non.push(['Attente > 15 min (' + state.wait + ' x 30 min)', r2(state.wait * WAIT)]);
-      if ($('pVide').checked) non.push(['Déplacement / Portage', 90]);
+      if ($('pVide').checked) non.push(['Déplacement / Portage (majoré selon période)', r2(90 * coef)]);
       if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
       var renfort = num($('renfort').value);
-      if (renfort > 0) non.push(['Ambulancier en renfort', r2(renfort)]);
-      sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
+      if (renfort > 0) non.push(['Ambulancier en renfort (montant sur devis)', r2(renfort)]);
+      if (non.length) sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
 
-    var peage = r2(state.tickets.reduce(function (a, b) { return a + b; }, 0));
-    var peRows = [];
-    state.tickets.forEach(function (amt, i) { peRows.push(['Péage ' + (i + 1), amt]); });
-    sections.push({ title: 'Péages', rows: peRows });
+    // Péages et toutes les prestations complémentaires sont neutralisés en Centre 15.
+    if (!c15) {
+      var peRows = [];
+      state.tickets.forEach(function (amt, i) { peRows.push(['Péage ' + (i + 1), amt]); });
+      if (peRows.length) sections.push({ title: 'Péages', rows: peRows });
+    }
 
-    var total = 0;
-    sections.forEach(function (s) { s.rows.forEach(function (r) { if (r[2] !== 'sub' && r[2] !== 'block' && r[2] !== 'note') total += r[1]; }); });
-    return { sections: sections, total: r2(total), km: km, c15: c15, zone: zone, period: period };
+    var subtotal = 0;
+    sections.forEach(function (s) {
+      s.rows.forEach(function (r) {
+        if (r[2] !== 'sub' && r[2] !== 'block' && r[2] !== 'note') subtotal += r[1];
+      });
+    });
+
+    // ASSU demandée par le client : 10 % du total calculé avant cette prestation.
+    if (!c15 && $('assu').checked) {
+      var assuAmount = r2(subtotal * 0.10);
+      sections.push({ title: 'Prestation ASSU', rows: [['ASSU demandée par le client (10 % du total avant ASSU)', assuAmount]] });
+      subtotal += assuAmount;
+    }
+
+    return { sections: sections, total: r2(subtotal), km: km, c15: c15, zone: zone, period: period };
   }
 
   function tableHtml(d) {
@@ -167,7 +170,9 @@
   function render() {
     var c15 = $('c15').checked;
     document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    $('periodNote').textContent = c15 ? 'Désactivé en mode Mission SAMU : aucune majoration horaire ou calendaire.' : '';
+    ['sPort','sPrem','pVide','assu','renfort','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
+    document.querySelectorAll('[data-act="wait"],[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
+    $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément et aucun péage. Les options complémentaires sont désactivées.' : '';
     $('forfaitInfo').textContent = 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
     $('waitN').textContent = state.wait;
     $('bagsN').textContent = state.bags;
@@ -184,7 +189,7 @@
     $('c15').checked = false;
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
-    ['sPort', 'sPrem', 'pVide'].forEach(function (id) { $(id).checked = false; });
+    ['sPort', 'sPrem', 'pVide', 'assu'].forEach(function (id) { $(id).checked = false; });
     $('renfort').value = ''; $('peageIn').value = '';
     render();
   }
@@ -206,6 +211,8 @@
 
   document.addEventListener('input', render);
   document.addEventListener('change', render);
+  $('sPort').addEventListener('change', function () { if (this.checked) $('sPrem').checked = false; render(); });
+  $('sPrem').addEventListener('change', function () { if (this.checked) $('sPort').checked = false; render(); });
   $('addTicket').addEventListener('click', addTicket);
   $('peageIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTicket(); } });
   $('resetBtn').addEventListener('click', resetAll);
