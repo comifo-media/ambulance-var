@@ -88,7 +88,7 @@
         <label><input type="radio" name="period" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
         <label><input type="radio" name="period" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations : appliquées au forfait et à la valorisation trajet court uniquement. Les kilomètres à 2,44 €/km ne sont pas majorés.</p>
+      <p class="majNote">Majorations : appliquées au forfait, aux kilomètres facturés à 2,44 €/km et à la valorisation trajet court.</p>
       <div class="note" id="periodNote"></div>
       <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
@@ -119,10 +119,6 @@
     <section class="card" style="margin-top:14px">
       <details>
         <summary>Prestations complémentaires non remboursables</summary>
-        <div class="rowline">
-          <span>Attente &gt; 15 min (tranches de 30 min)<br><span class="note" style="margin:0">45,00 € par tranche</span></span>
-          <div class="counter"><button type="button" data-act="wait" data-d="-1">-</button><output id="waitN">0</output><button type="button" data-act="wait" data-d="1">+</button></div>
-        </div>
         <label class="check"><input type="checkbox" id="pVide">
           <span style="display:flex; flex-direction:column; flex:1; margin:0 8px;">
             <span>Déplacement / Portage</span>
@@ -132,10 +128,6 @@
         <div class="rowline">
           <span>Bagages supplémentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
           <div class="counter"><button type="button" data-act="bags" data-d="-1">-</button><output id="bagsN">0</output><button type="button" data-act="bags" data-d="1">+</button></div>
-        </div>
-        <div class="field">
-          <label for="renfort">Ambulancier en renfort (montant libre, facultatif)</label>
-          <input type="number" id="renfort" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
         </div>
         <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le client <span class="p">10 % du total</span></label>
       </details>
@@ -378,7 +370,7 @@
     <h3>9. Règles clés VSL</h3>
     <ul>
       <li><strong>Kilomètres</strong> : les kilomètres facturés sont inclus dans la base majorée, conformément à la formule du simulateur Excel.</li>
-      <li><strong>Majorations</strong> : appliquées au sous-total forfait + kilomètres facturés + valorisation trajet court.</li>
+      <li><strong>Majorations</strong> : appliquées au forfait + kilomètres facturés + valorisation trajet court.</li>
       <li><strong>Suppléments remboursables</strong> : montants fixes, non majorables, mais soumis à l'abattement.</li>
       <li><strong>Abattement</strong> : appliqué sur la part conventionnelle remboursable, suppléments remboursables inclus, hors péages et prestations non remboursables.</li>
       <li><strong>Prestations non remboursables</strong> : ajoutées à la charge du patient ; seul le déplacement est majoré selon la période.</li>
@@ -428,12 +420,12 @@
       <tr><td>De 16 à 19 km</td><td class="n">3,42 €</td></tr>
     </table>
 
-    <h3>Majorations (forfait et VTC uniquement)</h3>
+    <h3>Majorations (forfait + kilomètres + VTC)</h3>
     <table>
       <tr><td>Nuit (20 h à 8 h)</td><td class="n">+75 %</td></tr>
       <tr><td>Samedi après-midi, dimanche et jours fériés</td><td class="n">+50 %</td></tr>
     </table>
-    <p class="kmYellow">Les kilomètres à 2,44 € ne sont pas majorés. Un kilomètre entamé est dû.</p>
+    <p class="kmYellow">Les kilomètres à 2,44 € sont majorés comme le forfait et le VTC. Un kilomètre entamé est dû.</p>
 
     <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
     <ul>
@@ -452,14 +444,12 @@
     <h3>Prestations non remboursables (à compter du 07/11/2023)</h3>
     <ul>
       
-      <li>Attente au-delà de 15 min (par tranche de 30 min) : 45,00 €</li>
-      <li>Ambulancier en renfort : Sur devis</li>
       <li>Détour demandé par le client (par km) : 2,44 €</li>
       <li>Bagage supplémentaire au-delà de 2 : 2,00 €</li>
       <li>ASSU demandée par le client : 10 % du total de la facture avant ASSU.</li>
       <li>Déplacement / portage (soumis à majoration WE, JF, Nuit) : 90,00 €</li>
     </ul>
-    <p class="small">Transports hors conventionnement : soumis à devis préalable. La transmission de données est facturée par le service facturation et ne figure pas dans le simulateur roulant.</p>
+    <p class="small">La transmission de données et les renforts sont gérés par le service facturation. L’attente n’est pas proposée dans le simulateur roulant. Transports hors conventionnement : soumis à devis préalable.</p>
 
     <div style="margin-top:18px;padding:12px 14px;border:2px solid #e6a100;border-radius:12px;background:rgba(230,161,0,0.15)">
       <h3 style="margin:0 0 6px;color:#ffe680">Sources officielles</h3>
