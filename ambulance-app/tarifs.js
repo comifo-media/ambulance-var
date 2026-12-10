@@ -98,7 +98,6 @@
         var detourBase = r2(detourKm * KM);
         non.push(['Kilomètres de détour non remboursables (' + fkm(detourKm) + ' km × ' + fmtNum(KM) + ' €)', detourBase]);
         if (coef > 1) {
-          var pctDetour = Math.round((coef - 1) * 100);
           var montantMajoDetour = r2(detourBase * (coef - 1));
           var libelleMajoDetour = period === 'nuit' ? 'Majoration 75 % sur détour' : 'Majoration 50 % sur détour';
           non.push([libelleMajoDetour, montantMajoDetour]);
