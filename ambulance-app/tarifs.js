@@ -11,9 +11,9 @@
   var KM = 2.44;
   var VTC = [[5, 9.75], [10, 7.53], [15, 5.47], [19, 3.42]];
   var UPH = { forfait: 150, incl: 20, km: 2.32 };
-  var WAIT = 45, BAG = 2;
+  var BAG = 2;
 
-  var state = { tickets: [], wait: 0, bags: 0 };
+  var state = { tickets: [], bags: 0 };
 
   function vtc(km) {
     if (km <= 0 || km > 19) return { amt: 0, label: '' };
@@ -62,10 +62,10 @@
       if (v.amt > 0) vtcRows.push(['VTC (Tranche ' + v.label + ')', v.amt, 'vtc']);
       sections.push({ title: 'Valorisation Trajet Court', rows: vtcRows });
 
-      // La majoration conventionnelle porte uniquement sur le forfait et le VTC, jamais sur les km.
-      var baseMajo = r2(base + v.amt);
+      // La majoration conventionnelle porte sur le forfait, les kilomètres facturés et le VTC.
+      var baseMajo = r2(base + kmAmt2 + v.amt);
       var majo = r2(baseMajo * (coef - 1));
-      var majRows = [['Sous-total FORFAIT + VTC', baseMajo, 'block']];
+      var majRows = [['Sous-total FORFAIT + KILOMÈTRES + VTC', baseMajo, 'block']];
       if (coef > 1) {
         var pct = Math.round((coef - 1) * 100);
         var majLabel = period === 'nuit' ? 'Majoration nuit (+' + pct + ' %)' : 'Majoration week-end (+' + pct + ' %)';
@@ -74,7 +74,7 @@
         majRows.push(['Aucune majoration (tarif normal)', 0]);
       }
       var baseMajoree = r2(baseMajo + majo);
-      majRows.push(['Forfait + VTC après majoration', baseMajoree, 'block']);
+      majRows.push(['Forfait + kilomètres + VTC après majoration', baseMajoree, 'block']);
       sections.push({ title: 'Majoration', rows: majRows });
 
       // Les suppléments conventionnels sont fixes, non majorables et non cumulables.
@@ -84,11 +84,8 @@
       if (remb.length) sections.push({ title: 'Suppléments remboursables', rows: remb });
 
       var non = [];
-      if (state.wait > 0) non.push(['Attente > 15 min (' + state.wait + ' x 30 min)', r2(state.wait * WAIT)]);
       if ($('pVide').checked) non.push(['Déplacement / Portage (majoré selon période)', r2(90 * coef)]);
       if (state.bags > 0) non.push(['Bagages supplémentaires (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
-      var renfort = num($('renfort').value);
-      if (renfort > 0) non.push(['Ambulancier en renfort (montant sur devis)', r2(renfort)]);
       if (non.length) sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
 
@@ -174,11 +171,11 @@
   function render() {
     var c15 = $('c15').checked;
     document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    ['sPort','sPrem','pVide','assu','renfort','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
-    document.querySelectorAll('[data-act="wait"],[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
-    $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément et aucun péage. Les options complémentaires sont désactivées.' : '';
-    $('forfaitInfo').textContent = 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
-    $('waitN').textContent = state.wait;
+    ['sPort','sPrem','pVide','assu','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
+    document.querySelectorAll('[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
+    document.querySelectorAll('input[name=zone]').forEach(function (r) { r.disabled = c15; });
+    $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément ni péage. Le forfait de zone et la période ne s’appliquent pas.' : '';
+    $('forfaitInfo').textContent = c15 ? 'Forfait Centre 15 : ' + fmt(UPH.forfait) + ' (20 km inclus)' : 'Forfait : ' + fmt(FORFAIT[document.querySelector('input[name=zone]:checked').value]) + ' (3 km inclus)';
     $('bagsN').textContent = state.bags;
     var d = compute();
     $('detail').innerHTML = tableHtml(d);
@@ -188,13 +185,13 @@
 
   function resetAll() {
     if (!confirm('Réinitialiser le calcul ?')) return;
-    state = { tickets: [], wait: 0, bags: 0 };
+    state = { tickets: [], bags: 0 };
     $('km').value = '';
     $('c15').checked = false;
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
     ['sPort', 'sPrem', 'pVide', 'assu'].forEach(function (id) { $(id).checked = false; });
-    $('renfort').value = ''; $('peageIn').value = '';
+    $('peageIn').value = '';
     render();
   }
 
@@ -207,7 +204,6 @@
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var act = b.getAttribute('data-act');
-    if (act === 'wait') state.wait = Math.max(0, state.wait + parseInt(b.getAttribute('data-d'), 10));
     if (act === 'bags') state.bags = Math.max(0, state.bags + parseInt(b.getAttribute('data-d'), 10));
     if (act === 'del') state.tickets.splice(parseInt(b.getAttribute('data-i'), 10), 1);
     render();
