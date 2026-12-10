@@ -21,6 +21,8 @@
   var SUPP = { port: 19.07, fauteuil: 30 };        // suppléments remboursables VSL, non cumulables, non soumis à majoration
 
   var tolls = [];                                   // péages du trajet (hors abattement)
+  var waitCount = 0;
+  var bagsCount = 0;
 
   function vtc(km) {
     if (km <= 0 || km > 18) return 0;
@@ -28,28 +30,38 @@
     return VTC[km];
   }
 
-  // Calcul pour UN patient. o = { km, period, patients, supp, peage }
-  // Ordre : 1 Forfait, 2 KM facturés, 3 VTC, 4 Majoration sur [Forfait + KM + VTC], 5 Suppléments, puis abattement et péages
+  // Un kilométrage unique : le kilomètre entamé est dû. Il sert aux km facturés
+  // (après déduction des 3 km inclus) ET à la tranche de valorisation trajet court.
+  // Les prestations libres restent à la charge du patient et hors abattement conventionnel.
   function calc(o) {
-    var km = Math.ceil(o.km);                         // un km entamé est un km dû
+    var km = Math.ceil(o.km);
     var v = vtc(km);
     var kmSup = Math.max(0, km - KM_INCL);
-    var kmAmt = r2(kmSup * KM_RATE);                  // 2. km au-delà des km inclus (avant majoration)
-    var sousTotal = r2(FORFAIT + kmAmt + v);          // 1 + 2 + 3 : base majorable
+    var kmAmt = r2(kmSup * KM_RATE);
+    var sousTotal = r2(FORFAIT + kmAmt + v);
     var coef = COEF[o.period] || 0;
-    var majo = r2(sousTotal * coef);                  // 4. majoration sur la base
-    var brut = r2(sousTotal + majo);                  // total brut du trajet du patient
-    var supp = r2(o.supp || 0);                       // 5. supplément remboursable (non majoré, non cumulable)
-    var base = r2(brut + supp);                       // montant soumis à l'abattement
+    var majo = r2(sousTotal * coef);
+    var brut = r2(sousTotal + majo);
+    var supp = r2(o.supp || 0);
+    var base = r2(brut + supp);
     var n = ABAT[o.patients] !== undefined ? o.patients : 1;
     var abatPct = ABAT[n];
     var abat = r2(base * abatPct);
     var net = r2(base - abat);
-    var peage = r2(o.peage || 0);                     // péages : hors abattement
-    var total = r2(net + peage);                      // net à facturer / régler pour ce patient
+    var peage = r2(o.peage || 0);
+    var extras = o.extras || {};
+    var attente = r2((extras.attente || 0) * 25);
+    var bagages = r2((extras.bagages || 0) * 2);
+    var deplacementBase = extras.deplacement ? 30 : 0;
+    var deplacementMajo = r2(deplacementBase * coef);
+    var deplacement = r2(deplacementBase + deplacementMajo);
+    var prestationsLibres = r2(attente + bagages + deplacement);
+    var total = r2(net + peage + prestationsLibres);
     return {
       km: km, vtc: v, kmSup: kmSup, kmAmt: kmAmt, sousTotal: sousTotal, coef: coef, majo: majo,
-      brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage, total: total
+      brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage,
+      attente: attente, bagages: bagages, deplacementBase: deplacementBase,
+      deplacementMajo: deplacementMajo, deplacement: deplacement, prestationsLibres: prestationsLibres, total: total
     };
   }
 
@@ -93,6 +105,16 @@
       out.push(['Net après abattement', d.net, 'sub']);
     }
     if (d.peage > 0) out.push(['Péages (hors abattement)', d.peage]);
+    if (d.prestationsLibres > 0) {
+      out.push(['Prestations non remboursables (à charge du patient)', 0, 'head']);
+      if (d.attente > 0) out.push(['Attente au-delà de 15 min (' + waitCount + ' tranche(s) de 30 min × 25,00 €)', d.attente]);
+      if (d.bagages > 0) out.push(['Bagages supplémentaires au-delà de 2 (' + bagsCount + ' × 2,00 €)', d.bagages]);
+      if (d.deplacementBase > 0) {
+        out.push(['Déplacement', d.deplacementBase]);
+        if (d.deplacementMajo > 0) out.push(['Majoration horaire sur déplacement (' + Math.round(d.coef * 100) + ' %)', d.deplacementMajo]);
+      }
+      out.push(['Sous-total prestations non remboursables', d.prestationsLibres, 'sub']);
+    }
     return out;
   }
 
@@ -125,7 +147,8 @@
       period: radio('vslPeriod') || 'normal',
       patients: parseInt(radio('vslPatients'), 10) || 1,
       supp: (isChecked('vslSPort') ? SUPP.port : 0) + (isChecked('vslSFauteuil') ? SUPP.fauteuil : 0),
-      peage: tollSum()
+      peage: tollSum(),
+      extras: { attente: waitCount, bagages: bagsCount, deplacement: isChecked('vslDeplacement') }
     };
     var d = calc(o);
     $('vslDetail').innerHTML = tableHtml(rows(o, d));
@@ -210,7 +233,7 @@
       if (t[1].textContent.trim() === '') { lines.push(t[0].textContent); return; }
       lines.push(t[0].textContent + ' : ' + t[1].textContent);
     });
-    lines.push('Net à facturer / régler pour ce patient : ' + $('vslTotal').textContent);
+    lines.push('Total à régler par le patient (part conventionnelle + prestations non remboursables) : ' + $('vslTotal').textContent);
     var text = lines.join('\n');
     var btn = $('vslCopy');
     function ok() { btn.textContent = 'Copié ✓'; setTimeout(function () { btn.textContent = 'Copier le devis / la facture'; }, 1500); }
@@ -227,6 +250,11 @@
 
   function resetAll() {
     ['vslDep', 'vslArr', 'vslKm', 'vslPeageIn'].forEach(function (id) { $(id).value = ''; });
+    waitCount = 0;
+    bagsCount = 0;
+    $('vslWaitN').textContent = '0';
+    $('vslBagsN').textContent = '0';
+    $('vslDeplacement').checked = false;
     setAuto(false);
     hint.textContent = '';
     tolls = [];
@@ -253,6 +281,16 @@
     render();
   });
   root.addEventListener('click', function (e) {
+    var counter = e.target.closest('[data-vsl-act]');
+    if (counter) {
+      var delta = parseInt(counter.getAttribute('data-d'), 10) || 0;
+      if (counter.getAttribute('data-vsl-act') === 'wait') waitCount = Math.max(0, waitCount + delta);
+      if (counter.getAttribute('data-vsl-act') === 'bags') bagsCount = Math.max(0, bagsCount + delta);
+      $('vslWaitN').textContent = String(waitCount);
+      $('vslBagsN').textContent = String(bagsCount);
+      render();
+      return;
+    }
     var del = e.target.closest('[data-del]');
     if (del) { tolls.splice(parseInt(del.getAttribute('data-del'), 10), 1); render(); }
   });
