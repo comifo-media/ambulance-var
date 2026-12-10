@@ -50,8 +50,6 @@
         <label><input type="radio" name="zone" value="dep" checked>Départemental</label>
         <label><input type="radio" name="zone" value="toulon">Agglo Grand Toulon</label>
       </div>
-      <div class="locked" id="forfaitInfo"></div>
-      <div class="locked">Tarif appliqué : Majoré SEFI (verrouillé)</div>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -71,7 +69,8 @@
       </div>
       <div class="locked" id="kmHint"></div>
       <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
-      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <div class="kmHelp">Le kilométrage se remplit automatiquement <strong>si le trajet est inscrit dans le référentiel imposé</strong>. Sinon, saisissez les km à la main. Tout est modifiable à tout moment.</div>
+      <p class="kmRuleMain kmYellow">En cas de détour demandé par le patient, ajoutez les kilomètres supplémentaires au kilométrage total.</p>
       <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
@@ -82,9 +81,8 @@
         <label><input type="radio" name="period" value="nuit">Majo. Nuit<br><small>(20h - 8h)</small></label>
         <label><input type="radio" name="period" value="we">Majo. WE/F<br><small>(Sam > 12h, Dim, Férié)</small></label>
       </div>
-      <p class="majNote">Majorations : appliquées au forfait, aux kilomètres facturés à 2,44 €/km et à la valorisation trajet court.</p>
-      <p class="kmRuleMain kmYellow">Nuit : appliquer +75 % si plus de la moitié du temps de transport est effectuée de nuit.</p>
-      <p class="kmRuleMain kmYellow">Week-end / jour férié : appliquer +50 % si plus de la moitié du temps de transport est effectuée sur cette période.</p>
+            <p class="kmRuleMain kmYellow">Nuit : choisir si plus de la moitié du temps de transport est effectuée de nuit.</p>
+      <p class="kmRuleMain kmYellow">Week-end / jour férié : choisir si plus de la moitié du temps de transport est effectuée sur cette période.</p>
       <p class="kmRuleMain kmYellow">En cas de cumul nuit et week-end / jour férié, seule la majoration de nuit s’applique.</p>
       <div class="note" id="periodNote"></div>
     </section>
@@ -110,7 +108,7 @@
         <summary>Suppléments remboursables</summary>
         <label class="check"><input type="checkbox" id="sPort"> Prise en charge port / gare / aéroport <span class="p">21,67 €</span></label>
         <label class="check"><input type="checkbox" id="sPrem"> Transport prématuré <span class="p">10,83 €</span></label>
-        <p class="kmRuleMain kmYellow">Non cumulables entre eux et jamais majorés.</p>
+        <p class="kmRuleMain kmYellow">Non cumulables et non majorés.</p>
       </details>
     </section>
 
@@ -120,14 +118,14 @@
         <label class="check"><input type="checkbox" id="pVide">
           <span style="display:flex; flex-direction:column; flex:1; margin:0 8px;">
             <span>Déplacement / Portage</span>
-            <span class="note" style="margin:0; font-size:0.75rem; color:#888;">(majoré selon la période : nuit +75 %, week-end / jour férié +50 %)</span>
+            
           </span>
           <span class="p">90,00 €</span></label>
         <div class="rowline">
           <span>Bagages supplémentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
           <div class="counter"><button type="button" data-act="bags" data-d="-1">-</button><output id="bagsN">0</output><button type="button" data-act="bags" data-d="1">+</button></div>
         </div>
-        <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le client <span class="p">10 % du total</span></label>
+        <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le patient <span class="p">10 % du total</span></label>
       </details>
     </section>
 
@@ -189,7 +187,7 @@
       </div>
       <div class="locked" id="vslKmHint"></div>
       <button class="btn ghost small refLinkBtn" type="button" data-go="km">Consulter le référentiel kilométrique imposé</button>
-      <div class="kmHelp">- <span class="kmYellow">si trajet inscrit dans le référentiel imposé</span> - <br>Le kilométrage se remplit automatiquement. <br>Sinon, saisissez les km à la main. Le forfait se suggère aussi automatiquement, tout est modifiable à tout moment.</div>
+      <div class="kmHelp">Le kilométrage se remplit automatiquement <strong>si le trajet est inscrit dans le référentiel imposé</strong>. Sinon, saisissez les km à la main. Tout est modifiable à tout moment.</div>
       <p class="kmRuleMain kmYellow">Un kilomètre entamé est dû.</p>
     </section>
 
@@ -431,8 +429,8 @@
       <tr><td>Samedi après-midi, dimanche et jours fériés</td><td class="n">+50 %</td></tr>
     </table>
     <p class="kmYellow">Les kilomètres à 2,44 € sont majorés comme le forfait et le VTC. Un kilomètre entamé est dû.</p>
-    <p class="kmYellow">Nuit : appliquer +75 % si plus de la moitié du temps de transport est effectuée de nuit.</p>
-    <p class="kmYellow">Week-end / jour férié : appliquer +50 % si plus de la moitié du temps de transport est effectuée sur cette période.</p>
+    <p class="kmYellow">Nuit : choisir si plus de la moitié du temps de transport est effectuée de nuit.</p>
+    <p class="kmYellow">Week-end / jour férié : choisir si plus de la moitié du temps de transport est effectuée sur cette période.</p>
     <p class="kmYellow">En cas de cumul nuit et week-end / jour férié, seule la majoration de nuit s’applique.</p>
 
     <h3>Régime dérogatoire T.UPH (SAMU / Centre 15)</h3>
@@ -452,9 +450,9 @@
     <h3>Prestations non remboursables (à compter du 07/11/2023)</h3>
     <ul>
       
-      <li>Détour demandé par le client (par km) : 2,44 €</li>
+      <li>Détour demandé par le patient (par km) : 2,44 €</li>
       <li>Bagage supplémentaire au-delà de 2 : 2,00 €</li>
-      <li>ASSU demandée par le client : 10 % du total de la facture avant ASSU.</li>
+      <li>ASSU demandée par le patient : 10 % du total de la facture avant ASSU.</li>
       <li>Déplacement / portage (soumis à majoration WE, JF, Nuit) : 90,00 €</li>
     </ul>
     <p class="small">La transmission de données et les renforts sont gérés par le service facturation. L’attente n’est pas proposée dans le simulateur roulant. Transports hors conventionnement : soumis à devis préalable.</p>
