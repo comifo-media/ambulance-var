@@ -93,6 +93,17 @@
           non.push([libelleMajoPortage, montantMajoPortage]);
         }
       }
+      var detourKm = Math.ceil(num($('detourKm').value));
+      if (detourKm > 0) {
+        var detourBase = r2(detourKm * KM);
+        non.push(['Kilomètres de détour non remboursables (' + fkm(detourKm) + ' km × ' + fmtNum(KM) + ' €)', detourBase]);
+        if (coef > 1) {
+          var pctDetour = Math.round((coef - 1) * 100);
+          var montantMajoDetour = r2(detourBase * (coef - 1));
+          var libelleMajoDetour = period === 'nuit' ? 'Majoration 75 % sur détour' : 'Majoration 50 % sur détour';
+          non.push([libelleMajoDetour, montantMajoDetour]);
+        }
+      }
       if (state.bags > 0) non.push(['Bagages suppl. (' + state.bags + ' x 2,00 €)', r2(state.bags * BAG)]);
       if (non.length) sections.push({ title: 'Prestations complémentaires non remboursables', rows: non });
     }
@@ -151,7 +162,8 @@
     t += 'Tarif : Majoré SEFI 2025\n';
     t += 'Zone : ' + (d.zone === 'dep' ? 'Départemental' : 'Agglo Grand Toulon') + '\n';
     t += 'Mode : ' + (d.c15 ? 'Mission SAMU (T.UPH)' : 'Conventionnel') + '\n';
-    t += 'Kilométrage total : ' + d.km + ' km\n';
+    t += 'Kilométrage conventionnel : ' + d.km + ' km\n';
+    t += 'Kilométrage de détour : ' + Math.ceil(num($('detourKm').value)) + ' km (non remboursable)\n';
     d.sections.forEach(function (s) {
       if (!s.rows.length) return;
       t += '\n' + s.title.toUpperCase() + '\n';
@@ -179,7 +191,7 @@
   function render() {
     var c15 = $('c15').checked;
     document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    ['sPort','sPrem','pVide','assu','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
+    ['sPort','sPrem','pVide','assu','detourKm','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
     document.querySelectorAll('[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
     document.querySelectorAll('input[name=zone]').forEach(function (r) { r.disabled = c15; });
     $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément ni péage. Le forfait de zone et la période ne s’appliquent pas.' : '';
@@ -194,6 +206,7 @@
     if (!confirm('Réinitialiser le calcul ?')) return;
     state = { tickets: [], bags: 0 };
     $('km').value = '';
+    $('detourKm').value = '';
     $('c15').checked = false;
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
