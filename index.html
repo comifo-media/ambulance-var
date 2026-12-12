@@ -121,11 +121,11 @@
           </span>
           <span class="p">90,00 €</span></label>
         <label class="check"><input type="checkbox" id="assu"> ASSU demandée par le patient <span class="p">10 % du total</span></label>
-        <div class="rowline amb-detour-row">
+        <div class="rowline counter-row amb-detour-row">
           <span>Kilomètres supplémentaires dus à un détour demandé par le patient<br><span class="note" style="margin:0">2,44 € par kilomètre entamé, avec majoration selon la période. Non remboursable.</span></span>
           <div class="counter"><button type="button" data-act="detour" data-d="-1" aria-label="Retirer un kilomètre de détour">−</button><output id="detourN">0</output><button type="button" data-act="detour" data-d="1" aria-label="Ajouter un kilomètre de détour">+</button></div>
         </div>
-        <div class="rowline">
+        <div class="rowline counter-row">
           <span>Bagages supplémentaires (&gt; 2)<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
           <div class="counter"><button type="button" data-act="bags" data-d="-1">-</button><output id="bagsN">0</output><button type="button" data-act="bags" data-d="1">+</button></div>
         </div>
@@ -238,15 +238,15 @@
     <section class="card" style="margin-top:14px">
       <h2>Prestations complémentaires non remboursables</h2>
       <p class="note" style="margin-top:0">Tarifs libres à la charge du patient. L'attente et les bagages ne sont pas majorés ; le déplacement l'est selon la période sélectionnée. Un déplacement à vide ne peut pas être associé à un transport simultané.</p>
-      <div class="rowline">
+      <div class="rowline counter-row">
         <span>Attente au-delà de 15 min<br><span class="note" style="margin:0">25,00 € par tranche de 30 min</span></span>
         <div class="counter"><button type="button" data-vsl-act="wait" data-d="-1" aria-label="Retirer une tranche d'attente">−</button><output id="vslWaitN">0</output><button type="button" data-vsl-act="wait" data-d="1" aria-label="Ajouter une tranche d'attente">+</button></div>
       </div>
-      <div class="rowline">
+      <div class="rowline counter-row">
         <span>Bagages supplémentaires au-delà de 2<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
         <div class="counter"><button type="button" data-vsl-act="bags" data-d="-1" aria-label="Retirer un bagage">−</button><output id="vslBagsN">0</output><button type="button" data-vsl-act="bags" data-d="1" aria-label="Ajouter un bagage">+</button></div>
       </div>
-      <div class="rowline vsl-detour-row">
+      <div class="rowline counter-row vsl-detour-row">
         <span>Kilomètres supplémentaires dus à un détour demandé par le patient<br><span class="note" style="margin:0">1,10 € par kilomètre entamé, avec majoration selon la période. Non remboursable.</span></span>
         <div class="counter"><button type="button" data-vsl-act="detour" data-d="-1" aria-label="Retirer un kilomètre de détour">−</button><output id="vslDetourN">0</output><button type="button" data-vsl-act="detour" data-d="1" aria-label="Ajouter un kilomètre de détour">+</button></div>
       </div>
