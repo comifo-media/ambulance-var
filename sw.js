@@ -1,5 +1,5 @@
-// Service Worker v0.90.0 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
-const VERSION = '0.90.0';
+// Service Worker v0.90.1 : cache de l'app pour un usage hors ligne (chemins relatifs au dossier du sw.js)
+const VERSION = '0.90.1';
 const CACHE = 'ambulance-var-v' + VERSION;
 const ASSETS = [
   './',
