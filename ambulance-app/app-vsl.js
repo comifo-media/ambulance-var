@@ -23,6 +23,7 @@
   var tolls = [];                                   // péages du trajet (hors abattement)
   var waitCount = 0;
   var bagsCount = 0;
+  var detourCount = 0;
 
   function vtc(km) {
     if (km <= 0 || km > 18) return 0;
@@ -156,7 +157,7 @@
       patients: parseInt(radio('vslPatients'), 10) || 1,
       supp: (isChecked('vslSPort') ? SUPP.port : 0) + (isChecked('vslSFauteuil') ? SUPP.fauteuil : 0),
       peage: tollSum(),
-      extras: { attente: waitCount, bagages: bagsCount, detourKm: num($('vslDetourKm').value), deplacement: isChecked('vslDeplacement') }
+      extras: { attente: waitCount, bagages: bagsCount, detourKm: detourCount, deplacement: isChecked('vslDeplacement') }
     };
     var d = calc(o);
     $('vslDetail').innerHTML = tableHtml(rows(o, d));
@@ -260,8 +261,10 @@
     ['vslDep', 'vslArr', 'vslKm', 'vslPeageIn', 'vslDetourKm'].forEach(function (id) { $(id).value = ''; });
     waitCount = 0;
     bagsCount = 0;
+    detourCount = 0;
     $('vslWaitN').textContent = '0';
     $('vslBagsN').textContent = '0';
+    $('vslDetourN').textContent = '0';
     $('vslDeplacement').checked = false;
     setAuto(false);
     hint.textContent = '';
@@ -301,8 +304,10 @@
       var delta = parseInt(counter.getAttribute('data-d'), 10) || 0;
       if (counter.getAttribute('data-vsl-act') === 'wait') waitCount = Math.max(0, waitCount + delta);
       if (counter.getAttribute('data-vsl-act') === 'bags') bagsCount = Math.max(0, bagsCount + delta);
+      if (counter.getAttribute('data-vsl-act') === 'detour') detourCount = Math.max(0, detourCount + delta);
       $('vslWaitN').textContent = String(waitCount);
       $('vslBagsN').textContent = String(bagsCount);
+      $('vslDetourN').textContent = String(detourCount);
       render();
       return;
     }
