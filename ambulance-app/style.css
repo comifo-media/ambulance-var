@@ -322,3 +322,6 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
     align-items: flex-start;
   }
 }
+
+.vsl-detour-row > span{flex:1;min-width:0}
+.vsl-detour-row .counter{flex-shrink:0;margin-left:auto}
