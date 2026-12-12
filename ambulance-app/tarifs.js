@@ -13,7 +13,7 @@
   var UPH = { forfait: 150, incl: 20, km: 2.32 };
   var BAG = 2;
 
-  var state = { tickets: [], bags: 0 };
+  var state = { tickets: [], bags: 0, detour: 0 };
 
   function vtc(km) {
     if (km <= 0 || km > 19) return { amt: 0, label: '' };
@@ -31,7 +31,7 @@
     var zone = document.querySelector('input[name=zone]:checked').value;
     var period = document.querySelector('input[name=period]:checked').value;
     var km = Math.ceil(num($('km').value));
-    var detourKm = c15 ? 0 : Math.ceil(num($('detourKm').value));
+    var detourKm = c15 ? 0 : state.detour;
     var sections = [];
     var convTotal = 0;
     var coef = period === 'nuit' ? 1.75 : (period === 'we' ? 1.5 : 1);
@@ -190,11 +190,12 @@
   function render() {
     var c15 = $('c15').checked;
     document.querySelectorAll('input[name=period]').forEach(function (r) { r.disabled = c15; });
-    ['sPort','sPrem','pVide','assu','detourKm','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
-    document.querySelectorAll('[data-act="bags"]').forEach(function (b) { b.disabled = c15; });
+    ['sPort','sPrem','pVide','assu','peageIn','addTicket'].forEach(function (id) { if ($(id)) $(id).disabled = c15; });
+    document.querySelectorAll('[data-act="bags"], [data-act="detour"]').forEach(function (b) { b.disabled = c15; });
     document.querySelectorAll('input[name=zone]').forEach(function (r) { r.disabled = c15; });
     $('periodNote').textContent = c15 ? 'Centre 15 : aucune majoration, aucun supplément ni péage. Le forfait de zone et la période ne s’appliquent pas.' : '';
     $('bagsN').textContent = state.bags;
+    $('detourN').textContent = state.detour;
     var d = compute();
     $('detail').innerHTML = tableHtml(d);
     $('grand').textContent = fmt(d.total);
@@ -203,9 +204,9 @@
 
   function resetAll() {
     if (!confirm('Réinitialiser le calcul ?')) return;
-    state = { tickets: [], bags: 0 };
+    state = { tickets: [], bags: 0, detour: 0 };
     $('km').value = '';
-    $('detourKm').value = '';
+    
     $('c15').checked = false;
     document.querySelector('input[name=zone][value=dep]').checked = true;
     document.querySelector('input[name=period][value=normal]').checked = true;
@@ -224,6 +225,7 @@
     if (!b) return;
     var act = b.getAttribute('data-act');
     if (act === 'bags') state.bags = Math.max(0, state.bags + parseInt(b.getAttribute('data-d'), 10));
+    if (act === 'detour') state.detour = Math.max(0, state.detour + parseInt(b.getAttribute('data-d'), 10));
     if (act === 'del') state.tickets.splice(parseInt(b.getAttribute('data-i'), 10), 1);
     render();
   });
