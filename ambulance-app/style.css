@@ -323,5 +323,5 @@ textarea{width:100%;min-height:120px;padding:12px;font-size:.95rem;border:1px so
   }
 }
 
-.vsl-detour-row > span,.amb-detour-row > span{flex:1;min-width:0}
-.vsl-detour-row .counter,.amb-detour-row .counter{flex-shrink:0;margin-left:auto}
+.counter-row > span{flex:1;min-width:0}
+.counter-row .counter{flex-shrink:0;margin-left:auto}
