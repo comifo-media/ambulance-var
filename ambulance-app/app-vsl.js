@@ -52,15 +52,20 @@
     var extras = o.extras || {};
     var attente = r2((extras.attente || 0) * 25);
     var bagages = r2((extras.bagages || 0) * 2);
+    var detourKm = Math.ceil(extras.detourKm || 0);
+    var detourBase = r2(detourKm * 1.10);
+    var detourMajo = r2(detourBase * coef);
+    var detour = r2(detourBase + detourMajo);
     var deplacementBase = extras.deplacement ? 30 : 0;
     var deplacementMajo = r2(deplacementBase * coef);
     var deplacement = r2(deplacementBase + deplacementMajo);
-    var prestationsLibres = r2(attente + bagages + deplacement);
+    var prestationsLibres = r2(attente + bagages + detour + deplacement);
     var total = r2(net + supp + peage + prestationsLibres);
     return {
       km: km, vtc: v, kmSup: kmSup, kmAmt: kmAmt, sousTotal: sousTotal, coef: coef, majo: majo,
       brut: brut, supp: supp, base: base, n: n, abatPct: abatPct, abat: abat, net: net, peage: peage,
-      attente: attente, bagages: bagages, deplacementBase: deplacementBase,
+      attente: attente, bagages: bagages, detourKm: detourKm, detourBase: detourBase,
+      detourMajo: detourMajo, detour: detour, deplacementBase: deplacementBase,
       deplacementMajo: deplacementMajo, deplacement: deplacement, prestationsLibres: prestationsLibres, total: total
     };
   }
@@ -108,6 +113,10 @@
       out.push(['Prestations non remboursables (à charge du patient)', 0, 'head']);
       if (d.attente > 0) out.push(['Attente au-delà de 15 min (' + waitCount + ' tranche(s) de 30 min × 25,00 €)', d.attente]);
       if (d.bagages > 0) out.push(['Bagages supplémentaires au-delà de 2 (' + bagsCount + ' × 2,00 €)', d.bagages]);
+      if (d.detour > 0) {
+        out.push(['Kilométrage de détour non remboursable (' + d.detourKm + ' km × 1,10 €)', d.detourBase]);
+        if (d.detourMajo > 0) out.push(['Majoration horaire sur kilomètres de détour (' + Math.round(d.coef * 100) + ' %)', d.detourMajo]);
+      }
       if (d.deplacementBase > 0) {
         out.push(['Déplacement', d.deplacementBase]);
         if (d.deplacementMajo > 0) out.push(['Majoration horaire sur déplacement (' + Math.round(d.coef * 100) + ' %)', d.deplacementMajo]);
@@ -147,7 +156,7 @@
       patients: parseInt(radio('vslPatients'), 10) || 1,
       supp: (isChecked('vslSPort') ? SUPP.port : 0) + (isChecked('vslSFauteuil') ? SUPP.fauteuil : 0),
       peage: tollSum(),
-      extras: { attente: waitCount, bagages: bagsCount, deplacement: isChecked('vslDeplacement') }
+      extras: { attente: waitCount, bagages: bagsCount, detourKm: num($('vslDetourKm').value), deplacement: isChecked('vslDeplacement') }
     };
     var d = calc(o);
     $('vslDetail').innerHTML = tableHtml(rows(o, d));
@@ -248,7 +257,7 @@
   }
 
   function resetAll() {
-    ['vslDep', 'vslArr', 'vslKm', 'vslPeageIn'].forEach(function (id) { $(id).value = ''; });
+    ['vslDep', 'vslArr', 'vslKm', 'vslPeageIn', 'vslDetourKm'].forEach(function (id) { $(id).value = ''; });
     waitCount = 0;
     bagsCount = 0;
     $('vslWaitN').textContent = '0';
