@@ -247,10 +247,9 @@
         <span>Bagages supplémentaires au-delà de 2<br><span class="note" style="margin:0">2,00 € par bagage</span></span>
         <div class="counter"><button type="button" data-vsl-act="bags" data-d="-1" aria-label="Retirer un bagage">−</button><output id="vslBagsN">0</output><button type="button" data-vsl-act="bags" data-d="1" aria-label="Ajouter un bagage">+</button></div>
       </div>
-      <div class="field">
-        <label for="vslDetourKm">Kilomètres supplémentaires dus à un détour demandé par le patient</label>
-        <input type="number" id="vslDetourKm" min="0" step="1" value="" inputmode="numeric" placeholder="0" style="font-size:17px">
-        <p class="note">1,10 € par kilomètre entamé, avec la majoration de la période sélectionnée. Non remboursable par la Sécurité sociale.</p>
+      <div class="rowline">
+        <span>Kilomètres supplémentaires dus à un détour demandé par le patient<br><span class="note" style="margin:0">1,10 € par kilomètre entamé, avec majoration selon la période. Non remboursable.</span></span>
+        <div class="counter"><button type="button" data-vsl-act="detour" data-d="-1" aria-label="Retirer un kilomètre de détour">−</button><output id="vslDetourN">0</output><button type="button" data-vsl-act="detour" data-d="1" aria-label="Ajouter un kilomètre de détour">+</button></div>
       </div>
       <label class="check"><input type="checkbox" id="vslDeplacement"><span>Déplacement</span><span class="p">30,00 €</span></label>
       <p class="note">Déplacement soumis à majoration : +25 % le week-end / jour férié, +50 % la nuit.</p>
