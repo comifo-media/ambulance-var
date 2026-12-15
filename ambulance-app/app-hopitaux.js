@@ -51,14 +51,19 @@
   var SECTOR_COLORS = {
     jaune: { bg: '#eab308', fg: '#0f172a' },
     vert: { bg: '#16a34a', fg: '#ffffff' },
+    verte: { bg: '#16a34a', fg: '#ffffff' },
     ouest: { bg: '#1e40af', fg: '#ffffff' },
     centre: { bg: '#16a34a', fg: '#ffffff' },
     est: { bg: '#eab308', fg: '#0f172a' },
     bleu: { bg: '#2563eb', fg: '#ffffff' },
-    rose: { bg: '#db2777', fg: '#ffffff' }
+    bleue: { bg: '#2563eb', fg: '#ffffff' },
+    rose: { bg: '#db2777', fg: '#ffffff' },
+    blanche: { bg: '#ffffff', fg: '#0f172a' },
+    noire: { bg: '#000000', fg: '#ffffff', bd: '#64748b' },
+    orange: { bg: '#f97316', fg: '#0f172a' }
   };
   // Mots-clés reconnus, dans l'ordre de priorité en cas d'égalité de position (ouest avant est)
-  var SECTOR_KEYS = ['ouest', 'centre', 'est', 'bleu', 'jaune', 'rose'];
+  var SECTOR_KEYS = ['ouest', 'centre', 'est', 'bleue', 'bleu', 'verte', 'vert', 'jaune', 'rose', 'blanche', 'noire', 'orange'];
   // Badges de type et de niveau : fond plein, style inline + !important
   function pill(bg, fg) {
     return 'display:inline-block !important;background:' + bg + ' !important;background-color:' + bg + ' !important;color:' + fg + ' !important;font-weight:700 !important;padding:4px 10px !important;border-radius:999px !important;border:0 !important;';
@@ -80,7 +85,7 @@
     });
     if (!best) return '';
     var c = SECTOR_COLORS[best];
-    return 'display:inline-block !important;background:' + c.bg + ' !important;background-color:' + c.bg + ' !important;color:' + c.fg + ' !important;font-weight:700 !important;padding:4px 10px !important;border-radius:999px !important;border:0 !important;';
+    return 'display:inline-block !important;background:' + c.bg + ' !important;background-color:' + c.bg + ' !important;color:' + c.fg + ' !important;font-weight:700 !important;padding:4px 10px !important;border-radius:999px !important;border:' + (c.bd ? '1px solid ' + c.bd : '0') + ' !important;';
   }
   document.querySelectorAll('[data-etab]').forEach(function (b) {
     b.addEventListener('click', function () {
